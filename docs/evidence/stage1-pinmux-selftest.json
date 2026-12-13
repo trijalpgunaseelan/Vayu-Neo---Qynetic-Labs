@@ -1,0 +1,22 @@
+{
+  "check": "stage1-pinmux-selftest",
+  "status": "passed",
+  "cases": {
+    "wrong mux option": {
+      "injected": "GPIO1_A0 -> ('X', 'uart6_rx_m2')",
+      "caught": true
+    },
+    "controller on two mux sets": {
+      "injected": "GPIO1_D1 -> ('Y', 'i2c7_sda_m0')",
+      "caught": true
+    },
+    "voltage mismatch": {
+      "injected": "GPIO1_C4 -> ('LED_STATUS', 'gpio')",
+      "caught": true
+    },
+    "duplicate signal net": {
+      "injected": "GPIO0_C2 -> ('HDR_GPIO26', 'gpio')",
+      "caught": true
+    }
+  }
+}

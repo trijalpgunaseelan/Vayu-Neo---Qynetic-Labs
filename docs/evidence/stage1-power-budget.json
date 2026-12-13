@@ -1,0 +1,182 @@
+{
+  "check": "stage1-power-budget",
+  "tool": "tools/power_budget.py",
+  "loads": [
+    {
+      "name": "RK3588 SoC, all domains",
+      "rail": "VCC4V0_SYS",
+      "expected_W": 10.0,
+      "worst_W": 10.0,
+      "source": "SPEC (peak)"
+    },
+    {
+      "name": "LPDDR5, 2 packages",
+      "rail": "VCC4V0_SYS",
+      "expected_W": 1.0,
+      "worst_W": 2.0,
+      "source": "EST: DRAM IDD from the AVL part"
+    },
+    {
+      "name": "eMMC + SPI NOR + microSD",
+      "rail": "VCC4V0_SYS",
+      "expected_W": 0.3,
+      "worst_W": 1.0,
+      "source": "EST: via RK806 3.3 V/1.8 V rails"
+    },
+    {
+      "name": "AI M.2 Key-M (Hailo-8L class)",
+      "rail": "3V3_M2",
+      "expected_W": 8.0,
+      "worst_W": 9.9,
+      "source": "SPEC 8 W / LOCK 3.3 V x 3 A"
+    },
+    {
+      "name": "NVMe M.2 2280",
+      "rail": "3V3_M2",
+      "expected_W": 7.0,
+      "worst_W": 9.9,
+      "source": "SPEC 7 W / LOCK 3.3 V x 3 A"
+    },
+    {
+      "name": "RTL8125BG 2.5GbE",
+      "rail": "3V3_SYS",
+      "expected_W": 0.8,
+      "worst_W": 1.0,
+      "source": "EST: Realtek datasheet"
+    },
+    {
+      "name": "AX210 M.2 Key-E (Wi-Fi 6E + BT)",
+      "rail": "3V3_SYS",
+      "expected_W": 1.5,
+      "worst_W": 2.5,
+      "source": "EST: Intel datasheet"
+    },
+    {
+      "name": "2x MIPI CSI cameras (RPi type)",
+      "rail": "3V3_SYS",
+      "expected_W": 0.6,
+      "worst_W": 1.2,
+      "source": "EST: camera module"
+    },
+    {
+      "name": "USB 2.0 hub + codec + RTC + misc",
+      "rail": "3V3_SYS",
+      "expected_W": 0.4,
+      "worst_W": 0.6,
+      "source": "EST"
+    },
+    {
+      "name": "40-pin header 3.3 V allowance",
+      "rail": "3V3_SYS",
+      "expected_W": 0.0,
+      "worst_W": 1.65,
+      "source": "EST: 500 mA allowance"
+    },
+    {
+      "name": "USB-A 3.0 x2",
+      "rail": "5V0_SYS",
+      "expected_W": 2.5,
+      "worst_W": 9.0,
+      "source": "SPEC 5 W all USB / USB3 2 x 0.9 A x 5 V"
+    },
+    {
+      "name": "USB-A 2.0 x2",
+      "rail": "5V0_SYS",
+      "expected_W": 1.5,
+      "worst_W": 5.0,
+      "source": "USB2 2 x 0.5 A x 5 V"
+    },
+    {
+      "name": "USB-C data port VBUS out (OTG)",
+      "rail": "5V0_SYS",
+      "expected_W": 1.0,
+      "worst_W": 4.5,
+      "source": "TYPEC 0.9 A x 5 V"
+    },
+    {
+      "name": "HDMI +5V",
+      "rail": "5V0_SYS",
+      "expected_W": 0.3,
+      "worst_W": 0.3,
+      "source": "HDMI 55 mA"
+    },
+    {
+      "name": "Fan 5 V, 30 mm",
+      "rail": "5V0_SYS",
+      "expected_W": 0.5,
+      "worst_W": 1.0,
+      "source": "EST: fan datasheet"
+    },
+    {
+      "name": "40-pin header 5 V allowance",
+      "rail": "5V0_SYS",
+      "expected_W": 0.0,
+      "worst_W": 2.5,
+      "source": "EST: 500 mA allowance"
+    }
+  ],
+  "rails": [
+    {
+      "rail": "VCC4V0_SYS",
+      "volts": 4.0,
+      "expected_W": 13.29,
+      "worst_W": 15.29,
+      "expected_A": 3.32,
+      "worst_A": 3.82,
+      "converter_A": 6.0,
+      "worst_load_pct": 64,
+      "over_rating": false,
+      "eff": 0.9
+    },
+    {
+      "rail": "3V3_M2",
+      "volts": 3.3,
+      "expected_W": 15.0,
+      "worst_W": 19.8,
+      "expected_A": 4.55,
+      "worst_A": 6.0,
+      "converter_A": 6.0,
+      "worst_load_pct": 100,
+      "over_rating": true,
+      "eff": 0.9
+    },
+    {
+      "rail": "3V3_SYS",
+      "volts": 3.3,
+      "expected_W": 3.3,
+      "worst_W": 6.95,
+      "expected_A": 1.0,
+      "worst_A": 2.11,
+      "converter_A": 6.0,
+      "worst_load_pct": 35,
+      "over_rating": false,
+      "eff": 0.88
+    },
+    {
+      "rail": "5V0_SYS",
+      "volts": 5.0,
+      "expected_W": 5.8,
+      "worst_W": 22.3,
+      "expected_A": 1.16,
+      "worst_A": 4.46,
+      "converter_A": 6.0,
+      "worst_load_pct": 74,
+      "over_rating": false,
+      "eff": 0.92
+    }
+  ],
+  "input_expected_W": 42.3,
+  "input_worst_W": 72.6,
+  "input_A_at_12V": {
+    "expected": 3.53,
+    "worst": 6.05
+  },
+  "input_A_at_15V_PD": {
+    "expected": 2.82,
+    "worst": 4.84
+  },
+  "spec_budget_W": 30.0,
+  "expected_within_spec": false,
+  "worst_within_spec": false,
+  "estimates_open": 9
+}

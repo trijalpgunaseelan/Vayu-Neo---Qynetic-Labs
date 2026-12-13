@@ -1,0 +1,38 @@
+{
+  "check": "stage1-pinmux",
+  "tool": "tools/neo_pinmux.py",
+  "balls": 1088,
+  "balls_by_block": {
+    "ground": 422,
+    "ddr": 149,
+    "gpio40": 28,
+    "camera": 26,
+    "clock": 11,
+    "pcie": 28,
+    "analog-ref": 17,
+    "display": 28,
+    "unused": 106,
+    "audio": 8,
+    "misc": 8,
+    "supply": 165,
+    "usb": 34,
+    "wifi": 8,
+    "power": 17,
+    "ethernet": 4,
+    "debug": 2,
+    "storage": 26,
+    "boot": 1
+  },
+  "gpios_planned": 124,
+  "errors": [],
+  "domain_confirms": [
+    "GPIO1_D4 (D28) I2S0_SDI0: IO domain not known from our references"
+  ],
+  "status": "passed",
+  "primary_source_checked": false,
+  "note": "passed = internally consistent against secondary sources S1/S2/S3; S0 not yet checked",
+  "outputs": [
+    "hardware/pinmux/vayu-neo-rk3588-pinmux.csv",
+    "docs/08-soc-pinmux.md"
+  ]
+}
