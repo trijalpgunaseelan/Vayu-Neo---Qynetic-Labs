@@ -16,6 +16,8 @@ Source tags
   HDMI    HDMI spec: source supplies at least 55 mA on +5V Power
   EST     engineering allocation, CONFIRM
 
+Decision OI-DEC-06 (approved 13 December 2026): one 3.3 V buck per M.2 slot.
+
 Run: python3 tools/power_budget.py   (writes docs/evidence/stage1-power-budget.json)
 """
 import json
@@ -29,8 +31,8 @@ LOADS = [
     ("RK3588 SoC, all domains",          "VCC4V0_SYS", 10.0, 10.0, "SPEC (peak)"),
     ("LPDDR5, 2 packages",               "VCC4V0_SYS",  1.0,  2.0, "EST: DRAM IDD from the AVL part"),
     ("eMMC + SPI NOR + microSD",         "VCC4V0_SYS",  0.3,  1.0, "EST: via RK806 3.3 V/1.8 V rails"),
-    ("AI M.2 Key-M (Hailo-8L class)",    "3V3_M2",      8.0,  9.9, "SPEC 8 W / LOCK 3.3 V x 3 A"),
-    ("NVMe M.2 2280",                    "3V3_M2",      7.0,  9.9, "SPEC 7 W / LOCK 3.3 V x 3 A"),
+    ("AI M.2 Key-M (Hailo-8L class)",    "3V3_AI",      8.0,  9.9, "SPEC 8 W / LOCK 3.3 V x 3 A"),
+    ("NVMe M.2 2280",                    "3V3_NVME",    7.0,  9.9, "SPEC 7 W / LOCK 3.3 V x 3 A"),
     ("RTL8125BG 2.5GbE",                 "3V3_SYS",     0.8,  1.0, "EST: Realtek datasheet"),
     ("AX210 M.2 Key-E (Wi-Fi 6E + BT)",  "3V3_SYS",     1.5,  2.5, "EST: Intel datasheet"),
     ("2x MIPI CSI cameras (RPi type)",   "3V3_SYS",     0.6,  1.2, "EST: camera module"),
@@ -44,13 +46,14 @@ LOADS = [
     ("40-pin header 5 V allowance",      "5V0_SYS",     0.0,  2.5, "EST: 500 mA allowance"),
 ]
 
-RAIL_V = {"VCC4V0_SYS": 4.0, "3V3_M2": 3.3, "3V3_SYS": 3.3, "5V0_SYS": 5.0}
+RAIL_V = {"VCC4V0_SYS": 4.0, "3V3_AI": 3.3, "3V3_NVME": 3.3, "3V3_SYS": 3.3, "5V0_SYS": 5.0}
 # Converter efficiency from VIN (12 V nominal). EST until the converter part and its curve are fixed.
-EFF = {"VCC4V0_SYS": 0.90, "3V3_M2": 0.90, "3V3_SYS": 0.88, "5V0_SYS": 0.92}
+EFF = {"VCC4V0_SYS": 0.90, "3V3_AI": 0.90, "3V3_NVME": 0.90, "3V3_SYS": 0.88, "5V0_SYS": 0.92}
 PMIC_EFF = 0.85            # RK806 + discrete bucks, 4 V -> SoC rails. EST
 INPUT_PATH_EFF = 0.98      # reverse-polarity / ideal-diode OR path. EST
 CONVERTER_RATING_A = 6.0   # TPS56637 continuous output (Vayu Ultra library part; CONFIRM vs TI datasheet)
-SPEC_BUDGET_W = 30.0
+SPEC_BUDGET_W = 30.0      # original spec figure, kept for reference
+INPUT_RATING_W = 72.0     # OI-DEC-03 approved: input path rated 6 A at 12 V
 
 
 def main():
@@ -60,7 +63,7 @@ def main():
         rails[rail][1] += mx
     out_rows = []
     in_exp = in_max = 0.0
-    for rail in ("VCC4V0_SYS", "3V3_M2", "3V3_SYS", "5V0_SYS"):
+    for rail in ("VCC4V0_SYS", "3V3_AI", "3V3_NVME", "3V3_SYS", "5V0_SYS"):
         exp, mx = rails[rail]
         if rail == "VCC4V0_SYS":   # SoC loads are given at the SoC; the 4 V rail also carries PMIC loss
             exp, mx = exp / PMIC_EFF, mx / PMIC_EFF
@@ -82,6 +85,9 @@ def main():
            "spec_budget_W": SPEC_BUDGET_W,
            "expected_within_spec": in_exp <= SPEC_BUDGET_W * 1.25,
            "worst_within_spec": in_max <= SPEC_BUDGET_W,
+           "input_rating_W": INPUT_RATING_W,
+           "worst_within_input_rating": in_max <= INPUT_RATING_W,
+           "status": "passed" if in_max <= INPUT_RATING_W and not any(r["over_rating"] for r in out_rows) else "failed",
            "estimates_open": sum(1 for l in LOADS if "EST" in l[4])}
     (ROOT / "docs" / "evidence").mkdir(parents=True, exist_ok=True)
     (ROOT / "docs" / "evidence" / "stage1-power-budget.json").write_text(json.dumps(res, indent=2) + "\n")
@@ -95,8 +101,9 @@ def main():
     print(f"\nInput power: expected {in_exp:.1f} W, worst case {in_max:.1f} W (spec budget {SPEC_BUDGET_W:.0f} W)")
     print(f"Input current at 12 V: expected {in_exp/12:.2f} A, worst {in_max/12:.2f} A")
     print(f"Input current at 15 V (PD): expected {in_exp/15:.2f} A, worst {in_max/15:.2f} A")
-    print(f"{'passed' if res['expected_within_spec'] else 'warning'}  power  expected case vs 30 W spec budget")
-    print(f"{'passed' if res['worst_within_spec'] else 'warning'}  power  worst case vs 30 W spec budget")
+    print(f"{'passed' if res['worst_within_input_rating'] else 'failed'}  power  worst case {in_max:.1f} W vs {INPUT_RATING_W:.0f} W input rating")
+    print(f"{'passed' if not any(r['over_rating'] for r in out_rows) else 'failed'}  power  every rail below its converter rating")
+    print(f"{'passed' if res['worst_within_spec'] else 'warning'}  power  worst case vs original 30 W spec figure (reference only)")
     print(f"warning  power  {res['estimates_open']} loads are EST allocations, CONFIRM before converter freeze")
 
 

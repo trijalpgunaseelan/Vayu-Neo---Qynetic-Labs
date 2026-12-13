@@ -25,14 +25,14 @@
     },
     {
       "name": "AI M.2 Key-M (Hailo-8L class)",
-      "rail": "3V3_M2",
+      "rail": "3V3_AI",
       "expected_W": 8.0,
       "worst_W": 9.9,
       "source": "SPEC 8 W / LOCK 3.3 V x 3 A"
     },
     {
       "name": "NVMe M.2 2280",
-      "rail": "3V3_M2",
+      "rail": "3V3_NVME",
       "expected_W": 7.0,
       "worst_W": 9.9,
       "source": "SPEC 7 W / LOCK 3.3 V x 3 A"
@@ -129,15 +129,27 @@
       "eff": 0.9
     },
     {
-      "rail": "3V3_M2",
+      "rail": "3V3_AI",
       "volts": 3.3,
-      "expected_W": 15.0,
-      "worst_W": 19.8,
-      "expected_A": 4.55,
-      "worst_A": 6.0,
+      "expected_W": 8.0,
+      "worst_W": 9.9,
+      "expected_A": 2.42,
+      "worst_A": 3.0,
       "converter_A": 6.0,
-      "worst_load_pct": 100,
-      "over_rating": true,
+      "worst_load_pct": 50,
+      "over_rating": false,
+      "eff": 0.9
+    },
+    {
+      "rail": "3V3_NVME",
+      "volts": 3.3,
+      "expected_W": 7.0,
+      "worst_W": 9.9,
+      "expected_A": 2.12,
+      "worst_A": 3.0,
+      "converter_A": 6.0,
+      "worst_load_pct": 50,
+      "over_rating": false,
       "eff": 0.9
     },
     {
@@ -178,5 +190,8 @@
   "spec_budget_W": 30.0,
   "expected_within_spec": false,
   "worst_within_spec": false,
+  "input_rating_W": 72.0,
+  "worst_within_input_rating": false,
+  "status": "failed",
   "estimates_open": 9
 }

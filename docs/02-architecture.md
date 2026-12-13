@@ -1,6 +1,6 @@
 # Vayu Neo — Architecture (Rev A0)
 
-Stage 1 of the hardware plan, 13 December 2026. Status: **draft for review, not frozen.**
+Stage 1 of the hardware plan, 13 December 2026. Status: **draft; conflict fixes C-01 to C-06 approved 13 December 2026; Rockchip documents pending.**
 
 This document allocates controllers, PHYs and lanes. Ball-level detail is in [`08-soc-pinmux.md`](08-soc-pinmux.md) and the full sheet [`hardware/pinmux/vayu-neo-rk3588-pinmux.csv`](../hardware/pinmux/vayu-neo-rk3588-pinmux.csv). Power is in [`03-power.md`](03-power.md). Blockers and owners are in [`06-open-items.md`](06-open-items.md).
 
@@ -18,7 +18,8 @@ flowchart LR
     OR --> VIN[VIN_SYS 9-20 V]
     VIN --> B4[VCC4V0_SYS buck] --> PMIC[RK806-1 + 3x RK860 + 2x SY8089]
     VIN --> B5[5V0_SYS buck]
-    VIN --> BM2[3V3_M2 buck] --> EF1[eFuse 3 A AI] & EF2[eFuse 3 A NVMe]
+    VIN --> BAI[3V3_AI buck] --> EF1[eFuse 3 A AI]
+    VIN --> BNV[3V3_NVME buck] --> EF2[eFuse 3 A NVMe]
     VIN --> B3[3V3_SYS buck]
   end
 
@@ -159,14 +160,14 @@ The RK3588 has no boot-mode strap pins in the references we hold; the boot ROM p
 
 ## 8. Conflicts and decisions found in Stage 1
 
-| ID | Conflict | Why it is a problem | Proposed fix | Needs |
+| ID | Conflict | Why it is a problem | Fix | Status |
 |---|---|---|---|---|
-| C-01 | **USB 2.0 PHY count.** RK3588 has 4 USB 2.0 PHYs (OTG0, OTG1, HOST0, HOST1). Neo needs 6 USB 2.0 endpoints: USB-C, 2× USB-A 3.0, 2× USB-A 2.0, AX210 Bluetooth | Not enough PHYs; every USB 3 port also needs USB 2.0 | Add a 4-port USB 2.0 hub on HOST0 for the 2 USB-A 2.0 ports and Bluetooth (one spare port). Part chosen in Stage 2 (GL850G class) | your approval |
-| C-02 | **One USB-C cannot be both the HUSB238 power sink and the data port.** HUSB238 is a fixed-function sink: no alternate mode, no data-role control | DP alt mode and OTG host need a PD controller the SoC can drive (FUSB302B + Linux TCPM) | Two USB-C connectors, as on the ROCK 5B: J_PWR (HUSB238, power only) and J_USBC (USB 3 + DP + OTG, FUSB302B). Costs one more edge connector | your approval |
-| C-03 | **30 W budget vs port ratings.** Spec budget gives USB 5 W total. Rated loads (2 × 0.9 A USB 3, 2 × 0.5 A USB 2, 0.9 A USB-C out) are 18.5 W. With conversion losses the spec's own case needs about 42 W at the input; worst case is about 73 W | A 12 V / 3 A adapter (36 W) is short even in the expected case | Size the input path and 5 V buck for 6 A at 12 V; recommend a 12 V / 5 A or 65 W PD adapter; on a smaller adapter, rely on the per-port current limits. See `03-power.md` | your decision on adapter |
-| C-04 | **HUSB238 at 12 V.** USB PD 3.0 fixed PDOs are 5/9/15/20 V; 12 V is optional | Many 45 W adapters have no 12 V PDO, so a 12 V request lands at 5 V and the board can't run | Request 15 V (45 W adapters offer 15 V / 3 A) | your approval |
-| C-05 | **Second GbE option.** A second RJ45 does not fit the Pico-ITX edge alongside RJ45, HDMI, 4× USB-A, 2× USB-C, barrel and 3.5 mm, and GMAC0 pins are in banks whose IO domain we can't place yet | No edge space; unconfirmed domain | Not fitted at A0; pins reserved | your approval |
-| C-06 | **3V3_M2 buck at its limit.** Two slots × 3 A eFuse = 6 A, equal to the 6 A converter rating | No margin if both cards hit their limit together | Keep one 6 A buck (spec case is 4.5 A, 76%) **or** use one buck per slot. Recommendation: one buck per slot, as on Vayu Ultra | your decision |
+| C-01 | **USB 2.0 PHY count.** RK3588 has 4 USB 2.0 PHYs (OTG0, OTG1, HOST0, HOST1). Neo needs 6 USB 2.0 endpoints: USB-C, 2× USB-A 3.0, 2× USB-A 2.0, AX210 Bluetooth | Not enough PHYs; every USB 3 port also needs USB 2.0 | 4-port USB 2.0 hub on HOST0 for the 2 USB-A 2.0 ports and Bluetooth (one spare port). Part chosen in Stage 2 (GL850G class) | **approved 13 December 2026** |
+| C-02 | **One USB-C cannot be both the HUSB238 power sink and the data port.** HUSB238 is a fixed-function sink: no alternate mode, no data-role control | DP alt mode and OTG host need a PD controller the SoC can drive (FUSB302B + Linux TCPM) | Two USB-C connectors, as on the ROCK 5B: J_PWR (HUSB238, power only) and J_USBC (USB 3 + DP + OTG, FUSB302B). Costs one more edge connector | **approved 13 December 2026** |
+| C-03 | **30 W budget vs port ratings.** Spec budget gives USB 5 W total. Rated loads (2 × 0.9 A USB 3, 2 × 0.5 A USB 2, 0.9 A USB-C out) are 18.5 W. With conversion losses the spec's own case needs about 42 W at the input; worst case is about 73 W | A 12 V / 3 A adapter (36 W) is short even in the expected case | Input path and 5 V buck rated 6 A at 12 V; recommended adapter 12 V / 5 A or 65 W PD; per-port current limits on smaller adapters. Worst case 0.6 W over the rating: OI-PWR-11 | **approved 13 December 2026** |
+| C-04 | **HUSB238 at 12 V.** USB PD 3.0 fixed PDOs are 5/9/15/20 V; 12 V is optional | Many 45 W adapters have no 12 V PDO, so a 12 V request lands at 5 V and the board can't run | Request 15 V (45 W adapters offer 15 V / 3 A) | **approved 13 December 2026** |
+| C-05 | **Second GbE option.** A second RJ45 does not fit the Pico-ITX edge alongside RJ45, HDMI, 4× USB-A, 2× USB-C, barrel and 3.5 mm, and GMAC0 pins are in banks whose IO domain we can't place yet | No edge space; unconfirmed domain | Not fitted at A0; pins reserved | **approved 13 December 2026** |
+| C-06 | **3V3_M2 buck at its limit.** Two slots × 3 A eFuse = 6 A, equal to the 6 A converter rating | No margin if both cards hit their limit together | One 3.3 V buck per slot, as on Vayu Ultra | **approved 13 December 2026** |
 | C-07 | **Discrete buck part names.** Spec says RK8602 / RK8603; the ROCK 5B+ schematic copied on Vayu Ultra says RK860-2 / RK860-3 | May be one part with two spellings, or two parts | Confirm the orderable MPN and datasheet with Rockchip | Rockchip |
 | C-08 | **PCIe 3.0 refclk source unknown** | Determines whether Neo needs a clock generator | Ask for the EVB clock section | Rockchip |
 | C-09 | **Codec ADC pin domain.** I2S0_SDI0 is on GPIO1_D4, whose IO domain no reference we hold places | If it is not VCCIO1 1.8 V, the codec link breaks | Keep SDI0; fallback is i2s0_sdi2 on GPIO1_D2 (VCCIO1 known) | Rockchip datasheet |

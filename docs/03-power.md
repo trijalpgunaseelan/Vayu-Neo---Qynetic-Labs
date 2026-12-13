@@ -12,15 +12,16 @@ System-rail numbers come from [`tools/power_budget.py`](../tools/power_budget.py
 USB-C PWR (HUSB238 sink, 15 V request) ─ TVS ─ ideal diode ─┘          │                         ├─ RK860 x3 ─ CPU BIG0, CPU BIG1, NPU
                                                                        │                         └─ SY8089 x2 ─ 1.1 V NLDO supply, 0.9 V VDD2L
                                                                        ├─ TPS56637 ─ 5V0_SYS ──── USB VBUS switches, HDMI 5 V, fan, 40-pin 5 V, hub
-                                                                       ├─ TPS56637 ─ 3V3_M2 ───┬─ eFuse 3 A ─ M.2 AI
-                                                                       │                         └─ eFuse 3 A ─ M.2 NVMe
+                                                                       ├─ TPS56637 ─ 3V3_AI ───── eFuse 3 A ─ M.2 AI
+                                                                       ├─ TPS56637 ─ 3V3_NVME ─── eFuse 3 A ─ M.2 NVMe
                                                                        └─ TPS56637 ─ 3V3_SYS ──── RTL8125BG, M.2 Key-E, cameras, codec, hub, 40-pin 3.3 V
                                                                                      (EN from VCC_3V3_S0)
 ```
 
 - TPS56637 (6 A, 4.5–28 V input) is the converter already in the Vayu Ultra library. Its rating and efficiency must be checked against the TI datasheet before freeze; one part number for all four system bucks keeps the BOM short.
 - Reverse polarity and ORing: one ideal-diode controller plus N-FET per input (the LM74700-Q1 + CSD18540Q5B pair is in the Vayu Ultra library). A TVS on each input.
-- C-06 in `02-architecture.md`: the recommendation is one 3V3 buck per M.2 slot instead of the shared 3V3_M2 drawn above.
+- One 3.3 V buck per M.2 slot (C-06, approved 13 December 2026), so one card hitting its limit can't starve the other.
+- Input path, connectors and 5 V buck rated 6 A at 12 V (C-03, approved). The 12 V barrel jack must be rated at least 6 A; many common 5.5 × 2.1 mm jacks are rated well below that, so this is a Stage 2 part check (OI-PWR-10).
 
 ## 2. System rail budget
 
@@ -29,11 +30,12 @@ Output of `python3 tools/power_budget.py`:
 | Rail | V | Expected W | Worst W | Expected A | Worst A | Converter A | Worst load |
 |---|---|---|---|---|---|---|---|
 | VCC4V0_SYS | 4.0 | 13.29 | 15.29 | 3.32 | 3.82 | 6.0 | 64% |
-| 3V3_M2 | 3.3 | 15.0 | 19.8 | 4.55 | 6.0 | 6.0 | 100%, at rating |
+| 3V3_AI | 3.3 | 8.0 | 9.9 | 2.42 | 3.0 | 6.0 | 50% |
+| 3V3_NVME | 3.3 | 7.0 | 9.9 | 2.12 | 3.0 | 6.0 | 50% |
 | 3V3_SYS | 3.3 | 3.3 | 6.95 | 1.0 | 2.11 | 6.0 | 35% |
 | 5V0_SYS | 5.0 | 5.8 | 22.3 | 1.16 | 4.46 | 6.0 | 74% |
 
-Input power: expected 42.3 W, worst case 72.6 W (spec budget 30 W).
+Input power: expected 42.3 W, worst case 72.6 W (approved input rating 72 W; original spec figure 30 W).
 Input current at 12 V: expected 3.53 A, worst 6.05 A. At 15 V (PD): expected 2.82 A, worst 4.84 A.
 
 "Expected" uses the spec's figures (SoC 10 W peak, AI card 8 W, NVMe 7 W, USB 5 W) plus the loads the spec leaves out. "Worst" uses connector and standard ratings (USB 3 0.9 A, USB 2 0.5 A, Type-C 0.9 A, M.2 eFuse 3 A). VCC4V0_SYS includes PMIC conversion loss (85%, estimate).
@@ -45,8 +47,8 @@ Input current at 12 V: expected 3.53 A, worst 6.05 A. At 15 V (PD): expected 2.8
 | RK3588 SoC, all domains | VCC4V0_SYS | 10.0 | 10.0 | spec (peak) |
 | LPDDR5, 2 packages | VCC4V0_SYS | 1.0 | 2.0 | estimate: DRAM IDD from the AVL part |
 | eMMC + SPI NOR + microSD | VCC4V0_SYS | 0.3 | 1.0 | estimate |
-| AI M.2 Key-M | 3V3_M2 | 8.0 | 9.9 | spec 8 W; locked 3.3 V × 3 A eFuse |
-| NVMe M.2 2280 | 3V3_M2 | 7.0 | 9.9 | spec 7 W; locked 3.3 V × 3 A eFuse |
+| AI M.2 Key-M | 3V3_AI | 8.0 | 9.9 | spec 8 W; locked 3.3 V × 3 A eFuse |
+| NVMe M.2 2280 | 3V3_NVME | 7.0 | 9.9 | spec 7 W; locked 3.3 V × 3 A eFuse |
 | RTL8125BG | 3V3_SYS | 0.8 | 1.0 | estimate: Realtek datasheet |
 | AX210 (M.2 Key-E) | 3V3_SYS | 1.5 | 2.5 | estimate: Intel datasheet |
 | 2× MIPI CSI cameras | 3V3_SYS | 0.6 | 1.2 | estimate |
@@ -61,13 +63,20 @@ Input current at 12 V: expected 3.53 A, worst 6.05 A. At 15 V (PD): expected 2.8
 
 Nine loads are estimates. Each becomes a datasheet value or an EVT measurement before the converters are frozen (OI-PWR-03).
 
-### Risk: the 30 W budget does not hold (C-03)
+### The 30 W budget does not hold (C-03, fix approved 13 December 2026)
 
-The spec's own case needs about 42 W at the input once you add the parts it leaves out and the conversion losses. A 12 V / 3 A adapter (36 W) is short; a 45 W PD adapter at 15 V / 3 A covers the expected case but not the worst case. Proposed fix:
+The spec's own case needs about 42 W at the input once you add the parts it leaves out and the conversion losses. A 12 V / 3 A adapter (36 W) is short; a 45 W PD adapter at 15 V / 3 A covers the expected case but not the worst case. Approved fix:
 
 1. Rate the input path, connectors and 5 V buck for 6 A at 12 V (72 W).
 2. Ship or recommend a 12 V / 5 A barrel adapter or a 65 W PD adapter.
 3. On a smaller adapter, the per-port limits (USB switches, M.2 eFuses) cap the draw. U-Boot reads the HUSB238 contract and DCIN_DET, and QyneticOS warns when the adapter is under 45 W.
+
+**Open (OI-PWR-11):** the worst case, 72.6 W, is 0.6 W over the approved 72 W input rating (`passed`/`failed` lines from the script below). It assumes every USB port, both M.2 eFuse limits and both 40-pin allowances at maximum at the same time. Options: (a) cut the 40-pin 5 V allowance from 500 mA to 300 mA, which brings the worst case to about 71.5 W; (b) rate the input for 7 A; (c) accept it, since the stacked case is not physically plausible and every port is current-limited. Recommendation: (a), because (b) needs a barrel jack rated above 7 A.
+
+```
+failed  power  worst case 72.6 W vs 72 W input rating
+passed  power  every rail below its converter rating
+```
 
 The "SoC 10 W peak" line is from the spec, not a Rockchip number. Replace it with the RK3588 datasheet / HDG figure when available (OI-PWR-01).
 
@@ -124,7 +133,7 @@ The RK806 OTP sequence and the order of the RK860 enables (shared PM_BIG_NPU_EN 
 
 - DC input: TVS, reverse-polarity blocking by the ideal-diode FET, input fuse or eFuse sized for 6 A.
 - USB-C PWR: TVS on VBUS rated for 20 V operation; HUSB238 keeps VBUS at 5 V until a contract is made.
-- M.2: one 3.3 V eFuse per slot, current limit 3 A (locked A0), open-drain fault wired-OR to M2_FLT_N (GPIO1_D1). Part TBD in Stage 2 (OI-PWR-05).
+- M.2: one 3.3 V buck and one 3.3 V eFuse per slot, current limit 3 A (locked A0), open-drain fault wired-OR to M2_FLT_N (GPIO1_D1). Part TBD in Stage 2 (OI-PWR-05).
 - USB: current-limited VBUS switch per port pair; USB-C data port source limited to 0.9 A (1.5 A option).
 - Thermal: TSADC_SHUT hardware shutdown to the PMIC; PWM fan on PWM8.
 

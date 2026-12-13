@@ -1,6 +1,6 @@
 # Vayu Neo — Specification (Rev A0)
 
-Source: "Vayu Neo — Board Specification", Rev A0 draft, 13 December 2026, plus the locked A0 decisions of 13 December 2026. Items marked **changed** follow the Stage 1 conflicts in [`02-architecture.md`](02-architecture.md) §8 and wait for your approval.
+Source: "Vayu Neo — Board Specification", Rev A0 draft, 13 December 2026, plus the locked A0 decisions of 13 December 2026. Items marked **changed** follow the Stage 1 conflict fixes C-01 to C-06 in [`02-architecture.md`](02-architecture.md) §8, approved 13 December 2026.
 
 Specifications and pricing are indicative and evolve through development and certification.
 
@@ -63,8 +63,8 @@ Specifications and pricing are indicative and evolve through development and cer
 | Item | Value |
 |---|---|
 | Input | 12 V barrel (5.5 × 2.1 mm) or USB-C PD sink (HUSB238). **changed:** PD request 15 V (C-04) |
-| Budget | **changed:** expected 42 W, worst case 73 W at the input (C-03). Recommended adapter 12 V / 5 A or 65 W PD |
-| Rails | VIN → 4 V (RK806 + discrete bucks), 5 V, 3.3 V for M.2, 3.3 V system |
+| Budget | **changed:** expected 42 W, worst case 73 W at the input (C-03). Input rated 6 A at 12 V. Recommended adapter 12 V / 5 A or 65 W PD |
+| Rails | VIN → 4 V (RK806 + discrete bucks), 5 V, one 3.3 V buck per M.2 slot (**changed**, C-06), 3.3 V system |
 | Protection | reverse polarity and TVS on both inputs; ESD on every external port (IEC 61000-4-2) |
 
 ## Mechanical and environment
