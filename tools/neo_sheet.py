@@ -79,9 +79,9 @@ class NeoSheet(Sheet):
             x, y = self.cx - x0 + 3, self.cy - y0 + 3
             self.cx += w
             self.rowh = max(self.rowh, h)
-        if value and "[CONFIRM]" in value:
+        if value and "CONFIRM" in value:
             self.confirms.append((self.fname, ref, value, mpn))
-        if mpn and "CONFIRM" in mpn and not (value and "[CONFIRM]" in value):
+        if mpn and "CONFIRM" in mpn and not (value and "CONFIRM" in value):
             self.confirms.append((self.fname, ref, value or "", mpn))
         super().add(ref, sym, x, y, nets, value=value, fp=fp, mpn=mpn, dnp=dnp, unit=unit)
 

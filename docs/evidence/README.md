@@ -7,3 +7,8 @@ Every check result is saved here as JSON by the tool that produced it. A stage i
 | `stage1-pinmux-check.json` | `tools/neo_pinmux.py` | 1 | 1088 balls assigned; mux, domain, duplicate and header checks clean **against secondary sources**. `primary_source_checked` stays `false` until the RK3588 datasheet is checked |
 | `stage1-pinmux-selftest.json` | `tools/neo_pinmux.py` | 1 | the checker caught every injected fault |
 | `stage1-power-budget.json` | `tools/power_budget.py` | 1 | worst case within the approved 72 W input rating and every rail below its converter rating. Passes at 71.5 W after OI-PWR-11 |
+| `stage3-generator-check.json` | `tools/gen_neo.py` | 3 | every footprint exists, every symbol pin has a pad, no duplicate references. Also lists every CONFIRM value and every PWR_FLAG net |
+| `stage3-netlist-check.json` | `tools/check_netlist.py` | 3 | no split or single-pin nets, every SoC signal reaches another part, no driver conflicts, every power input driven |
+| `stage3-decoupling-check.json` | `tools/check_decoupling.py` | 3 | each SoC rail has its planned caps; each IC supply net has a cap |
+| `stage3-erc.json` | KiCad 9.0.3 `kicad-cli sch erc` via `tools/run_erc.sh` | 3 | 0 errors and 0 warnings, all rules |
+| `stage3-erc-selftest.json` | `tools/erc_selftest.py` | 3 | ERC caught each injected fault, so the clean result above is real |

@@ -2,7 +2,7 @@
 
 Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 to C-06 approved; Rockchip documents on their way). Owner is who must answer. A stage gate can't close while one of its blockers is open.
 
-## Blocking Stage 1 sign-off
+## Blocking sign-off (Stages 1 to 3, and placement)
 
 | ID | Item | Owner | Blocks | Status |
 |---|---|---|---|---|
@@ -10,6 +10,8 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-SRC-02 | **RK3588 hardware design guide** (decoupling, unused-pin handling, layout rules incl. LPDDR5) | Rockchip | Stages 1, 3, 6 | open |
 | OI-SRC-03 | **RK3588 EVB schematic and layout** (power tree, PCIe refclk, DDR placement) | Rockchip | Stages 1, 3, 5, 6 | open |
 | OI-SRC-04 | **RK3588 DRAM support list** (LPDDR5 8 GB and 16 GB, 2 packages) | Rockchip | DRAM part, footprint, `ddrcheck` table | open |
+| OI-SRC-06 | Vendor datasheet hosts and LCSC/Mouser return 403 through the build proxy. Allow them, or drop datasheet PDFs and LCSC/Mouser cart exports into `tools/data/` | you | every datasheet CONFIRM, BOM alternates and Rs. prices | open |
+| OI-SRC-07 | LPDDR5 footprint is a placeholder until the AVL part is chosen (needs OI-SRC-04) | Rockchip, then us | **placement and DDR routing (Stages 5, 6)** | open |
 | OI-SRC-05 | Get the documents above into a place this session can read (repo, attached Mac folder, or allowed host) | you | reading the documents above | in progress: documents coming |
 
 ## Decisions for you
@@ -29,6 +31,9 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-DEC-05 | Second GbE not fitted at A0; GMAC0 pins reserved | C-05 | approved 13 December 2026 |
 | OI-DEC-06 | One 3.3 V buck per M.2 slot (3V3_AI, 3V3_NVME) | C-06 | approved 13 December 2026 |
 | OI-DEC-07 | Camera and DSI connectors use the Raspberry Pi 5 22-pin layout, 3.3 V I2C | `02` §9 | approved 13 December 2026 |
+| OI-DEC-08 | Codec ES8388 in place of ES8316 (same class; ES8316 has no library data or reachable datasheet) | `10` §3 | decided 13 December 2026 under your "best decisions" instruction; reversible until layout |
+| OI-DEC-09 | M.2 slot protection AP22816 current-limited switch until a 3 A eFuse datasheet is available | `10` §3 | decided 13 December 2026; see OI-PWR-05 |
+| OI-DEC-10 | NOR-disable jumper pulls FSPI_CLK low through 22 Ω (ROCK 5B+), not CS0 high | `02` §7 | decided 13 December 2026 |
 | OI-PWR-11 | 40-pin 5 V allowance 300 mA; worst case 71.5 W inside the 72 W rating | `03` §2 | approved 13 December 2026 |
 
 ## Rockchip questions (FAE)
@@ -61,11 +66,22 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-AXL-01 | Axelera Metis M.2 behaviour at Gen3 ×2 | Axelera |
 | OI-INT-01 | AX210 3.3 V peak current; SUSCLK needed? | Intel datasheet |
 | OI-PWR-03 | Replace the nine EST loads in `tools/power_budget.py` with datasheet values (DRAM, eMMC, RTL8125BG, AX210, cameras, fan, misc) | Stage 2 datasheets |
-| OI-PWR-05 | 3.3 V / 3 A eFuse part and datasheet | Stage 2 |
+| OI-PWR-05 | 3.3 V / 3 A eFuse part and datasheet; until then AP22816AKEWT, whose 3 A limit is CONFIRM | Stage 2, Diodes datasheet |
 | OI-PWR-09 | HUSB238 VSET/ISET resistor values for 15 V / 3 A | Hynetic datasheet |
 | OI-PWR-10 | 12 V barrel jack rated at least 6 A (many 5.5 × 2.1 mm jacks are rated far lower) | Stage 2 |
 | OI-MECH-01 | Pico-ITX mounting-hole positions from the official drawing | you / Stage 5 |
-| OI-MECH-02 | Raspberry Pi 5 22-pin CSI/DSI connector pinout from the RPi 5 schematic | Stage 2 |
+| OI-MECH-02 | ~~Raspberry Pi 5 22-pin CSI/DSI connector pinout~~ **closed 13 December 2026**: taken from the raspberrypi/documentation repo (`tools/data/sources/rpi-camera-pinouts.adoc`) | done |
+| OI-MECH-03 | TE 2-1734839-2 contact side (top/bottom) must match the Pi 5 22-pin cable | TE drawing + a Pi 5 cable sample |
+| OI-AUD-01 | ES8388 VREF/ADCVREF/VMID caps, 100 µF DC-block, mic-bias 2.2k/1k values (marked CONFIRM on sheet 11) | Everest datasheet |
+| OI-AUD-02 | PJ31060-I pole order vs CTIA (T=L, R1=R, R2=GND, S=MIC) and tip-switch pin | jack drawing |
+| OI-USB-01 | USB2514B straps (4× 10k), RBIAS 12k, 24 MHz crystal with 18 pF / 1 MΩ, VDD caps | Microchip datasheet |
+| OI-PWR-12 | SMBJ22A clamp vs TPS56637 VIN absolute maximum; LM74700 VCAP value | TI, Littelfuse datasheets |
+| OI-PWR-13 | TPS56637 EN rising threshold (sets the 100k/22k start voltage, about 6.7 V assumed) | TI datasheet |
+| OI-PWR-14 | DMP3013SFV Vds and Id vs 20 V / 4.8 A on the PD path | Diodes datasheet |
+| OI-ESD-01 | ESD part choice: 33 places use a "5 V, ≤ 0.5 pF, BTR04G02 class" placeholder; CC lines need VRWM ≥ 24 V | Stage 7 part selection |
+| OI-ESD-02 | 40-pin header has no ESD. Add low-capacitance ESD on the user pins, or state the header is an internal port in the IEC 61000-4-2 test plan | us, Stage 7; you to agree the test plan |
+| OI-HDMI-01 | HDMI +5 V (VD_TX_5V) has a Schottky but no current limit. Add a current-limited switch or PTC per the HDMI source +5 V requirement | HDMI spec clause, Stage 7 |
+| OI-LED-01 | Status LED FET with Vgs(th) ≤ 1.0 V driven from 1.8 V GPIO (DMG2302U class) | Stage 7 part selection |
 | OI-FAB-01 | 8-layer HDI stack-up and impedance table | the fab, Stage 4 |
 
 ## Cross-repository findings (Vayu Ultra not modified)

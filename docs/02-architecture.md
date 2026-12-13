@@ -1,6 +1,6 @@
 # Vayu Neo — Architecture (Rev A0)
 
-Stage 1 of the hardware plan, 13 December 2026. Status: **draft; conflict fixes C-01 to C-06 approved 13 December 2026; Rockchip documents pending.**
+Stage 1 of the hardware plan, 13 December 2026. Status: **draft; conflict fixes C-01 to C-06 approved 13 December 2026; Rockchip documents pending.** Updated at Stage 3 (13 December 2026): codec, hub crystal, RTC, NOR-disable circuit, refclk generator and HDMI FRL termination enable now match the schematic.
 
 This document allocates controllers, PHYs and lanes. Ball-level detail is in [`08-soc-pinmux.md`](08-soc-pinmux.md) and the full sheet [`hardware/pinmux/vayu-neo-rk3588-pinmux.csv`](../hardware/pinmux/vayu-neo-rk3588-pinmux.csv). Power is in [`03-power.md`](03-power.md). Blockers and owners are in [`06-open-items.md`](06-open-items.md).
 
@@ -43,7 +43,7 @@ flowchart LR
   SOC -- CSI0 4-lane --> C0[CAM0 22-pin]
   SOC -- CSI1 4-lane --> C1[CAM1 22-pin]
   SOC -- DC-PHY0 TX 4-lane --> DSI[DSI 22-pin]
-  SOC -- I2S0 --> COD[ES8316] --> JACK[3.5 mm]
+  SOC -- I2S0 --> COD[ES8388] --> JACK[3.5 mm]
   SOC --- HDR[40-pin header]
 ```
 
@@ -58,7 +58,7 @@ flowchart LR
 | Combo PHY2 | USB 3 host (xHCI host 2) | USB 3.1 Gen1 | USB-A 3.0 #2 | — | Locked A0. SATA/PCIe on this PHY unavailable |
 | USBDP PHY0 | USB 3 OTG + DP0 | USB 3.1 Gen1 + DP 1.4 | USB-C data port | FUSB302B on I2C1, CC_INT_L GPIO3_C1, SBU DC sense GPIO0_C4/C5 | 4-lane DP excludes USB 3 on this port; 2-lane DP + USB 3 concurrent |
 | USBDP PHY1 | USB 3 host | USB 3.1 Gen1 | USB-A 3.0 #1 | — | SSTX1/SSRX1 used, lane 2 and SBU NC (as ROCK 5B+) |
-| HDMI/eDP TX0 | HDMI 2.1 TX | 4 lanes, TMDS or FRL | HDMI type A | DDC/CEC/HPD hdmim0 (GPIO4_B7, C0, C1, GPIO1_A5) | Locked A0: native, no LT8918 |
+| HDMI/eDP TX0 | HDMI 2.1 TX | 4 lanes, TMDS or FRL | HDMI type A | DDC/CEC/HPD hdmim0 (GPIO4_B7, C0, C1, GPIO1_A5) | Locked A0: native, no LT8918. GPIO3_C6 = HDMI0_TX_ON_H switches the FRL 499 Ω termination (ROCK 5B+ p17) |
 | MIPI CSI0 D-PHY RX | CSI host 0 | 4-lane (CLK0 + D0–D3) | CAM0 22-pin | I2C5 m2, CAM0_PWR_EN | CLK1 NC |
 | MIPI CSI1 D-PHY RX | CSI host 1 | 4-lane | CAM1 22-pin | I2C4 m3, CAM1_PWR_EN | CLK1 NC |
 | MIPI DC-PHY0 TX | DSI-2 host 0 (D-PHY mode) | 4-lane | DSI 22-pin | I2C7 m3, DSI_IO0/1 | DC-PHY0 RX and DC-PHY1 unused |
@@ -94,8 +94,8 @@ Gen3 ×2 is 2 × 8 GT/s × 128/130 ≈ 15.75 Gb/s ≈ 1.97 GB/s per direction be
 | CPU big-core bucks | I2C0 m2 | PMUIO2 3.3 V | 2× RK860 (big0, big1) |
 | NPU buck, RTC, Type-C | I2C1 m2 | PMUIO2 3.3 V | RK860 (NPU), HYM8563, FUSB302B. Addresses CONFIRM |
 | 40-pin ID EEPROM | I2C2 m0 | PMUIO2 3.3 V | pins 27/28 |
-| Audio codec control | I2C3 m0 | VCCIO1 1.8 V | ES8316 |
-| Audio data | I2S0 (MCLK, SCLK, LRCK, SDO0, SDI0) | VCCIO1 1.8 V | ES8316 |
+| Audio codec control | I2C3 m0 | VCCIO1 1.8 V | ES8388 (Stage 2 change, `10` §3) |
+| Audio data | I2S0 (MCLK, SCLK, LRCK, SDO0, SDI0) | VCCIO1 1.8 V | ES8388 (Stage 2 change, `10` §3) |
 | CAM1 | I2C4 m3 | VCCIO4 3.3 V | 22-pin FPC |
 | CAM0 | I2C5 m2 | VCCIO6 3.3 V | 22-pin FPC |
 | DSI touch / panel | I2C7 m3 | VCCIO6 3.3 V | 22-pin FPC |
@@ -118,12 +118,12 @@ Second GbE (RTL8211F on GMAC0) is not fitted at A0. Its RGMII pins (GPIO2_A6–C
 | Clock | Source | Frequency | Consumers | Status |
 |---|---|---|---|---|
 | SoC main | 24 MHz crystal on XIN_24M/XOUT_24M | 24 MHz | All SoC PLLs, USB 2.0 PHYs, combo PHYs, USBDP PHYs, HDMI PHY, MIPI PHYs | Crystal load, ESR and tolerance from HDG: CONFIRM |
-| Sleep clock | HYM8563 CLKOUT (32.768 kHz crystal on the RTC) → GPIO0_B2 `clk32k_in` | 32.768 kHz | SoC PMU, RTC timekeeping | Whether the EVB feeds 32 kHz from the RTC or elsewhere: CONFIRM |
-| PCIe 3.0 refclk | **Open:** external 100 MHz HCSL generator, ≥ 4 outputs (PHY port 0 in, PHY port 1 in, AI slot, NVMe slot), or SoC-sourced | 100 MHz | PCIE30 PHY, M.2 AI, M.2 NVMe | Direction of PCIE30_PORTx_REF_CLK balls and the EVB clock part: CONFIRM (OI-CLK-01) |
+| Sleep clock | PCF8563T CLKOUT (HYM8563 is the pin-compatible second source) (32.768 kHz crystal on the RTC) → GPIO0_B2 `clk32k_in` | 32.768 kHz | SoC PMU, RTC timekeeping | Whether the EVB feeds 32 kHz from the RTC or elsewhere: CONFIRM |
+| PCIe 3.0 refclk | **Schematic A0:** Renesas 9FGV0841 generator (25 MHz crystal, 1.8 V): DIF0/1 → PHY port 0/1 refclk in, DIF2 → AI slot, DIF3 → NVMe slot. Drop it if Rockchip confirms SoC-sourced clocks | 100 MHz | PCIE30 PHY, M.2 AI, M.2 NVMe | Direction of PCIE30_PORTx_REF_CLK balls and the EVB clock part: CONFIRM (OI-CLK-01) |
 | PCIe 2.1 refclk | Combo PHY REFCLK outputs PCIE20_0/1_REFCLK | 100 MHz | RTL8125BG, M.2 Key-E | Output direction and spread-spectrum setting: CONFIRM |
 | Ethernet | 25 MHz crystal on RTL8125BG | 25 MHz | RTL8125BG | per Realtek reference |
-| USB 2.0 hub | 12 MHz crystal (hub part TBD) | 12 MHz | hub | per hub datasheet |
-| Audio | I2S0_MCLK from SoC | 12.288 / 11.2896 MHz | ES8316 | |
+| USB 2.0 hub | 24 MHz crystal on USB2514B XTALIN/XTALOUT (Stage 1 said 12 MHz; corrected at Stage 3) | 24 MHz | USB2514B | Load caps 18 pF and 1 MΩ: CONFIRM (OI-USB-01) |
+| Audio | I2S0_MCLK from SoC | 12.288 / 11.2896 MHz | ES8388 | |
 | AX210 SUSCLK | optional: RTC 32.768 kHz to M.2 Key-E SUSCLK | 32.768 kHz | AX210 | optional; CONFIRM with Intel |
 | Camera, panel | on the module | — | — | RPi modules carry their own oscillator |
 
@@ -149,7 +149,7 @@ The RK3588 has no boot-mode strap pins in the references we hold; the boot ROM p
 |---|---|---|---|
 | Boot order | SPI NOR (FSPI M2) → eMMC → microSD → USB MaskROM | as spec | Spec order; boot ROM probe order and FSPI M2 support: CONFIRM. ROCK 5B+ boots from FSPI M2 (secondary evidence) |
 | Recovery / MaskROM button | pulls SARADC_VIN1_KEY/RECOVERY to GND; 10 kΩ pull-up to SARADC_AVDD_1V8 | released | Ball name says KEY/RECOVERY. Whether the boot ROM itself enters MaskROM on this pin or U-Boot does: CONFIRM |
-| SPI NOR boot disable | 2-pin pad holds FSPI_CS0_N high through 1 kΩ | open | Lets you skip a corrupt NOR without the button |
+| SPI NOR boot disable | Jumper J600 turns on Q600, which pulls FSPI_CLK to GND through 22 Ω (ROCK 5B+ circuit). The Stage 1 plan, a 1 kΩ pull on CS0, cannot override the SoC driver and is dropped | open | Lets you skip a corrupt NOR without the button |
 | microSD detect | SDMMC_DET on GPIO0_A4, pull-up, card switch to GND | — | Also gates the SDMMC/JTAG pin sharing in the GRF: CONFIRM |
 | USB OTG for MaskROM | USB-C data port, TYPEC0 OTG | device mode in MaskROM | |
 | IO-domain voltages | PMUIO1 1.8, PMUIO2 3.3, VCCIO1 1.8, VCCIO2 SD, VCCIO3 1.8, VCCIO4/5/6 3.3, EMMCIO 1.8 V | fixed by rails | Kernel `io-domains` node must match; a mismatch can damage pads |
@@ -178,4 +178,4 @@ The RK3588 has no boot-mode strap pins in the references we hold; the boot ROM p
 ## 9. Raspberry Pi compatibility notes
 
 - The 40-pin header follows the Raspberry Pi physical layout (pin table in `08-soc-pinmux.md`). Linux names differ (for example `/dev/ttyS6`, `i2c-8`, `spidev0`); a QyneticOS overlay maps them.
-- The camera and DSI connectors use the 22-pin, 0.5 mm Raspberry Pi 5 layout (OI-DEC-07, approved 13 December 2026). The pinout is checked against the Raspberry Pi 5 documentation in Stage 2 (OI-MECH-02).
+- The camera and DSI connectors use the 22-pin, 0.5 mm Raspberry Pi 5 layout (OI-DEC-07, approved 13 December 2026). The pinout comes from the Raspberry Pi documentation repository (`tools/data/sources/rpi-camera-pinouts.adoc`, primary source); OI-MECH-02 is closed. Contact side vs the Pi 5 cable is OI-MECH-03.
