@@ -43,7 +43,7 @@ LOADS = [
     ("USB-C data port VBUS out (OTG)",   "5V0_SYS",     1.0,  4.5, "TYPEC 0.9 A x 5 V"),
     ("HDMI +5V",                         "5V0_SYS",     0.3,  0.3, "HDMI 55 mA"),
     ("Fan 5 V, 30 mm",                   "5V0_SYS",     0.5,  1.0, "EST: fan datasheet"),
-    ("40-pin header 5 V allowance",      "5V0_SYS",     0.0,  2.5, "EST: 500 mA allowance"),
+    ("40-pin header 5 V allowance",      "5V0_SYS",     0.0,  1.5, "OI-PWR-11 approved: 300 mA allowance"),
 ]
 
 RAIL_V = {"VCC4V0_SYS": 4.0, "3V3_AI": 3.3, "3V3_NVME": 3.3, "3V3_SYS": 3.3, "5V0_SYS": 5.0}

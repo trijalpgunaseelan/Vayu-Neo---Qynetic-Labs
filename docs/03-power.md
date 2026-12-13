@@ -33,10 +33,15 @@ Output of `python3 tools/power_budget.py`:
 | 3V3_AI | 3.3 | 8.0 | 9.9 | 2.42 | 3.0 | 6.0 | 50% |
 | 3V3_NVME | 3.3 | 7.0 | 9.9 | 2.12 | 3.0 | 6.0 | 50% |
 | 3V3_SYS | 3.3 | 3.3 | 6.95 | 1.0 | 2.11 | 6.0 | 35% |
-| 5V0_SYS | 5.0 | 5.8 | 22.3 | 1.16 | 4.46 | 6.0 | 74% |
+| 5V0_SYS | 5.0 | 5.8 | 21.3 | 1.16 | 4.26 | 6.0 | 71% |
 
-Input power: expected 42.3 W, worst case 72.6 W (approved input rating 72 W; original spec figure 30 W).
-Input current at 12 V: expected 3.53 A, worst 6.05 A. At 15 V (PD): expected 2.82 A, worst 4.84 A.
+Input power: expected 42.3 W, worst case 71.5 W (approved input rating 72 W; original spec figure 30 W).
+Input current at 12 V: expected 3.53 A, worst 5.96 A. At 15 V (PD): expected 2.82 A, worst 4.76 A.
+
+```
+passed  power  worst case 71.5 W vs 72 W input rating
+passed  power  every rail below its converter rating
+```
 
 "Expected" uses the spec's figures (SoC 10 W peak, AI card 8 W, NVMe 7 W, USB 5 W) plus the loads the spec leaves out. "Worst" uses connector and standard ratings (USB 3 0.9 A, USB 2 0.5 A, Type-C 0.9 A, M.2 eFuse 3 A). VCC4V0_SYS includes PMIC conversion loss (85%, estimate).
 
@@ -59,9 +64,9 @@ Input current at 12 V: expected 3.53 A, worst 6.05 A. At 15 V (PD): expected 2.8
 | USB-C data port VBUS out | 5V0_SYS | 1.0 | 4.5 | Type-C: 0.9 A |
 | HDMI +5V | 5V0_SYS | 0.3 | 0.3 | HDMI: 55 mA |
 | Fan 5 V | 5V0_SYS | 0.5 | 1.0 | estimate |
-| 40-pin 5 V allowance | 5V0_SYS | 0.0 | 2.5 | estimate, 500 mA |
+| 40-pin 5 V allowance | 5V0_SYS | 0.0 | 1.5 | 300 mA allowance (OI-PWR-11, approved) |
 
-Nine loads are estimates. Each becomes a datasheet value or an EVT measurement before the converters are frozen (OI-PWR-03).
+Eight loads are estimates. Each becomes a datasheet value or an EVT measurement before the converters are frozen (OI-PWR-03).
 
 ### The 30 W budget does not hold (C-03, fix approved 13 December 2026)
 
@@ -71,12 +76,7 @@ The spec's own case needs about 42 W at the input once you add the parts it leav
 2. Ship or recommend a 12 V / 5 A barrel adapter or a 65 W PD adapter.
 3. On a smaller adapter, the per-port limits (USB switches, M.2 eFuses) cap the draw. U-Boot reads the HUSB238 contract and DCIN_DET, and QyneticOS warns when the adapter is under 45 W.
 
-**Open (OI-PWR-11):** the worst case, 72.6 W, is 0.6 W over the approved 72 W input rating (`passed`/`failed` lines from the script below). It assumes every USB port, both M.2 eFuse limits and both 40-pin allowances at maximum at the same time. Options: (a) cut the 40-pin 5 V allowance from 500 mA to 300 mA, which brings the worst case to about 71.5 W; (b) rate the input for 7 A; (c) accept it, since the stacked case is not physically plausible and every port is current-limited. Recommendation: (a), because (b) needs a barrel jack rated above 7 A.
-
-```
-failed  power  worst case 72.6 W vs 72 W input rating
-passed  power  every rail below its converter rating
-```
+**Closed (OI-PWR-11, approved 13 December 2026):** the 40-pin 5 V allowance is 300 mA, which brings the stacked worst case to 71.5 W, inside the 72 W input rating. The header 5 V pins get a 300 mA-class current limit or PTC at schematic stage, and the limit is printed in the docs.
 
 The "SoC 10 W peak" line is from the spec, not a Rockchip number. Replace it with the RK3588 datasheet / HDG figure when available (OI-PWR-01).
 

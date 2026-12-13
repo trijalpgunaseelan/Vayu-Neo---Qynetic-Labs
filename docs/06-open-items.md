@@ -16,8 +16,7 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 
 | ID | Decision | Recommendation | Ref | Status |
 |---|---|---|---|---|
-| OI-DEC-07 | Camera and DSI connectors use the Raspberry Pi 5 22-pin layout, 3.3 V I2C | yes | `02-architecture.md` §9 | open |
-| OI-PWR-11 | Worst case 72.6 W is 0.6 W over the approved 72 W input rating: (a) 40-pin 5 V allowance 300 mA, (b) rate input 7 A, (c) accept | (a) | `03-power.md` §2 | open |
+| — | none open | | | |
 
 ## Closed decisions
 
@@ -29,6 +28,8 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-DEC-04 | HUSB238 requests 15 V | C-04 | approved 13 December 2026 |
 | OI-DEC-05 | Second GbE not fitted at A0; GMAC0 pins reserved | C-05 | approved 13 December 2026 |
 | OI-DEC-06 | One 3.3 V buck per M.2 slot (3V3_AI, 3V3_NVME) | C-06 | approved 13 December 2026 |
+| OI-DEC-07 | Camera and DSI connectors use the Raspberry Pi 5 22-pin layout, 3.3 V I2C | `02` §9 | approved 13 December 2026 |
+| OI-PWR-11 | 40-pin 5 V allowance 300 mA; worst case 71.5 W inside the 72 W rating | `03` §2 | approved 13 December 2026 |
 
 ## Rockchip questions (FAE)
 
