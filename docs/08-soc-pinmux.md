@@ -35,17 +35,17 @@ Checks run: every planned GPIO exists on exactly one ball; every function is a m
 | ddr | 149 |
 | unused | 106 |
 | usb | 34 |
+| display | 29 |
 | gpio40 | 28 |
 | pcie | 28 |
-| display | 28 |
 | camera | 26 |
 | storage | 26 |
 | analog-ref | 17 |
 | power | 17 |
 | clock | 11 |
 | audio | 8 |
-| misc | 8 |
 | wifi | 8 |
+| misc | 7 |
 | ethernet | 4 |
 | debug | 2 |
 | boot | 1 |
@@ -227,7 +227,7 @@ VCCIO1 and VCCIO3 stay at 1.8 V and VCCIO4/5/6 at 3.3 V, the same as the ROCK 5B
 | GPIO3_C3 | Y30 | DSI_IO0 | gpio | 0 | DSI FPC GPIO (panel reset) |
 | GPIO3_C4 | AH26 | FSPI_CS0_N | fspi_cs0n_m2 | 2 | 16 MB SPI NOR boot (FSPI M2, as ROCK 5B+) |
 | GPIO3_C5 | AH25 | DSI_IO1 | gpio | 0 | DSI FPC GPIO (backlight enable) |
-| GPIO3_C6 | AG26 | TP_SPARE2 | gpio | 0 | spare, test pad |
+| GPIO3_C6 | AG26 | HDMI0_TX_ON_H | gpio | 0 | HDMI TX0 FRL 499 R termination enable (ROCK 5B+ p17 circuit) |
 | GPIO3_C7 | AJ24 | LAN_CLKREQ_N | pcie20x1_2_clkreqn_m0 | 4 | RTL8125BG on combo PHY0 (pcie2x1l2) |
 | GPIO3_D0 | AH24 | LAN_WAKE_N | pcie20x1_2_waken_m0 | 4 |  |
 | GPIO3_D1 | AG23 | LAN_PERST_N | pcie20x1_2_perstn_m0 | 4 |  |

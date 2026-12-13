@@ -1,0 +1,563 @@
+{
+  "stage": 3,
+  "check": "generator",
+  "date": "2026-12-13",
+  "sheets": [
+    "01-power-input",
+    "02-pol-rails",
+    "03-pmic-core",
+    "04-soc",
+    "05-lpddr5",
+    "06-storage-boot",
+    "07-pcie-m2",
+    "08-eth-wifi",
+    "09-usb",
+    "10-video",
+    "11-audio",
+    "12-gpio-misc"
+  ],
+  "components": 1015,
+  "missing_footprints": [],
+  "pins_without_pads": [],
+  "duplicate_refs": [],
+  "status": "passed",
+  "pwr_flag_nets": [
+    "3V3_AI",
+    "3V3_NVME",
+    "3V3_SYS",
+    "5V0_SYS",
+    "AU_AVDD",
+    "EW_AVDD09",
+    "EW_AVDD33",
+    "EW_AVDD33_PLL",
+    "EW_AVDD33_XTAL",
+    "EW_DVDD33",
+    "EW_EVDD09",
+    "EW_EVDD33",
+    "EW_V3P3A",
+    "EW_VDD09",
+    "EW_VDDREG",
+    "GND",
+    "MS_RTC_VDD",
+    "PI_DC_RAW",
+    "PI_PD_OUT",
+    "PI_VBUS",
+    "PM_VCCIO_PLDO6",
+    "ST_EMMC_VDDI",
+    "US_HUB_3V3A",
+    "VCC1V8_PMU_DDR_S3",
+    "VCC4V0_SYS",
+    "VCC5V0_HDR",
+    "VCC_1V1_NLDO_S3",
+    "VCC_1V8_S3",
+    "VCC_2V0_PLDO_S3",
+    "VCC_3V3_HDR",
+    "VCC_3V3_S3",
+    "VDD2H_DDR_S3",
+    "VDD2L_0V9_DDR_S3",
+    "VDDQ_DDR_CKE_S3",
+    "VDDQ_DDR_CK_S0",
+    "VDDQ_DDR_S0",
+    "VDD_CPU_BIG0_S0",
+    "VDD_CPU_BIG1_S0",
+    "VDD_CPU_LIT_S0",
+    "VDD_DDR_S0",
+    "VDD_GPU_S0",
+    "VDD_LOG_S0",
+    "VDD_NPU_S0",
+    "VDD_VDENC_S0",
+    "VD_CAM0_3V3",
+    "VD_CAM1_3V3",
+    "VD_DSI_3V3",
+    "VD_TX_5V",
+    "VIN_SYS"
+  ],
+  "confirm_values": [
+    {
+      "sheet": "01-power-input",
+      "ref": "J100",
+      "value": "DC IN 12 V 5.5x2.1",
+      "mpn": "CUI PJ-063AH, CONFIRM >= 6 A rating (OI-PWR-10)"
+    },
+    {
+      "sheet": "01-power-input",
+      "ref": "D1003",
+      "value": "ESD VRWM >= 24 V [CONFIRM]",
+      "mpn": "TBD Stage 7"
+    },
+    {
+      "sheet": "01-power-input",
+      "ref": "D1004",
+      "value": "ESD VRWM >= 24 V [CONFIRM]",
+      "mpn": "TBD Stage 7"
+    },
+    {
+      "sheet": "01-power-input",
+      "ref": "U101",
+      "value": "HUSB238_002DD",
+      "mpn": "Hynetek HUSB238_002DD, CONFIRM variant"
+    },
+    {
+      "sheet": "01-power-input",
+      "ref": "Q101",
+      "value": "DMP3013SFV",
+      "mpn": "DMP3013SFV, CONFIRM Vds/Id vs 20 V 4.8 A"
+    },
+    {
+      "sheet": "03-pmic-core",
+      "ref": "D3002",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "03-pmic-core",
+      "ref": "D3003",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "03-pmic-core",
+      "ref": "U301",
+      "value": "RK860-2",
+      "mpn": "RK860-2, CONFIRM orderable MPN (C-07)"
+    },
+    {
+      "sheet": "03-pmic-core",
+      "ref": "U302",
+      "value": "RK860-3",
+      "mpn": "RK860-3, CONFIRM orderable MPN (C-07)"
+    },
+    {
+      "sheet": "03-pmic-core",
+      "ref": "U303",
+      "value": "RK860-2",
+      "mpn": "RK860-2, CONFIRM orderable MPN (C-07)"
+    },
+    {
+      "sheet": "04-soc",
+      "ref": "Y400",
+      "value": "24MHz 12pF",
+      "mpn": "24 MHz 3225, load/ESR/tolerance CONFIRM vs HDG"
+    },
+    {
+      "sheet": "05-lpddr5",
+      "ref": "U500",
+      "value": "LPDDR5 x32 (AVL)",
+      "mpn": "Rockchip LPDDR5 AVL, CONFIRM (OI-SRC-04)"
+    },
+    {
+      "sheet": "05-lpddr5",
+      "ref": "U500",
+      "value": "LPDDR5 x32 (AVL)",
+      "mpn": "Rockchip LPDDR5 AVL, CONFIRM (OI-SRC-04)"
+    },
+    {
+      "sheet": "05-lpddr5",
+      "ref": "U501",
+      "value": "LPDDR5 x32 (AVL)",
+      "mpn": "Rockchip LPDDR5 AVL, CONFIRM (OI-SRC-04)"
+    },
+    {
+      "sheet": "05-lpddr5",
+      "ref": "U501",
+      "value": "LPDDR5 x32 (AVL)",
+      "mpn": "Rockchip LPDDR5 AVL, CONFIRM (OI-SRC-04)"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "U600",
+      "value": "eMMC 5.1 64 GB",
+      "mpn": "SanDisk SDINBDG4-64G-ZA or AVL equivalent, CONFIRM vs Rockchip eMMC AVL"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "D6001",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "D6002",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "D6003",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "D6004",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "D6005",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "D6006",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "06-storage-boot",
+      "ref": "D6007",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "07-pcie-m2",
+      "ref": "U701",
+      "value": "9FGV0841AKILF",
+      "mpn": "9FGV0841AKILF, CONFIRM need (C-08) and lifecycle"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9003",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9004",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9005",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9006",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9007",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9008",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9010",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9011",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9013",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9014",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "C9034",
+      "value": "1u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "C9035",
+      "value": "1u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "R9025",
+      "value": "12k 1% [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "R9027",
+      "value": "10k strap [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "R9028",
+      "value": "10k strap [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "R9029",
+      "value": "10k strap [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "R9030",
+      "value": "10k strap [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "Y903",
+      "value": "24MHz [CONFIRM]",
+      "mpn": "TBD Stage 7"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "C9036",
+      "value": "18p [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "C9037",
+      "value": "18p [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "R9033",
+      "value": "1M [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9015",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9016",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9017",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "09-usb",
+      "ref": "D9018",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "L10001",
+      "value": "HDMI CMC",
+      "mpn": "HDMI 2.1 rated CMC (ROCK 5B+: BCMF062P120T), CONFIRM"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "L10002",
+      "value": "HDMI CMC",
+      "mpn": "HDMI 2.1 rated CMC (ROCK 5B+: BCMF062P120T), CONFIRM"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "L10003",
+      "value": "HDMI CMC",
+      "mpn": "HDMI 2.1 rated CMC (ROCK 5B+: BCMF062P120T), CONFIRM"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "L10004",
+      "value": "HDMI CMC",
+      "mpn": "HDMI 2.1 rated CMC (ROCK 5B+: BCMF062P120T), CONFIRM"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "D10004",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "D10005",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "D10006",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "D10007",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "D10008",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "J1001",
+      "value": "CAM0 22P (Pi 5 layout)",
+      "mpn": "TE 2-1734839-2 (22 pos 0.5 mm), CONFIRM contact side vs Pi 5 cable"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "J1002",
+      "value": "CAM1 22P (Pi 5 layout)",
+      "mpn": "TE 2-1734839-2 (22 pos 0.5 mm), CONFIRM contact side vs Pi 5 cable"
+    },
+    {
+      "sheet": "10-video",
+      "ref": "J1003",
+      "value": "DSI 22P (Pi 5 layout)",
+      "mpn": "TE 2-1734839-2 (22 pos 0.5 mm), CONFIRM contact side vs Pi 5 cable"
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11008",
+      "value": "10u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11009",
+      "value": "100n [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11010",
+      "value": "10u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11011",
+      "value": "100n [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11012",
+      "value": "10u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11013",
+      "value": "100n [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11014",
+      "value": "100u 6.3V [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11015",
+      "value": "100u 6.3V [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "R11005",
+      "value": "1k [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11016",
+      "value": "10u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "R11006",
+      "value": "2.2k [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11017",
+      "value": "1u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "C11018",
+      "value": "1u [CONFIRM]",
+      "mpn": ""
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "J1100",
+      "value": "3.5mm headset (CTIA)",
+      "mpn": "PJ31060-I, CONFIRM pole order vs drawing"
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "D11001",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "D11002",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "D11003",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "11-audio",
+      "ref": "D11004",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    },
+    {
+      "sheet": "12-gpio-misc",
+      "ref": "Q12002",
+      "value": "N-MOSFET Vgs(th) <= 1.0 V [CONFIRM]",
+      "mpn": "DMG2302U class, TBD Stage 7"
+    },
+    {
+      "sheet": "12-gpio-misc",
+      "ref": "D12005",
+      "value": "ESD 5 V, <= 0.5 pF",
+      "mpn": "BTR04G02 class [CONFIRM]"
+    }
+  ]
+}

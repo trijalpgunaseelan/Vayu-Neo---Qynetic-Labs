@@ -188,7 +188,7 @@ a("GPIO3_C1", "CC_INT_L", "gpio", "3.3", "usb", "FUSB302B INT_N")
 a("GPIO3_C2", "CAM1_PWR_EN", "gpio", "3.3", "camera", "CAM1 FPC pin 17 (CAM_IO0)")
 a("GPIO3_C3", "DSI_IO0", "gpio", "3.3", "display", "DSI FPC GPIO (panel reset)")
 a("GPIO3_C5", "DSI_IO1", "gpio", "3.3", "display", "DSI FPC GPIO (backlight enable)")
-a("GPIO3_C6", "TP_SPARE2", "gpio", "3.3", "misc", "spare, test pad")
+a("GPIO3_C6", "HDMI0_TX_ON_H", "gpio", "3.3", "display", "HDMI TX0 FRL 499 R termination enable (ROCK 5B+ p17 circuit)")
 a("GPIO3_C7", "LAN_CLKREQ_N", "pcie20x1_2_clkreqn_m0", "3.3", "pcie", "RTL8125BG on combo PHY0 (pcie2x1l2)")
 a("GPIO3_D0", "LAN_WAKE_N", "pcie20x1_2_waken_m0", "3.3", "pcie", "")
 a("GPIO3_D1", "LAN_PERST_N", "pcie20x1_2_perstn_m0", "3.3", "pcie", "")
@@ -340,8 +340,11 @@ def ddr_net(name):
         return f"DDR_CH{m[1]}_CS{m[3]}_{m[4]}"
     if re.match(r"^DDR_CH[01]_LP4/4X_CS[01]_[A-D]$", name):
         return None  # LPDDR4-only chip select
-    if name == "DDR_CH0_RESET_A":
-        return "DDR_RESET_N"
+    if name in ("DDR_CH0_RESET_A", "DDR_RESET"):
+        return "DDR_RESET_N"  # "DDR_RESET" is the ROCK 5B+ DRAM-side label (S3)
+    m = re.match(r"^DDR_CH([01])_CLK([PN])_([A-D])$", name)
+    if m:  # ROCK 5B+ DRAM-side clock labels -> SoC ball names (CK_t / CK_c)
+        return f"DDR_CH{m[1]}_{'CK' if m[2] == 'P' else 'CKB'}_{m[3]}"
     if re.match(r"^DDR_CH[01]_RESET_[B-D]$", name):
         return None  # one reset for both packages, as ROCK 5B+ (S3) - CONFIRM vs S0
     return re.sub(r"[^A-Za-z0-9_]+", "_", name)
