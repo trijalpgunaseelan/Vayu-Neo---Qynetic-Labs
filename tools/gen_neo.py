@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schgen import check_footprints, check_pads, dump  # noqa: E402
 import neo_parts  # noqa: E402
+import neo_sheet  # noqa: E402
 import neo_sheets_power as SP  # noqa: E402
 import neo_sheets_core as SC  # noqa: E402
 import neo_sheets_io as SI  # noqa: E402
@@ -130,7 +131,12 @@ def main():
     rid = uid()
     built, meta = [], []
     for fname, fn in SHEETS:
-        s = fn()
+        for paper, _, _ in neo_sheet.PAPERS:  # smallest paper the sheet fits on
+            neo_sheet.FORCE_PAPER = paper
+            s = fn()
+            if s.fits():
+                break
+        neo_sheet.FORCE_PAPER = None
         suuid = uid()
         (sd / f"{fname}.kicad_sch").write_text(s.render(REV, DATE, rid, suuid))
         built.append(s)

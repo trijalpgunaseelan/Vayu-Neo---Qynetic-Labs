@@ -23,7 +23,7 @@ def sheet_input():
           value="DC IN 12 V 5.5x2.1", fp="Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal",
           mpn="CUI PJ-063AH, CONFIRM >= 6 A rating (OI-PWR-10)")
     s.TVS("PI_DC_RAW", v="SMBJ22A [CONFIRM clamp vs TPS56637 VIN abs max]", fp="Diode_SMD:D_SMB", mpn="SMBJ22A")
-    s.C("PI_DC_RAW", "GND", "10u 25V", C1210)
+    s.C("PI_DC_RAW", "GND", "10u 50V", C1210)
     s.R("PI_DC_RAW", "DCIN_DET", "100k 1%")
     s.R("DCIN_DET", "GND", "22k 1%")
     s.C("DCIN_DET", "GND", "100n")
@@ -33,7 +33,7 @@ def sheet_input():
           "1": "PI_DC_VCAP", "3": "PI_DC_RAW", "2": "GND"}, value="LM74700QDBVRQ1", mpn="LM74700QDBVRQ1")
     s.add("Q100", "Transistor_FET:CSD18540Q5B", nets={"1": "PI_DC_RAW", "2": "PI_DC_RAW", "3": "PI_DC_RAW",
           "4": "PI_DC_GATE", "5": "VIN_SYS"}, value="CSD18540Q5B", mpn="CSD18540Q5B")
-    s.C("PI_DC_VCAP", "PI_DC_RAW", "100n 25V [CONFIRM vs LM74700 datasheet]")
+    s.C("PI_DC_VCAP", "PI_DC_RAW", "100n 50V [CONFIRM vs LM74700 datasheet; Ultra 07 §1 gives min 0.1 uF]")
     s.newrow()
     # USB-C power-only sink
     s.add("J101", "Connector:USB_C_Receptacle_PowerOnly_6P", nets={"A9": "PI_VBUS", "B9": "PI_VBUS", "A5": "PI_CC1",
@@ -60,12 +60,13 @@ def sheet_input():
           "1": "PI_PD_VCAP", "3": "PI_PD_OUT", "2": "GND"}, value="LM74700QDBVRQ1", mpn="LM74700QDBVRQ1")
     s.add("Q102", "Transistor_FET:CSD18540Q5B", nets={"1": "PI_PD_OUT", "2": "PI_PD_OUT", "3": "PI_PD_OUT",
           "4": "PI_PD_FGATE", "5": "VIN_SYS"}, value="CSD18540Q5B", mpn="CSD18540Q5B")
-    s.C("PI_PD_VCAP", "PI_PD_OUT", "100n 25V [CONFIRM vs LM74700 datasheet]")
+    s.C("PI_PD_VCAP", "PI_PD_OUT", "100n 50V [CONFIRM vs LM74700 datasheet; Ultra 07 §1 gives min 0.1 uF]")
+    s.C("PI_PD_OUT", "GND", "10u 50V", C1210)  # local input cap at U102 anode, same as the barrel side (C on PI_DC_RAW)
     s.newrow()
     for _ in range(2):
         s.add(s.nx("C"), "Device:C_Polarized", nets={"1": "VIN_SYS", "2": "GND"}, value="100u 25V polymer",
               fp=CP, mpn="TBD Stage 7 (low-ESR polymer)")
-    s.caps("VIN_SYS", [("10u 25V", 2, C1210), ("100n 25V", 2, C0402)])
+    s.caps("VIN_SYS", [("10u 50V", 2, C1210), ("100n 25V", 2, C0402)])
     for n in ("PI_DC_RAW", "PI_VBUS", "PI_PD_OUT", "VIN_SYS", "GND"):
         s.FLAG(n)
     return s
@@ -97,8 +98,8 @@ def sheet_pol():
         sw, boot, fb, ff, pg, mode = (f"PS_SW{k}", f"PS_BOOT{k}", f"PS_FB{k}", f"PS_FF{k}", f"PS_PG{k}", f"PS_MODE{k}")
         s.add(f"U{200 + k}", TPS56637, nets={"8": "VIN_SYS", "1": en, "10": mode, "3": "GND", "9": "GND",
               "6": sw, "7": boot, "2": fb, "4": pg, "5": "NC"}, value="TPS56637RPAR", mpn="TPS56637RPAR")
-        s.C("VIN_SYS", "GND", "10u 25V", C1210)
-        s.C("VIN_SYS", "GND", "10u 25V", C1210)
+        s.C("VIN_SYS", "GND", "10u 50V", C1210)
+        s.C("VIN_SYS", "GND", "10u 50V", C1210)
         s.C("VIN_SYS", "GND", "100n 50V", C0603)
         s.C(boot, sw, "100n")
         s.L(sw, rail, lval, L_POL, mpn=f"{lval}H, Isat >= 8 A, TBD Stage 7")

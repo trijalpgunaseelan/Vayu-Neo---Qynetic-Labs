@@ -239,7 +239,7 @@ class Sheet:
                        f'    (effects (font (size 1.0 1.0)) (justify left)) (uuid {uid()}))\n')
             y += 2.54
         note = "\\n".join(self.notes)
-        out.append(f'  (text "{note}" (at 250.00 330.00 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid {uid()}))\n')
+        out.append(f'  (text "{note}" (at {getattr(self, 'note_at', (250.0, 330.0))[0]:.2f} {getattr(self, 'note_at', (250.0, 330.0))[1]:.2f} 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid {uid()}))\n')
         path = f"/{root_uuid}/{sheet_uuid}"
         out += [i.replace("@@PATH@@", path) for i in self.items]
         out.append(")\n")

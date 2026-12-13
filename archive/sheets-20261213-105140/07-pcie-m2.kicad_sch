@@ -1,0 +1,3476 @@
+(kicad_sch (version 20230121) (generator eeschema)
+  (uuid 310bded3-e3a3-4316-a62c-d6ee7f56c061)
+  (paper "A0")
+  (title_block (title "PCIe 3.0 clock and M.2 Key-M slots") (date "2026-12-13") (rev "A0") (company "Qynetic Labs Private Limited")
+    (comment 1 "Vayu Neo - captured sheet") (comment 2 "Pin numbers from vendor datasheets / KiCad library"))
+  (lib_symbols
+    (symbol "Regulator_Linear:AP2112K-1.8"
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -5.08 5.715 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "AP2112K-1.8"
+        (at 0 5.715 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+        (at 0 8.255 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "linear regulator ldo fixed positive"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "600mA low dropout linear regulator, with enable pin, 2.5V-6V input voltage range, 1.8V fixed positive output, SOT-23-5"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "SOT?23?5*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "AP2112K-1.8_0_1"
+        (rectangle
+          (start -5.08 4.445)
+          (end 5.08 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "AP2112K-1.8_1_1"
+        (pin power_in line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "VIN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 0 0)
+          (length 2.54)
+          (name "EN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 5.08 0 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_out line
+          (at 7.62 2.54 180)
+          (length 2.54)
+          (name "VOUT"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:C"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Vayu:9FGV0841AKILF"
+      (pin_names
+        (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 38.10 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "9FGV0841AKILF"
+        (at 0 -38.10 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "Vayu:Renesas_NDG48P2_VFQFPN-48_6x6mm_P0.4mm_EP4.2x4.2mm"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "Renesas 9FGV0841 8-output 1.8 V PCIe clock generator (pin table as checked on Vayu Ultra)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "9FGV0841AKILF_0_1"
+        (rectangle
+          (start -20.32 35.56)
+          (end 20.32 -35.56)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "9FGV0841AKILF_1_1"
+        (pin power_in line
+          (at -25.40 33.02 0)
+          (length 5.08)
+          (name "VDDXTAL1.8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 30.48 0)
+          (length 5.08)
+          (name "VDDREF1.8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 27.94 0)
+          (length 5.08)
+          (name "VDDDIG1.8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 25.40 0)
+          (length 5.08)
+          (name "VDD1.8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "20"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 22.86 0)
+          (length 5.08)
+          (name "VDD1.8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "38"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 20.32 0)
+          (length 5.08)
+          (name "VDDA1.8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "30"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 17.78 0)
+          (length 5.08)
+          (name "VDDIO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "13"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 15.24 0)
+          (length 5.08)
+          (name "VDDIO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "21"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 12.70 0)
+          (length 5.08)
+          (name "VDDIO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "31"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 10.16 0)
+          (length 5.08)
+          (name "VDDIO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "39"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 7.62 0)
+          (length 5.08)
+          (name "VDDIO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "47"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.40 2.54 0)
+          (length 5.08)
+          (name "X1_25"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.40 0.00 0)
+          (length 5.08)
+          (name "X2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.40 -2.54 0)
+          (length 5.08)
+          (name "SCLK_3.3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -25.40 -5.08 0)
+          (length 5.08)
+          (name "SDATA_3.3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "11"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.40 -7.62 0)
+          (length 5.08)
+          (name "~{CKPWRGD_PD}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "48"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.40 -10.16 0)
+          (length 5.08)
+          (name "vSS_EN_tri"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -25.40 -12.70 0)
+          (length 5.08)
+          (name "vSADR/REF1.8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 -17.78 0)
+          (length 5.08)
+          (name "GNDXTAL"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 -20.32 0)
+          (length 5.08)
+          (name "GNDREF"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 -22.86 0)
+          (length 5.08)
+          (name "GNDDIG"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 -25.40 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "22"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 -27.94 0)
+          (length 5.08)
+          (name "GNDA"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "29"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 -30.48 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "40"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -25.40 -33.02 0)
+          (length 5.08)
+          (name "EPAD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "49"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 33.02 180)
+          (length 5.08)
+          (name "~{vOE0}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "14"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 30.48 180)
+          (length 5.08)
+          (name "DIF0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "15"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 27.94 180)
+          (length 5.08)
+          (name "~{DIF0}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "16"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 25.40 180)
+          (length 5.08)
+          (name "~{vOE1}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "17"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 22.86 180)
+          (length 5.08)
+          (name "DIF1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "18"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 20.32 180)
+          (length 5.08)
+          (name "~{DIF1}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "19"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 17.78 180)
+          (length 5.08)
+          (name "~{vOE2}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "25"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 15.24 180)
+          (length 5.08)
+          (name "DIF2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "23"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 12.70 180)
+          (length 5.08)
+          (name "~{DIF2}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "24"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 10.16 180)
+          (length 5.08)
+          (name "~{vOE3}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "28"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 7.62 180)
+          (length 5.08)
+          (name "DIF3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "26"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 5.08 180)
+          (length 5.08)
+          (name "~{DIF3}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "27"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 2.54 180)
+          (length 5.08)
+          (name "~{vOE4}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "34"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 0.00 180)
+          (length 5.08)
+          (name "DIF4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "32"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 -2.54 180)
+          (length 5.08)
+          (name "~{DIF4}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "33"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 -5.08 180)
+          (length 5.08)
+          (name "~{vOE5}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "37"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 -7.62 180)
+          (length 5.08)
+          (name "DIF5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "35"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 -10.16 180)
+          (length 5.08)
+          (name "~{DIF5}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "36"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 -12.70 180)
+          (length 5.08)
+          (name "~{vOE6}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "43"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 -15.24 180)
+          (length 5.08)
+          (name "DIF6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "41"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 -17.78 180)
+          (length 5.08)
+          (name "~{DIF6}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "42"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 25.40 -20.32 180)
+          (length 5.08)
+          (name "~{vOE7}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "46"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 -22.86 180)
+          (length 5.08)
+          (name "DIF7"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "44"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.40 -25.40 180)
+          (length 5.08)
+          (name "~{DIF7}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "45"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:Crystal_GND24"
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Y"
+        (at 3.175 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "Crystal_GND24"
+        (at 3.175 3.175 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "quartz ceramic resonator oscillator"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Four pin crystal, GND on pins 2 and 4"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Crystal*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Crystal_GND24_0_1"
+        (rectangle
+          (start -1.143 2.54)
+          (end 1.143 -2.54)
+          (stroke
+            (width 0.3048)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy -2.032 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -1.27)
+            (xy -2.032 1.27))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 -3.81)
+            (xy 0 -3.556))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 3.556)
+            (xy 0 3.81))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.032 -1.27)
+            (xy 2.032 1.27))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.032 0)
+            (xy 2.54 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -2.286)
+            (xy -2.54 -3.556)
+            (xy 2.54 -3.556)
+            (xy 2.54 -2.286))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 2.286)
+            (xy -2.54 3.556)
+            (xy 2.54 3.556)
+            (xy 2.54 2.286))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "Crystal_GND24_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 1.27)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 5.08 270)
+          (length 1.27)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 1.27)
+          (name "3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 1.27)
+          (name "4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:R"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Vayu:Bus_M.2_Socket_M_Host"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at -22.86 46.99 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "Bus_M.2_Socket_M"
+        (at 16.51 46.99 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 26.67 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "http://read.pudn.com/downloads794/doc/project/3133918/PCIe_M.2_Electromechanical_Spec_Rev1.0_Final_11012013_RS_Clean.pdf#page=155"
+        (at 0 26.67 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "M2 NGNF PCI-E"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "M.2 Socket 3 Mechanical Key M"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "*M*2*M*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Bus_M.2_Socket_M_Host_0_1"
+        (rectangle
+          (start -22.86 45.72)
+          (end 22.86 -45.72)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "Bus_M.2_Socket_M_Host_1_1"
+        (pin power_in line
+          (at 0 -48.26 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 25.4 -10.16 180)
+          (length 2.54)
+          (name "DAS/~{DSS}/~{LED1}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 0 0)
+          (length 2.54)
+          (name "PETn3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "11"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 2.54 0)
+          (length 2.54)
+          (name "PETp3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "13"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "14"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "15"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "16"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 5.08 0)
+          (length 2.54)
+          (name "PERn2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "17"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "18"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 7.62 0)
+          (length 2.54)
+          (name "PERp2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "19"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 48.26 270)
+          (length 2.54)
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 2.54 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "20"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "21"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 5.08 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "22"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 10.16 0)
+          (length 2.54)
+          (name "PETn2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "23"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 7.62 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "24"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 12.7 0)
+          (length 2.54)
+          (name "PETp2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "25"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 10.16 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "26"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "27"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 12.7 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "28"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 15.24 0)
+          (length 2.54)
+          (name "PERn1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "29"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 15.24 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "30"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 17.78 0)
+          (length 2.54)
+          (name "PERp1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "31"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 17.78 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "32"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "33"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 20.32 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "34"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 20.32 0)
+          (length 2.54)
+          (name "PETn1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "35"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 22.86 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "36"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 22.86 0)
+          (length 2.54)
+          (name "PETp1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "37"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 -22.86 0)
+          (length 2.54)
+          (name "DEVSLP"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "38"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "39"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 25.4 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "40"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 25.4 0)
+          (length 2.54)
+          (name "PERn0/SATA-B+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "41"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 27.94 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "42"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 27.94 0)
+          (length 2.54)
+          (name "PERp0/SATA-B-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "43"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 30.48 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "44"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "45"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 33.02 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "46"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 30.48 0)
+          (length 2.54)
+          (name "PETn0/SATA-A-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "47"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 35.56 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "48"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 33.02 0)
+          (length 2.54)
+          (name "PETp0/SATA-A+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "49"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 -5.08 0)
+          (length 2.54)
+          (name "PERn3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at -25.4 43.18 0)
+          (length 2.54)
+          (name "~{PERST}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "50"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "51"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -25.4 40.64 0)
+          (length 2.54)
+          (name "~{CLKREQ}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "52"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 -38.1 0)
+          (length 2.54)
+          (name "REFCLKn"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "53"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -25.4 38.1 0)
+          (length 2.54)
+          (name "~{PEWAKE}"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "54"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 -35.56 0)
+          (length 2.54)
+          (name "REFCLKp"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "55"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 38.1 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "56"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "57"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 40.64 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "58"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 -2.54 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 -5.08 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "67"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 25.4 -27.94 180)
+          (length 2.54)
+          (name "SUSCLK"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "68"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 25.4 -20.32 180)
+          (length 2.54)
+          (name "PEDET"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "69"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -25.4 -2.54 0)
+          (length 2.54)
+          (name "PERp3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "70"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "71"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "72"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "73"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 48.26 270)
+          (length 2.54) hide
+          (name "3.3V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "74"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "75"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 22.86 0 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -48.26 90)
+          (length 2.54) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:LED"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "LED"
+        (at 0 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "LED diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Light emitting diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "LED_0_1"
+        (polyline
+          (pts
+            (xy -1.27 -1.27)
+            (xy -1.27 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 0)
+            (xy 1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 -1.27)
+            (xy 1.27 1.27)
+            (xy -1.27 0)
+            (xy 1.27 -1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.048 -0.762)
+            (xy -4.572 -2.286)
+            (xy -3.81 -2.286)
+            (xy -4.572 -2.286)
+            (xy -4.572 -1.524))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.778 -0.762)
+            (xy -3.302 -2.286)
+            (xy -2.54 -2.286)
+            (xy -3.302 -2.286)
+            (xy -3.302 -1.524))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "LED_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+  )
+  (text "PCIe 3.0 AND M.2 - Vayu Neo Rev A0 (locked: 2x2 split)\nJ700 AI M.2 Key-M 2280 (Hailo-8 class): PCIe 3.0 x2 on PHY port 0 / pcie3x4 controller\nJ701 NVMe M.2 Key-M 2280: PCIe 3.0 x2 on PHY port 1 / pcie3x2 controller\n100 MHz refclk: 9FGV0841 (Renesas, pin table checked on Vayu Ultra) DIF0/1 -> SoC PHY ports 0/1, DIF2 -> AI, DIF3 -> NVMe ; DIF4-7 disabled\nDecision pending Rockchip (C-08, OI-CLK-01): if the EVB sources refclk from the SoC, U701 and Y700 become DNP\nHost TX AC caps 220 nF 0201 ; PERST# 100k pull-down (held in reset until software) ; CLKREQ#/WAKE# 10k pull-ups\nSlot 3.3 V: 3V3_AI_SLOT / 3V3_NVME_SLOT from sheet 02 (buck + 3 A limit per slot)" (at 250.00 330.00 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid e05730e2-a881-4351-bad7-64a2996da931))
+  (symbol (lib_id "Regulator_Linear:AP2112K-1.8") (at 45.72 35.56 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid ec78ad0c-5f40-40c9-a558-8e4ca55f9ef2)
+    (property "Reference" "U700" (at 45.72 34.29 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "AP2112K-1.8" (at 45.72 36.83 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 45.72 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 45.72 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "AP2112K-1.8TRG1" (at 45.72 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 75269a43-f65d-4545-943a-6dedbeb736e5))
+    (pin "2" (uuid ef0a7522-a3cc-4ff7-b60e-d29442775e35))
+    (pin "3" (uuid c295635f-06ec-4b9a-86e9-68cfc83b7a2e))
+    (pin "4" (uuid 579987ee-4496-4a47-b540-472be09f3502))
+    (pin "5" (uuid 5abac7a6-f694-42a6-ac4e-636ea5c8ba28))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "U700") (unit 1))))
+  )
+  (wire (pts (xy 38.10 33.02) (xy 35.56 33.02)) (stroke (width 0) (type default)) (uuid ad76f9df-e64b-4e20-85cb-8d0aff9d3819))
+  (global_label "3V3_SYS" (shape passive) (at 35.56 33.02 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f0344f8f-106f-4572-a2ac-5e38cbdd66aa))
+  (wire (pts (xy 45.72 43.18) (xy 45.72 45.72)) (stroke (width 0) (type default)) (uuid c59a2aff-f89e-4b68-96b5-c1f72c97acd2))
+  (global_label "GND" (shape passive) (at 45.72 45.72 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid b9ffef4a-12e3-48f8-9c25-587225788525))
+  (wire (pts (xy 38.10 35.56) (xy 35.56 35.56)) (stroke (width 0) (type default)) (uuid 2477dca5-1fb8-4c15-97e5-42031e885b0e))
+  (global_label "3V3_SYS" (shape passive) (at 35.56 35.56 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 66905693-e7b1-4d8a-9f41-a6862caa081b))
+  (no_connect (at 50.80 35.56) (uuid 1bb14393-efd5-4df6-ba9e-d0a26e3fdad0))
+  (wire (pts (xy 53.34 33.02) (xy 55.88 33.02)) (stroke (width 0) (type default)) (uuid a19c5373-e422-4642-b90e-8b4c8f8c783e))
+  (label "PC_CK_1V8" (at 55.88 33.02 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 37103033-812f-4311-bc92-881a467132eb))
+  (symbol (lib_id "Device:C") (at 73.66 50.80 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid d771561e-d2c3-47fc-84b0-28af67d1dea6)
+    (property "Reference" "C7001" (at 73.66 49.53 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1u" (at 73.66 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 73.66 50.80 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 73.66 50.80 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 73.66 50.80 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid bf0d8de4-f3ab-4fa2-a729-7c68f6adddac))
+    (pin "2" (uuid d9706326-97a8-4822-a148-8dc8d3eecdea))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7001") (unit 1))))
+  )
+  (wire (pts (xy 73.66 46.99) (xy 73.66 44.45)) (stroke (width 0) (type default)) (uuid bad657ad-b0b3-451b-ab54-ca2e0c180d4c))
+  (global_label "3V3_SYS" (shape passive) (at 73.66 44.45 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid c9c199db-f7d7-4784-9aed-09dfc6b46591))
+  (wire (pts (xy 73.66 54.61) (xy 73.66 57.15)) (stroke (width 0) (type default)) (uuid ec8788e6-3630-454f-9216-c61a88e68087))
+  (global_label "GND" (shape passive) (at 73.66 57.15 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid c6255b5f-bc35-407d-b0d2-8b14b511ab03))
+  (symbol (lib_id "Device:C") (at 81.28 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 23090ac3-1094-4904-89f7-39adc10a4d03)
+    (property "Reference" "C7002" (at 81.28 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1u" (at 81.28 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 81.28 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 81.28 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 81.28 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 9c68911f-937e-4472-93a9-4697c49a2f4c))
+    (pin "2" (uuid d8dbbdc9-0440-4e42-b442-ad074d0d6617))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7002") (unit 1))))
+  )
+  (wire (pts (xy 81.28 49.53) (xy 81.28 46.99)) (stroke (width 0) (type default)) (uuid 6ceab50d-efb2-4643-aaaf-a20d66cb15d0))
+  (label "PC_CK_1V8" (at 81.28 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid a725d326-8d21-4bda-90a9-5bc11dbbd136))
+  (wire (pts (xy 81.28 57.15) (xy 81.28 59.69)) (stroke (width 0) (type default)) (uuid 93507b92-1653-4232-8805-a6fe0bffadde))
+  (global_label "GND" (shape passive) (at 81.28 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 6d8e5208-c3e5-4b12-8213-dc74db372592))
+  (symbol (lib_id "Vayu:9FGV0841AKILF") (at 129.54 66.04 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 8080f481-8db3-4acd-babb-9af8665f6197)
+    (property "Reference" "U701" (at 129.54 64.77 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "9FGV0841AKILF" (at 129.54 67.31 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Vayu:Renesas_NDG48P2_VFQFPN-48_6x6mm_P0.4mm_EP4.2x4.2mm" (at 129.54 66.04 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 129.54 66.04 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "9FGV0841AKILF, CONFIRM need (C-08) and lifecycle" (at 129.54 66.04 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "5" (uuid 53d9c13d-42f7-466f-a824-1aece7b67e5e))
+    (pin "6" (uuid e0c0ccab-76d3-4e0d-bed8-50459cc1b943))
+    (pin "12" (uuid a09affb1-559a-41d0-936d-f23a8bc4bea5))
+    (pin "20" (uuid d29b36be-4d9c-42ff-b3ef-896da5656538))
+    (pin "38" (uuid d647e78f-a676-4b75-900b-c799ae1f27a3))
+    (pin "30" (uuid 96a29f0c-e1ab-46a4-83d7-7b98234173e1))
+    (pin "13" (uuid 592451b8-5d4f-43ea-abe6-90cf6781d943))
+    (pin "21" (uuid e44406e1-17f3-46db-b56a-2a446c0c414a))
+    (pin "31" (uuid 50df455d-f37f-4cab-b367-7f962f7425e0))
+    (pin "39" (uuid 442f289a-15e1-45be-ac92-273fa7db165b))
+    (pin "47" (uuid 38e7960b-9d79-42fd-b8e2-0e7524e37d99))
+    (pin "3" (uuid 5295027d-6890-4b42-9274-4d5f29fc0c0b))
+    (pin "4" (uuid 31cd05b1-0574-4c45-97d3-ab060531a7ac))
+    (pin "10" (uuid 46b94aaf-56f1-4751-b9e3-9d660956b9e9))
+    (pin "11" (uuid f26497c3-be84-41d6-bc27-33347fd6df9f))
+    (pin "48" (uuid e57de979-8f55-48ec-86b2-9d1725e04033))
+    (pin "1" (uuid 795475ce-eb7e-4a12-adcf-7ee2ea056f34))
+    (pin "7" (uuid d59b5842-cd05-4884-82f1-ebca8489cefc))
+    (pin "2" (uuid 876c357c-205f-4ed9-87af-2fd0ea120baf))
+    (pin "8" (uuid 09938c8f-8d7e-4a08-93df-583d5a8d2275))
+    (pin "9" (uuid ab385df4-17c5-4235-be52-505b2d924eeb))
+    (pin "22" (uuid e6dc6ec6-dd73-4398-a97f-aef3e4703746))
+    (pin "29" (uuid 07d251e3-20b6-432e-b5fe-2c690b5364e2))
+    (pin "40" (uuid d928a273-cc4e-4833-b293-090db580a22d))
+    (pin "49" (uuid 6f090564-db9a-4f7d-a084-9c00625eec1a))
+    (pin "14" (uuid 40265fad-1a3d-4489-9cc3-b2f015811976))
+    (pin "15" (uuid 935b4fed-0ce9-414e-afd4-4117383064a0))
+    (pin "16" (uuid 5b416a21-cf59-4c62-a6b8-d8b43f1e9c61))
+    (pin "17" (uuid 4f53a87a-9c2d-470d-87a4-51eb57d0f4ab))
+    (pin "18" (uuid b79b3c8f-45a0-44ba-b53a-8bdc29a36b06))
+    (pin "19" (uuid 3fe9177f-7883-43bf-a2af-8c2c425dca9c))
+    (pin "25" (uuid 974a1c6c-d6f7-4322-9c9d-df69c99629ab))
+    (pin "23" (uuid 4a64d854-0a42-4a92-8757-fd74cdfc0bf2))
+    (pin "24" (uuid 25616f9d-192b-4a62-b360-b828aa662f60))
+    (pin "28" (uuid 45575f67-8eb4-425d-9d0b-f9fd5dab4c31))
+    (pin "26" (uuid bf4bb415-0b36-44ed-9071-2e977388f877))
+    (pin "27" (uuid 7205abac-7028-4c84-89b7-d31c0783f12b))
+    (pin "34" (uuid d509b0cf-ae35-4124-87d5-c6426edb25dd))
+    (pin "32" (uuid 89761c30-9ce2-4e68-b9dc-66915ae3a8fb))
+    (pin "33" (uuid c195f53b-753b-4124-af4f-0efa3811caa2))
+    (pin "37" (uuid 8eebb5fe-e89e-48c4-8f90-9d54dc0297f5))
+    (pin "35" (uuid 6450db80-1cf4-429d-a1b6-fc9409f5ccfc))
+    (pin "36" (uuid 59387b5c-e9f1-40b9-9a3a-d03f8680d826))
+    (pin "43" (uuid e9766d1a-8e14-410c-a5f0-5f65d4e4ab1b))
+    (pin "41" (uuid 805ce3b4-69bf-49da-9d2a-38b688d8e862))
+    (pin "42" (uuid ba7bbc13-f2e7-4475-ad9e-50500ba38118))
+    (pin "46" (uuid e3518dcf-00f7-4098-801a-78f3bfbee50e))
+    (pin "44" (uuid 591a816e-c784-471b-8d25-0e294373dfd9))
+    (pin "45" (uuid 154052ef-7eb2-421c-a302-51cc2f356003))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "U701") (unit 1))))
+  )
+  (wire (pts (xy 104.14 33.02) (xy 101.60 33.02)) (stroke (width 0) (type default)) (uuid 5efe9446-84b6-4571-a958-c6abddea7d14))
+  (label "PC_CK_1V8" (at 101.60 33.02 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 9ff0d47e-4c81-4372-b188-babb9b556210))
+  (wire (pts (xy 104.14 35.56) (xy 101.60 35.56)) (stroke (width 0) (type default)) (uuid 570927f7-f4dd-4756-93d5-9da931bd22b3))
+  (label "PC_CK_1V8" (at 101.60 35.56 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1179d666-5a64-4ae6-b881-882d78b8d4c3))
+  (wire (pts (xy 104.14 38.10) (xy 101.60 38.10)) (stroke (width 0) (type default)) (uuid 7914c9d6-0b15-4610-aadb-a9d78bcd86f7))
+  (label "PC_CK_1V8" (at 101.60 38.10 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 50790659-1e48-43d8-8073-961c1e3410b6))
+  (wire (pts (xy 104.14 40.64) (xy 101.60 40.64)) (stroke (width 0) (type default)) (uuid 6cb3b2c4-333f-4790-b1e1-162539722729))
+  (label "PC_CK_1V8" (at 101.60 40.64 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f8a94e36-526f-43e4-90c7-acb716906a1d))
+  (wire (pts (xy 104.14 43.18) (xy 101.60 43.18)) (stroke (width 0) (type default)) (uuid e6aa2dc7-c81b-4489-9ba4-529574c19987))
+  (label "PC_CK_1V8" (at 101.60 43.18 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 297ba82b-6837-42bd-9bb2-b449be282a2a))
+  (wire (pts (xy 104.14 45.72) (xy 101.60 45.72)) (stroke (width 0) (type default)) (uuid 0a6de47f-75bc-4493-9c01-17b4835adebd))
+  (label "PC_CK_1V8" (at 101.60 45.72 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 00d9ab23-94b8-46d6-b279-cb14b50b5136))
+  (wire (pts (xy 104.14 48.26) (xy 101.60 48.26)) (stroke (width 0) (type default)) (uuid f25ded86-353e-4017-8ac3-0587daf72f2e))
+  (label "PC_CK_1V8" (at 101.60 48.26 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid fa8bc608-50ee-431f-bd00-c6720594b25d))
+  (wire (pts (xy 104.14 50.80) (xy 101.60 50.80)) (stroke (width 0) (type default)) (uuid 301439a4-965c-4e8d-9a06-68116d56db42))
+  (label "PC_CK_1V8" (at 101.60 50.80 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 26afb54b-5b05-4996-ac35-fb5f83fd02e0))
+  (wire (pts (xy 104.14 53.34) (xy 101.60 53.34)) (stroke (width 0) (type default)) (uuid 2bb8969e-8a3d-4851-a4d6-5ca4818a80fe))
+  (label "PC_CK_1V8" (at 101.60 53.34 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid e02dd6b6-d2ed-4907-afef-19dafa3b28f2))
+  (wire (pts (xy 104.14 55.88) (xy 101.60 55.88)) (stroke (width 0) (type default)) (uuid 9b7a8939-5ec5-479b-a9bb-3b30f81680d6))
+  (label "PC_CK_1V8" (at 101.60 55.88 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 8cf86170-7726-4522-85cf-10b1e0a27274))
+  (wire (pts (xy 104.14 58.42) (xy 101.60 58.42)) (stroke (width 0) (type default)) (uuid 8fdfc78e-424c-4506-88ec-5f7b90e92fec))
+  (label "PC_CK_1V8" (at 101.60 58.42 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 83fe0bad-df03-464e-b20a-afbc7e707269))
+  (wire (pts (xy 104.14 63.50) (xy 101.60 63.50)) (stroke (width 0) (type default)) (uuid f797c2e4-c722-4b57-aa65-1ce7b74107de))
+  (label "PC_XIN" (at 101.60 63.50 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 4ad95373-38c0-4192-aabb-07430b9a0da1))
+  (wire (pts (xy 104.14 66.04) (xy 101.60 66.04)) (stroke (width 0) (type default)) (uuid a47bc78d-513b-481c-869e-52f06c8875a2))
+  (label "PC_XOUT" (at 101.60 66.04 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 2e852c9b-2d0e-4f58-867c-e630985e0a27))
+  (wire (pts (xy 104.14 68.58) (xy 101.60 68.58)) (stroke (width 0) (type default)) (uuid 6a0bdf92-b3cc-4175-82cf-b6b6cbc3f165))
+  (global_label "I2C1_SCL" (shape passive) (at 101.60 68.58 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 04c715a1-54b6-49b2-a601-13963cde34aa))
+  (wire (pts (xy 104.14 71.12) (xy 101.60 71.12)) (stroke (width 0) (type default)) (uuid a0138120-3ee5-497b-bd72-9060678b1121))
+  (global_label "I2C1_SDA" (shape passive) (at 101.60 71.12 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 0f96c51d-5647-4175-a4fa-39aaf3a2116f))
+  (wire (pts (xy 104.14 73.66) (xy 101.60 73.66)) (stroke (width 0) (type default)) (uuid b820d731-710f-453a-91e1-cd06a90bf948))
+  (label "PC_CKPWRGD" (at 101.60 73.66 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 282e04aa-de5d-467d-847d-6be58d847145))
+  (no_connect (at 104.14 76.20) (uuid 8ecc248c-02cb-4144-895a-fe25b9adda79))
+  (no_connect (at 104.14 78.74) (uuid 04dbe8b7-01fc-4cf2-b713-c5c86b30178b))
+  (wire (pts (xy 104.14 83.82) (xy 101.60 83.82)) (stroke (width 0) (type default)) (uuid 039676c7-d29e-45ff-a67b-8c37541a790f))
+  (global_label "GND" (shape passive) (at 101.60 83.82 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 2918c40e-94ef-484e-b140-47a967af11ba))
+  (wire (pts (xy 104.14 86.36) (xy 101.60 86.36)) (stroke (width 0) (type default)) (uuid 388efa0c-334d-4704-bdcc-f63868b3ad13))
+  (global_label "GND" (shape passive) (at 101.60 86.36 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 155ea9e7-bc99-4092-b3f4-c9029c0256b4))
+  (wire (pts (xy 104.14 88.90) (xy 101.60 88.90)) (stroke (width 0) (type default)) (uuid 3b293aee-0871-4f69-9629-18e97a4e89db))
+  (global_label "GND" (shape passive) (at 101.60 88.90 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 9ec8217d-d294-4d34-bfbd-2faab5c9721e))
+  (wire (pts (xy 104.14 91.44) (xy 101.60 91.44)) (stroke (width 0) (type default)) (uuid 52796ae4-ccdd-40cd-a5df-e08efe844e3c))
+  (global_label "GND" (shape passive) (at 101.60 91.44 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1b24a9d6-e18b-4201-b196-4297e41c6825))
+  (wire (pts (xy 104.14 93.98) (xy 101.60 93.98)) (stroke (width 0) (type default)) (uuid e384ea3e-2ac8-4f04-aa34-14b85b55936a))
+  (global_label "GND" (shape passive) (at 101.60 93.98 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1387f107-45eb-4250-831d-53637ca23c3b))
+  (wire (pts (xy 104.14 96.52) (xy 101.60 96.52)) (stroke (width 0) (type default)) (uuid 4fc95e6e-ddc5-4585-9810-c153c936518d))
+  (global_label "GND" (shape passive) (at 101.60 96.52 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid d3c0dd7a-4ad7-4c5f-94b9-f03596c78ffb))
+  (wire (pts (xy 104.14 99.06) (xy 101.60 99.06)) (stroke (width 0) (type default)) (uuid 8ecdce77-58fa-4792-aa21-2230d2dd3abc))
+  (global_label "GND" (shape passive) (at 101.60 99.06 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid eae0035d-050f-43bb-86de-ae7dc56a910d))
+  (wire (pts (xy 154.94 33.02) (xy 157.48 33.02)) (stroke (width 0) (type default)) (uuid 66af14fd-7493-40bc-9076-17e0407c4819))
+  (global_label "GND" (shape passive) (at 157.48 33.02 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 7b9e75c5-567a-4ffd-8ca8-89c6712f0ae6))
+  (wire (pts (xy 154.94 35.56) (xy 157.48 35.56)) (stroke (width 0) (type default)) (uuid fc3e1e98-a98a-408b-8856-edbc2567cb82))
+  (global_label "PCIE3_PHY_REFCLK0_P" (shape passive) (at 157.48 35.56 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 2a0852f1-1001-490d-bd1f-32c98399a1dd))
+  (wire (pts (xy 154.94 38.10) (xy 157.48 38.10)) (stroke (width 0) (type default)) (uuid c7a38bc2-09f3-4b9c-b69a-5e3adec23a74))
+  (global_label "PCIE3_PHY_REFCLK0_N" (shape passive) (at 157.48 38.10 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid ee41ee7c-7a46-4ec5-9035-e459281350b4))
+  (wire (pts (xy 154.94 40.64) (xy 157.48 40.64)) (stroke (width 0) (type default)) (uuid 9bc0feb0-f14d-4316-8a9e-10ad57044b91))
+  (global_label "GND" (shape passive) (at 157.48 40.64 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 7a8a7952-1b33-4e57-bba0-d99954b5b7ee))
+  (wire (pts (xy 154.94 43.18) (xy 157.48 43.18)) (stroke (width 0) (type default)) (uuid 3296d41e-f44b-4473-a4fe-9bb172e2b6b7))
+  (global_label "PCIE3_PHY_REFCLK1_P" (shape passive) (at 157.48 43.18 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid b0ad87c5-22aa-408f-ac47-e647efca2532))
+  (wire (pts (xy 154.94 45.72) (xy 157.48 45.72)) (stroke (width 0) (type default)) (uuid f0fe1429-a64f-4e0f-8b32-6cd3727f472d))
+  (global_label "PCIE3_PHY_REFCLK1_N" (shape passive) (at 157.48 45.72 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 35f3107f-f008-491b-a75b-c08888b3d400))
+  (wire (pts (xy 154.94 48.26) (xy 157.48 48.26)) (stroke (width 0) (type default)) (uuid c0bb3279-2319-4cbd-a84f-090d8f1900bc))
+  (global_label "GND" (shape passive) (at 157.48 48.26 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid f6b18fcd-48fb-4b3b-85fe-61b61db53e96))
+  (wire (pts (xy 154.94 50.80) (xy 157.48 50.80)) (stroke (width 0) (type default)) (uuid d2723c9e-eadc-49ff-bb97-94649f8a4cbe))
+  (label "PC_AI_REFCLK_P" (at 157.48 50.80 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid d3d878c9-12bf-440c-adaf-6c58a52facb2))
+  (wire (pts (xy 154.94 53.34) (xy 157.48 53.34)) (stroke (width 0) (type default)) (uuid 26f51537-3d44-45a9-99b5-01224a7b6f47))
+  (label "PC_AI_REFCLK_N" (at 157.48 53.34 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 9423237c-8986-469b-9fa4-6e7d67bfa620))
+  (wire (pts (xy 154.94 55.88) (xy 157.48 55.88)) (stroke (width 0) (type default)) (uuid 9b4f8399-0151-4c9e-8273-bd5f0684f49e))
+  (global_label "GND" (shape passive) (at 157.48 55.88 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 00c543a8-f1e5-42f8-9fba-5808882a6d26))
+  (wire (pts (xy 154.94 58.42) (xy 157.48 58.42)) (stroke (width 0) (type default)) (uuid 11020d41-e7e2-46bd-885e-aa46b743b959))
+  (label "PC_NVME_REFCLK_P" (at 157.48 58.42 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 8d07da47-76a0-46fa-b2c6-fd9bf96214fa))
+  (wire (pts (xy 154.94 60.96) (xy 157.48 60.96)) (stroke (width 0) (type default)) (uuid 01ab1d7a-8a4d-4a74-a04c-e25bf62ae39c))
+  (label "PC_NVME_REFCLK_N" (at 157.48 60.96 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 16a6a54f-d55b-4937-992e-b074c512a126))
+  (wire (pts (xy 154.94 63.50) (xy 157.48 63.50)) (stroke (width 0) (type default)) (uuid e9716d6f-06ed-4a2d-8765-bf1b89a7dcae))
+  (label "PC_CK_1V8" (at 157.48 63.50 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid b60ba00a-e62c-440f-b290-8885f90c360d))
+  (no_connect (at 154.94 66.04) (uuid 66b6c364-7e6f-4231-9369-736c2ad9b654))
+  (no_connect (at 154.94 68.58) (uuid 118cb907-3de6-4705-a215-16099645e69d))
+  (wire (pts (xy 154.94 71.12) (xy 157.48 71.12)) (stroke (width 0) (type default)) (uuid 90fed50a-3680-4e6e-81ce-276e0b25fec8))
+  (label "PC_CK_1V8" (at 157.48 71.12 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 6016f7d2-2036-46e3-904c-1d1c623f0bcb))
+  (no_connect (at 154.94 73.66) (uuid e4d1c4c6-4e12-4dfb-8d78-793a6eb4e2b5))
+  (no_connect (at 154.94 76.20) (uuid 8ea00e31-c6d8-40a3-b4a0-e7227a1ed76e))
+  (wire (pts (xy 154.94 78.74) (xy 157.48 78.74)) (stroke (width 0) (type default)) (uuid 3fa6b3ff-750c-4d3e-b213-23cf4edde6a5))
+  (label "PC_CK_1V8" (at 157.48 78.74 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 41332aa2-1e32-4e59-9180-45c095c3602a))
+  (no_connect (at 154.94 81.28) (uuid d6ddcbea-daf3-4bf1-9b6e-441c165fef3d))
+  (no_connect (at 154.94 83.82) (uuid e203854e-ffff-40d9-a5ec-a760781ce1f2))
+  (wire (pts (xy 154.94 86.36) (xy 157.48 86.36)) (stroke (width 0) (type default)) (uuid e269a9ee-8846-4a02-96f7-12bbd67b721d))
+  (label "PC_CK_1V8" (at 157.48 86.36 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid a055a4c9-955b-4c19-8e6f-79f20f706876))
+  (no_connect (at 154.94 88.90) (uuid 48db806d-fdcb-4d29-8134-36cbb73a4bdc))
+  (no_connect (at 154.94 91.44) (uuid 43b171a7-260b-4151-a929-dcd9d3a85087))
+  (symbol (lib_id "Device:Crystal_GND24") (at 203.20 48.26 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 5ae8bbfb-7f63-4d5a-8d9a-a1ed6bfbc1b7)
+    (property "Reference" "Y700" (at 203.20 46.99 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "25MHz 8pF" (at 203.20 49.53 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm" (at 203.20 48.26 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 203.20 48.26 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "25 MHz per 9FGV0841 datasheet, TBD Stage 7" (at 203.20 48.26 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 90e812ce-f672-4772-9a8c-ec8954c35c27))
+    (pin "2" (uuid 92636ba5-d7d0-4c2d-9442-91d2f225e302))
+    (pin "3" (uuid c3a6d74d-2b66-4d42-b65c-3072f9d90cb0))
+    (pin "4" (uuid 6d148fec-404e-452e-a646-a6249a0d2819))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "Y700") (unit 1))))
+  )
+  (wire (pts (xy 199.39 48.26) (xy 196.85 48.26)) (stroke (width 0) (type default)) (uuid 79f261a8-a2f8-432e-a9ea-515db27a1c03))
+  (label "PC_XIN" (at 196.85 48.26 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 63780c3e-8a9b-4466-a17c-d819ec343c82))
+  (wire (pts (xy 203.20 43.18) (xy 203.20 40.64)) (stroke (width 0) (type default)) (uuid 80792b58-5bbc-4638-b1fd-eed2149dc2ba))
+  (global_label "GND" (shape passive) (at 203.20 40.64 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid be559b4f-9cdd-495a-8cd1-14a08cc8ad10))
+  (wire (pts (xy 207.01 48.26) (xy 209.55 48.26)) (stroke (width 0) (type default)) (uuid 2f7a8728-b853-4c08-8b82-07ae45ea4a09))
+  (label "PC_XOUT" (at 209.55 48.26 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 49468399-7df6-46a7-a86d-928acb0708b2))
+  (wire (pts (xy 203.20 53.34) (xy 203.20 55.88)) (stroke (width 0) (type default)) (uuid 2b2dd7cc-7ef1-40f4-9c84-b8416a4b7121))
+  (global_label "GND" (shape passive) (at 203.20 55.88 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 11409a92-2453-4b24-8afa-54ec366ebc68))
+  (symbol (lib_id "Device:R") (at 226.06 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid b5b989ed-d6a3-42b2-946e-ac7902972429)
+    (property "Reference" "R7001" (at 226.06 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k" (at 226.06 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 226.06 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 226.06 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 226.06 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid a88e5123-468f-4b7d-a2b8-af22cb0c62d0))
+    (pin "2" (uuid 707996cf-219d-4087-84b3-83ca3c1ab352))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7001") (unit 1))))
+  )
+  (wire (pts (xy 226.06 49.53) (xy 226.06 46.99)) (stroke (width 0) (type default)) (uuid 2efafc49-ed32-41fb-8478-4fcab06007db))
+  (label "PC_CK_1V8" (at 226.06 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid f11ff1a4-c9d5-41af-8322-83c953a661a1))
+  (wire (pts (xy 226.06 57.15) (xy 226.06 59.69)) (stroke (width 0) (type default)) (uuid cad102f7-da89-4a9f-b5d8-0c4db1017fdb))
+  (label "PC_CKPWRGD" (at 226.06 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid cb59d67e-c47f-4171-9106-a801f065a0b6))
+  (symbol (lib_id "Device:C") (at 233.68 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 3c01cc4a-91f0-4c63-afe5-957be3a851e4)
+    (property "Reference" "C7003" (at 233.68 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 233.68 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 233.68 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 233.68 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 233.68 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 047c3f6f-75d6-4c13-879f-9fb50cf4b66a))
+    (pin "2" (uuid 04bafae2-1de1-40c6-b0b7-0af7fa0e563c))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7003") (unit 1))))
+  )
+  (wire (pts (xy 233.68 49.53) (xy 233.68 46.99)) (stroke (width 0) (type default)) (uuid 7bd0c3c3-b856-4979-95c0-7e4c5e4b12d3))
+  (label "PC_CK_1V8" (at 233.68 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid dae6b933-2b47-4e94-b3f9-3ff5b640e622))
+  (wire (pts (xy 233.68 57.15) (xy 233.68 59.69)) (stroke (width 0) (type default)) (uuid 42e6649f-c7b9-4fd1-9dac-a8a9dde9b116))
+  (global_label "GND" (shape passive) (at 233.68 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 5c1a8e1d-e447-463c-a086-31e9e7344f8c))
+  (symbol (lib_id "Device:C") (at 238.76 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid c0bed933-afab-494d-8f4f-737d1de41806)
+    (property "Reference" "C7004" (at 238.76 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 238.76 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 238.76 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 238.76 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 238.76 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 51f66d20-1654-4dd2-ab0c-64a0b2459954))
+    (pin "2" (uuid b0e0f777-81df-48e7-898c-b70135284427))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7004") (unit 1))))
+  )
+  (wire (pts (xy 238.76 49.53) (xy 238.76 46.99)) (stroke (width 0) (type default)) (uuid 709ca029-a191-4173-8ebe-6005dc82c803))
+  (label "PC_CK_1V8" (at 238.76 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 6f7cece1-34ee-4a48-a829-2b4efa3b6049))
+  (wire (pts (xy 238.76 57.15) (xy 238.76 59.69)) (stroke (width 0) (type default)) (uuid 96ae0dbc-05f3-4278-82bd-ba806186dff8))
+  (global_label "GND" (shape passive) (at 238.76 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f18c9f80-79d8-4dc1-87b0-c688d744e00f))
+  (symbol (lib_id "Device:C") (at 246.38 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid c85e9a6b-f187-4272-948b-23db9c173fe8)
+    (property "Reference" "C7005" (at 246.38 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 246.38 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 246.38 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 246.38 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 246.38 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 55334f64-9a39-4e19-a74b-4db5d90e86e2))
+    (pin "2" (uuid 3051eace-6bdd-455b-875b-6370653f4040))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7005") (unit 1))))
+  )
+  (wire (pts (xy 246.38 49.53) (xy 246.38 46.99)) (stroke (width 0) (type default)) (uuid 55471941-bcdc-4023-a8f2-ca354959b875))
+  (label "PC_CK_1V8" (at 246.38 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 00e43648-8f8f-4e4a-9028-56538f8cee14))
+  (wire (pts (xy 246.38 57.15) (xy 246.38 59.69)) (stroke (width 0) (type default)) (uuid 66a01b7a-963e-4ce4-8e94-1ee50d81a090))
+  (global_label "GND" (shape passive) (at 246.38 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 4fbf95cc-ab68-4034-90f6-d9bb958d0f2e))
+  (symbol (lib_id "Device:C") (at 251.46 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 29d00725-4c5f-488f-a643-23d7786effe4)
+    (property "Reference" "C7006" (at 251.46 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 251.46 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 251.46 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 251.46 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 251.46 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 0f67dd6c-c78d-4cb6-84a6-89b2ccb9f2f1))
+    (pin "2" (uuid ddcd80ad-7f78-4d44-846f-8a97e2ae4ec6))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7006") (unit 1))))
+  )
+  (wire (pts (xy 251.46 49.53) (xy 251.46 46.99)) (stroke (width 0) (type default)) (uuid 34ecef1a-9dd9-4d72-9e52-abe3059d8507))
+  (label "PC_CK_1V8" (at 251.46 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 2bbbe562-3a7d-46a5-b04c-c9abad04e432))
+  (wire (pts (xy 251.46 57.15) (xy 251.46 59.69)) (stroke (width 0) (type default)) (uuid c465a0f7-dbeb-49d7-a773-19cc5b0354b5))
+  (global_label "GND" (shape passive) (at 251.46 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 11bc1b41-34a2-46d1-9990-54502d8428fc))
+  (symbol (lib_id "Device:C") (at 256.54 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 5b06849c-85db-4e17-8440-269de2b15d1f)
+    (property "Reference" "C7007" (at 256.54 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 256.54 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 256.54 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 256.54 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 256.54 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 39aa3793-8ca8-452a-9f2d-f079f4cb67da))
+    (pin "2" (uuid 0d07f3d7-7897-4553-936c-6e84620b021a))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7007") (unit 1))))
+  )
+  (wire (pts (xy 256.54 49.53) (xy 256.54 46.99)) (stroke (width 0) (type default)) (uuid c5a3234f-e2c5-41c0-be72-6cba2ae0264c))
+  (label "PC_CK_1V8" (at 256.54 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid f61fc014-3991-4273-b4a9-776918843ba3))
+  (wire (pts (xy 256.54 57.15) (xy 256.54 59.69)) (stroke (width 0) (type default)) (uuid 41d2ea2c-8d61-42e7-9e68-7fe09339d152))
+  (global_label "GND" (shape passive) (at 256.54 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 6204df7b-99be-4c25-aa39-e43d90b99251))
+  (symbol (lib_id "Device:C") (at 264.16 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid c263a89b-0b3e-4592-9f28-7ca720eadbb4)
+    (property "Reference" "C7008" (at 264.16 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 264.16 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 264.16 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 264.16 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 264.16 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 8fec7a09-5f8c-4a30-865e-def684d0eeff))
+    (pin "2" (uuid bcded99e-2734-49ed-bbe1-bd728e1753a5))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7008") (unit 1))))
+  )
+  (wire (pts (xy 264.16 49.53) (xy 264.16 46.99)) (stroke (width 0) (type default)) (uuid d3549027-d777-4b9a-99fa-eb289d64316b))
+  (label "PC_CK_1V8" (at 264.16 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 18f7646a-f514-4676-833a-fad064807e4e))
+  (wire (pts (xy 264.16 57.15) (xy 264.16 59.69)) (stroke (width 0) (type default)) (uuid 17c0a820-2516-4dad-9a6b-fa0836ad3452))
+  (global_label "GND" (shape passive) (at 264.16 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid d925d783-2747-48de-8859-c04034a67306))
+  (symbol (lib_id "Device:C") (at 269.24 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid f5a8cf6c-b18a-4c3b-ab7f-054ce284b2e5)
+    (property "Reference" "C7009" (at 269.24 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 269.24 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 269.24 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 269.24 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 269.24 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 84300ea9-fc0d-44e2-a4c1-9f562e54f302))
+    (pin "2" (uuid 4299cef6-4533-4a08-b17e-b6e53e1d78e1))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7009") (unit 1))))
+  )
+  (wire (pts (xy 269.24 49.53) (xy 269.24 46.99)) (stroke (width 0) (type default)) (uuid f5bb153f-f707-4adb-9c0d-761e4d4c1d83))
+  (label "PC_CK_1V8" (at 269.24 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 376db3bb-9008-4144-90c7-9f9b488a400d))
+  (wire (pts (xy 269.24 57.15) (xy 269.24 59.69)) (stroke (width 0) (type default)) (uuid ea9c1690-608c-43a9-98e2-ab8e2d55adcf))
+  (global_label "GND" (shape passive) (at 269.24 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 00062459-2db7-4252-bd9e-2f29451e48c3))
+  (symbol (lib_id "Device:C") (at 274.32 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 08a6dbcd-9169-4836-ab67-49ce179debac)
+    (property "Reference" "C7010" (at 274.32 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 274.32 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 274.32 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 274.32 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 274.32 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 03f05b7c-82ed-4ed0-83c7-9ae04d2e439c))
+    (pin "2" (uuid 7860972d-573c-4809-9f25-eb7236057aa3))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7010") (unit 1))))
+  )
+  (wire (pts (xy 274.32 49.53) (xy 274.32 46.99)) (stroke (width 0) (type default)) (uuid b7bbce97-3f02-43a7-81eb-d36abdc3f68b))
+  (label "PC_CK_1V8" (at 274.32 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid b71b1db4-23b9-4ed3-98d7-f7c4119a906c))
+  (wire (pts (xy 274.32 57.15) (xy 274.32 59.69)) (stroke (width 0) (type default)) (uuid ea82ab80-7a11-46b3-a622-96e152a1c84e))
+  (global_label "GND" (shape passive) (at 274.32 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 52a78738-37d9-4d20-8588-53a918980660))
+  (symbol (lib_id "Device:C") (at 281.94 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 34786d15-bf48-46d9-9e3c-3c8d8b9426ae)
+    (property "Reference" "C7011" (at 281.94 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 281.94 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 281.94 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 281.94 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 281.94 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 991f683d-424a-43bf-8514-bc1d91b2782c))
+    (pin "2" (uuid a995a7c8-b736-41c3-bc82-2d70678c91e9))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7011") (unit 1))))
+  )
+  (wire (pts (xy 281.94 49.53) (xy 281.94 46.99)) (stroke (width 0) (type default)) (uuid 5c217d77-d732-4523-879e-1eb3d919daaf))
+  (label "PC_CK_1V8" (at 281.94 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 4ab31477-6a7e-4fc4-90c9-db9348a99f7f))
+  (wire (pts (xy 281.94 57.15) (xy 281.94 59.69)) (stroke (width 0) (type default)) (uuid e0035f86-d393-48a9-8083-494e33fe0405))
+  (global_label "GND" (shape passive) (at 281.94 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 12ca5a4d-98ad-43d4-a1b3-3f0730a190ed))
+  (symbol (lib_id "Device:C") (at 287.02 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid e13d9d34-99af-41a3-b9c5-94dfcf974160)
+    (property "Reference" "C7012" (at 287.02 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 287.02 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 287.02 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 287.02 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 287.02 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid c7b47fcd-51e6-479d-bd63-327af2700f64))
+    (pin "2" (uuid 0053e607-584f-4768-be25-e4aefcc4679d))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7012") (unit 1))))
+  )
+  (wire (pts (xy 287.02 49.53) (xy 287.02 46.99)) (stroke (width 0) (type default)) (uuid 63b0bea7-bb1d-49ee-a89e-24594e2b13e1))
+  (label "PC_CK_1V8" (at 287.02 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 2d0917ba-41f6-470a-b4d3-48a7a3edddd5))
+  (wire (pts (xy 287.02 57.15) (xy 287.02 59.69)) (stroke (width 0) (type default)) (uuid 0d036918-8fac-4822-94b8-95cbca16f46b))
+  (global_label "GND" (shape passive) (at 287.02 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 61ae9aa2-3cce-49d1-bf37-f6aed3fe98cc))
+  (symbol (lib_id "Device:C") (at 292.10 53.34 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 06f433d2-bcbc-4850-b425-eec01300ed00)
+    (property "Reference" "C7013" (at 292.10 52.07 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 292.10 54.61 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 292.10 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 292.10 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 292.10 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid f845b70a-af03-4c62-b146-e917405cbb31))
+    (pin "2" (uuid b46016b6-caa9-4bde-b616-bd91780fddac))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7013") (unit 1))))
+  )
+  (wire (pts (xy 292.10 49.53) (xy 292.10 46.99)) (stroke (width 0) (type default)) (uuid 44fc0045-2001-4837-9620-f1f34e1496c0))
+  (label "PC_CK_1V8" (at 292.10 46.99 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 1557e63d-7f97-489e-9086-c559542b1a26))
+  (wire (pts (xy 292.10 57.15) (xy 292.10 59.69)) (stroke (width 0) (type default)) (uuid 7d02ba15-7524-4df9-85a4-622b1630ff1c))
+  (global_label "GND" (shape passive) (at 292.10 59.69 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 4d5898e7-4671-400f-8de0-ca70cf43e779))
+  (symbol (lib_id "Vayu:Bus_M.2_Socket_M_Host") (at 68.58 182.88 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid ac4aa33e-4c7b-44c3-b7a7-9323bc7909e9)
+    (property "Reference" "J700" (at 68.58 181.61 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "M.2 M 2280 AI (Gen3 x2)" (at 68.58 184.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Vayu:M.2_Socket_KeyM_TE_1-2199230-5" (at 68.58 182.88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 68.58 182.88 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "TE 1-2199230-5" (at 68.58 182.88 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid b8edd790-0765-4db5-883f-01d0f54724fa))
+    (pin "10" (uuid 07159b43-8a6d-4471-8c3b-c61397294da3))
+    (pin "11" (uuid 5c6ffb18-a3f0-40f3-a846-e341911946ff))
+    (pin "12" (uuid adae36f4-45d1-49c4-86c0-36210ede3693))
+    (pin "13" (uuid 68bb4d7c-ee43-4305-b4b3-0381c0bf7ab8))
+    (pin "14" (uuid 27c86302-fa5a-4f2f-8e15-ca3ff835376e))
+    (pin "15" (uuid 1e3acf37-de12-48b2-9b40-2ba523f70519))
+    (pin "16" (uuid b73bba65-7699-49e9-b1de-4250b2f6341c))
+    (pin "17" (uuid 356e2893-8eee-4ca7-a763-63dc94e7e7b3))
+    (pin "18" (uuid ca524e82-0e76-476e-b9cc-94500df71748))
+    (pin "19" (uuid f95c305d-9ffd-4f34-be6f-9471fcd0840c))
+    (pin "2" (uuid bba743d6-6eca-417b-a34d-2c51e7422134))
+    (pin "20" (uuid 4924888e-ca65-4415-81ce-0f1476adbcb6))
+    (pin "21" (uuid e0fdfb0b-2742-40e9-a5e2-681ef289cfba))
+    (pin "22" (uuid fdbf4126-a396-4147-b1ea-57510807db91))
+    (pin "23" (uuid 7fc9216e-1944-4619-80b0-7ec330cdce41))
+    (pin "24" (uuid bff15c39-b692-403a-912f-f045d851a914))
+    (pin "25" (uuid 2d8177b4-632e-4d82-b573-ed1463e9cc85))
+    (pin "26" (uuid 77992025-9e54-4827-bcc5-94ffb2886d56))
+    (pin "27" (uuid 181f68d4-6c96-40d2-9a58-fff7270581df))
+    (pin "28" (uuid 4d03c167-af66-462e-a2fa-cae28c156d94))
+    (pin "29" (uuid a755fac9-087a-4678-8d98-b5521fe014ad))
+    (pin "3" (uuid 74ab869d-82d8-46e3-99ac-ff345d4c1f74))
+    (pin "30" (uuid 9082420c-0ae8-4c09-b94c-e2bda51c11c6))
+    (pin "31" (uuid 33d0b604-f779-45ea-9f00-5d65f33de184))
+    (pin "32" (uuid b00fe3e2-b7d0-485f-a267-e48cccea7b03))
+    (pin "33" (uuid cc23c523-db04-4adb-a82e-edf2401c1880))
+    (pin "34" (uuid 2f9191f1-d3e0-4957-9c82-2ff4d3cc8f42))
+    (pin "35" (uuid 9f037590-504f-49d7-9c0c-cffb0e6c8943))
+    (pin "36" (uuid 70b6353d-d6fd-4d73-a7b5-d9d9b202a2b0))
+    (pin "37" (uuid 0c135326-dd5d-442b-bc06-888f7de1dc23))
+    (pin "38" (uuid 2df246be-c9be-4a35-970d-8f1bf820e4b0))
+    (pin "39" (uuid e055f3e3-c6fb-46c8-9b29-ee44cd9e0669))
+    (pin "4" (uuid 6f59e01c-f31e-4a18-a6fc-a59cb2a453a0))
+    (pin "40" (uuid 265a2a69-f54e-413b-9104-796beccb08c2))
+    (pin "41" (uuid 34ddfc48-98d8-43cd-abc1-f06c57569c08))
+    (pin "42" (uuid d2120b0f-0a73-4de8-aa1f-096647fb9c19))
+    (pin "43" (uuid cbd3d636-f3e9-46fe-a09c-dde0164159cd))
+    (pin "44" (uuid 218e2fac-dcd1-493c-b651-8f2f1d8d53a5))
+    (pin "45" (uuid bb4ab2be-32c5-4c5b-a2bd-50736e4021a0))
+    (pin "46" (uuid 5aa417e2-8a9c-4a29-a990-4951a0dd6ac0))
+    (pin "47" (uuid 0138275d-57d9-4803-936d-b3921d72c803))
+    (pin "48" (uuid 13685a8e-1a58-44eb-82a3-aeb916011435))
+    (pin "49" (uuid c91d53dd-189b-47f5-932c-5951ec8c1b4f))
+    (pin "5" (uuid e4ab8a2e-a715-4600-9739-583c0d51f8ca))
+    (pin "50" (uuid 70ffff90-0a37-4bf4-8c23-a1b92287a15a))
+    (pin "51" (uuid b506cd19-99ce-4670-a734-10ca3822dd7f))
+    (pin "52" (uuid 76588e19-21d0-413e-a4cb-e5e690b31edd))
+    (pin "53" (uuid d44aa9d6-e7bf-49fa-a493-c4b5c3498e44))
+    (pin "54" (uuid a9474639-21ec-4dde-93d0-a68b7793b9c6))
+    (pin "55" (uuid 1c9c2e92-dc4e-4414-8d21-629620348968))
+    (pin "56" (uuid 903b7b94-c14f-407d-88cf-d0fe4cc68c3a))
+    (pin "57" (uuid ad074703-4643-4dea-a09d-0bc81996e699))
+    (pin "58" (uuid 16d47b7b-e086-4f08-9b9b-b61566fa8281))
+    (pin "6" (uuid 76c4f7c2-a49e-4a51-91ae-3c3fe09620e8))
+    (pin "67" (uuid 5d41e3b4-70bd-487d-9bfd-5284669b6f7b))
+    (pin "68" (uuid 120afaeb-238c-4d18-956f-dfd813cfcd9c))
+    (pin "69" (uuid 3006a751-1600-45d4-8945-e25cf4507a59))
+    (pin "7" (uuid 1e412fca-f6f9-484c-9fe5-c244181cd255))
+    (pin "70" (uuid 2fec067c-5847-4351-b7e3-61d8744c0ae5))
+    (pin "71" (uuid 3ce5c57b-b22b-42b0-a4ea-44ab4c2081d9))
+    (pin "72" (uuid 0830b9a2-beec-49d7-8fd6-883e03064ad2))
+    (pin "73" (uuid 8a370fcf-483a-4015-beec-3fa4e7f7450e))
+    (pin "74" (uuid 533f3c8b-6d2d-427d-ab9f-2317e4d8b98f))
+    (pin "75" (uuid 5fbb13de-ebf3-4397-951e-c38dd785227a))
+    (pin "8" (uuid 9cf3eb2e-3ec4-4911-bb7c-dc785f1602e2))
+    (pin "9" (uuid 5f2ae39d-d3b1-4bee-84e3-ae940ef1ef80))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "J700") (unit 1))))
+  )
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 36496fe5-81b5-4fb4-8fa2-034ec0e5c1c4))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid d233e25a-f9f1-4eaa-b400-73f1fb940c74))
+  (wire (pts (xy 93.98 193.04) (xy 96.52 193.04)) (stroke (width 0) (type default)) (uuid 377f6bf5-f5a2-48c0-b04b-1fc651061588))
+  (label "PC_AI_LED" (at 96.52 193.04 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 4e38befa-0d26-4d70-8fc7-e9e547a40d92))
+  (no_connect (at 43.18 182.88) (uuid c31f1136-039d-4f07-9317-abaaffac89d5))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid c6625f25-84fd-485f-8f4f-36e791e0ec3f))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 49dfad45-cb51-4f60-82e4-e0a22ba53016))
+  (no_connect (at 43.18 180.34) (uuid 9f662be1-c109-4611-a2f9-a52463ebba7a))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid d4d981e0-5e39-4938-8c9c-147fad28490e))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 30a6d41f-e12a-4238-b008-97db8c72009d))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid c6a7f2f4-7f9c-4b30-a636-7d2bdfc421e0))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid bce77ca1-2376-45e0-9c72-8646df7ed7dc))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid 226fd811-7597-4925-9405-0e654b977810))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid c779c088-6146-4f70-88c8-ebebe54bad01))
+  (no_connect (at 43.18 177.80) (uuid 5281926e-16ca-4f4a-9b20-1acf6fbfcb07))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid 0c35752a-dedd-404a-9408-2c1a1498b36c))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid dfd23258-b9ff-4180-9d15-f930f8d5f267))
+  (no_connect (at 43.18 175.26) (uuid 05ccfbaf-2d3b-4e4c-b1f8-a45c2427d8c6))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid e724d9a0-5d84-4293-91c0-97dfaad3b3d9))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid b24ef094-693b-4e1a-bcc3-2a105500b9c6))
+  (no_connect (at 91.44 180.34) (uuid 2c4b8bdc-0145-4e7d-a195-415722349134))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 8dcef7b0-bbfc-4171-b256-a3c8a7589636))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid bf9e3b9f-241b-4d78-90eb-257b57c707fc))
+  (no_connect (at 91.44 177.80) (uuid 599b165e-bc1b-455e-9764-b02519016bc0))
+  (no_connect (at 43.18 172.72) (uuid 6e867526-9e7b-43a7-bfab-1d79d7815d5e))
+  (no_connect (at 91.44 175.26) (uuid 68d609bb-c410-46c6-a04d-309510749420))
+  (no_connect (at 43.18 170.18) (uuid 01dd50ab-82f8-40a0-9a7a-d34fe7dc6acf))
+  (no_connect (at 91.44 172.72) (uuid ebbf4ad7-84e6-4c42-9496-96c2f632e5fc))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 89faaedb-386a-4747-b63a-c3bbefefc3f7))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 0236e45c-9157-4cd2-9d82-7f540f36cc33))
+  (no_connect (at 91.44 170.18) (uuid f4676b33-9320-442f-bfce-51f263cd22ab))
+  (wire (pts (xy 43.18 167.64) (xy 40.64 167.64)) (stroke (width 0) (type default)) (uuid b6f0b5e4-ec16-4774-be2c-67386b0aeabd))
+  (label "PC_AI_PER1_N" (at 40.64 167.64 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 7ddca9d3-424b-44bb-9446-b047bbdbe619))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 3057c099-83e6-47bf-a821-8b3342914280))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid d09d1245-81cb-40fc-9990-3ea74872fa5c))
+  (no_connect (at 91.44 167.64) (uuid d1e3e1ab-9844-4f9c-9865-2b5752eb78ef))
+  (wire (pts (xy 43.18 165.10) (xy 40.64 165.10)) (stroke (width 0) (type default)) (uuid 80ce6316-9427-4360-9f88-cf1d6c7309f7))
+  (label "PC_AI_PER1_P" (at 40.64 165.10 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 644b9e48-2272-4d77-be77-b3322c2d3b47))
+  (no_connect (at 91.44 165.10) (uuid ece828f4-067e-4da4-a42e-7822b369a472))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 6896bc65-62f4-47d0-a052-d94df6dd4dc3))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 9e09f11a-55de-4cd9-8812-5e36fbcc4d91))
+  (no_connect (at 91.44 162.56) (uuid d597e260-fcd4-48c4-ae6f-f6c3493b4766))
+  (wire (pts (xy 43.18 162.56) (xy 40.64 162.56)) (stroke (width 0) (type default)) (uuid 9d976ed2-2763-4695-9672-543ca6429f64))
+  (global_label "PCIE3_AI_RX1_N" (shape passive) (at 40.64 162.56 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1b3f12da-997b-4bd1-9e37-3e99fa82c536))
+  (no_connect (at 91.44 160.02) (uuid 6e48ef9f-5ad2-43a7-a424-9633b55ba450))
+  (wire (pts (xy 43.18 160.02) (xy 40.64 160.02)) (stroke (width 0) (type default)) (uuid ae1ce71c-89e1-497c-9f34-7e76cb13fb4e))
+  (global_label "PCIE3_AI_RX1_P" (shape passive) (at 40.64 160.02 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 11337dec-8c8a-477b-9274-784bdaa01446))
+  (no_connect (at 43.18 205.74) (uuid aee7cafb-4f63-40d7-958b-64d2b641b46a))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 26f38e09-322b-45e2-bc05-68193577994b))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 8c298225-4613-4804-a14e-08b6b9f20685))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid 404b93dc-d667-4a7f-80d4-04ea7062b235))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 9c343bea-2c63-4d22-a698-e55cc140e01c))
+  (no_connect (at 91.44 157.48) (uuid e17234c9-fc97-4839-b425-e4a09452432d))
+  (wire (pts (xy 43.18 157.48) (xy 40.64 157.48)) (stroke (width 0) (type default)) (uuid 6dc7b0f7-9c0f-4edd-a85b-39db2bd46fc1))
+  (label "PC_AI_PER0_N" (at 40.64 157.48 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 5395267c-ec35-4169-874c-31b0db70dcc0))
+  (no_connect (at 91.44 154.94) (uuid ce05c63c-1234-4c01-b1eb-ef4733ffb312))
+  (wire (pts (xy 43.18 154.94) (xy 40.64 154.94)) (stroke (width 0) (type default)) (uuid 27446e3b-e061-4e8c-a041-d6ad0bb87778))
+  (label "PC_AI_PER0_P" (at 40.64 154.94 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 724bcad0-20f8-4c31-812b-3fe54c11a6a5))
+  (no_connect (at 91.44 152.40) (uuid 614c60ed-aaed-40d1-aae4-29fd346fb8c1))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 3b32f777-4355-421f-ba0a-4f9d5c2c1a09))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 84c24f5d-2b21-48f3-98db-b47666e794af))
+  (no_connect (at 91.44 149.86) (uuid 9a99eb41-e626-4d73-82d6-1009c4510fed))
+  (wire (pts (xy 43.18 152.40) (xy 40.64 152.40)) (stroke (width 0) (type default)) (uuid 1d3893c4-741e-4427-aa15-ffb575289b62))
+  (global_label "PCIE3_AI_RX0_N" (shape passive) (at 40.64 152.40 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid c803578d-ed7a-4120-87e9-cb4fe3663f2a))
+  (no_connect (at 91.44 147.32) (uuid 50f86aed-85dc-43fd-b12e-55a6706fc9ac))
+  (wire (pts (xy 43.18 149.86) (xy 40.64 149.86)) (stroke (width 0) (type default)) (uuid 7793c40d-ebcb-4bf1-a8d6-6fc5267087cd))
+  (global_label "PCIE3_AI_RX0_P" (shape passive) (at 40.64 149.86 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid e4ff1459-5825-49e8-8fee-a3d262b24f28))
+  (no_connect (at 43.18 187.96) (uuid e375de6e-4999-49bd-9226-1a3bbac3138b))
+  (wire (pts (xy 43.18 139.70) (xy 40.64 139.70)) (stroke (width 0) (type default)) (uuid cbfd400a-b12e-4b0d-a94e-fabe2a45baf0))
+  (global_label "AI_PERST_N" (shape passive) (at 40.64 139.70 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f843f319-6427-4206-adf8-6316b00711c4))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid d297ba9b-d07f-49fc-95a3-126d93acfc56))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 7de62b9e-2056-4add-acf2-0a2a33b50252))
+  (wire (pts (xy 43.18 142.24) (xy 40.64 142.24)) (stroke (width 0) (type default)) (uuid 3a1dbb7d-ca9d-4d91-ad2d-e572ca006c5e))
+  (global_label "AI_CLKREQ_N" (shape passive) (at 40.64 142.24 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid c3cef43e-00b6-40b7-b779-2c6059b0a7a5))
+  (wire (pts (xy 43.18 220.98) (xy 40.64 220.98)) (stroke (width 0) (type default)) (uuid e90ef4b7-8063-4adc-a1e2-086454bef4b6))
+  (label "PC_AI_REFCLK_N" (at 40.64 220.98 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 01f24005-90c6-4462-8546-f5803c246ab4))
+  (wire (pts (xy 43.18 144.78) (xy 40.64 144.78)) (stroke (width 0) (type default)) (uuid bdbeb783-4fd8-482c-86d5-f1a88a78e6c5))
+  (global_label "AI_WAKE_N" (shape passive) (at 40.64 144.78 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 857fc1b2-f2b0-427c-9e8d-27d55a254baa))
+  (wire (pts (xy 43.18 218.44) (xy 40.64 218.44)) (stroke (width 0) (type default)) (uuid aaa153d4-62c7-402c-b716-340065832206))
+  (label "PC_AI_REFCLK_P" (at 40.64 218.44 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid d011f0a3-4ac2-4565-b834-f85f27631214))
+  (no_connect (at 91.44 144.78) (uuid 62c3469b-2f0a-47ab-b4bd-331ce629233c))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid 16a1b5cc-51fe-40a3-b2e9-eebabe8f037e))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 3d704b13-c66c-4412-8a77-471699c786bd))
+  (no_connect (at 91.44 142.24) (uuid 0a7e4cba-e0cd-4a23-8af4-cd686b6df8c6))
+  (no_connect (at 91.44 185.42) (uuid 795f0b9f-fd2a-49f8-923c-4b2ef1a15f89))
+  (no_connect (at 91.44 187.96) (uuid 5f65b731-3376-4b00-8e7c-013c8002ee3a))
+  (no_connect (at 93.98 210.82) (uuid 566d17bf-fce7-4ef8-bc08-501238066497))
+  (no_connect (at 93.98 203.20) (uuid 8256e918-5033-4e8c-be06-75db11821a00))
+  (no_connect (at 43.18 185.42) (uuid 9250a735-f243-4ecf-afe7-8826e4db98bb))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid 96bdec51-888b-4c4e-bb21-09125319280d))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 9174bac0-e349-4aeb-a8c9-682375d42c9b))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid b5657d81-8c74-4753-a5e8-4b0e74b9feb1))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 27da1b68-6504-4128-ad08-9ab1ac1e26b2))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid ce49af98-079b-4000-86cb-0c9b34585d94))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 8f485603-50f3-4051-9b9e-aac8cddf99a3))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid be10fa29-0973-4a6a-bd5b-e5013954dfa6))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 393c9235-95e6-40d8-88c2-fc335879264d))
+  (wire (pts (xy 68.58 134.62) (xy 68.58 132.08)) (stroke (width 0) (type default)) (uuid 8158abad-8af5-4dfc-8cc1-69908a948995))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 68.58 132.08 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 4979c0f4-002c-4567-902c-e1caf2c18081))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid e4df94e6-5a95-48be-8714-e47ad5d768c7))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 26ee979e-edcf-49af-b96d-052e0f6a683a))
+  (no_connect (at 91.44 182.88) (uuid ef6a7609-9b07-4eef-ac50-822d8ad121c0))
+  (wire (pts (xy 68.58 231.14) (xy 68.58 233.68)) (stroke (width 0) (type default)) (uuid d6e50036-8978-4079-a2c2-4254f92039b0))
+  (global_label "GND" (shape passive) (at 68.58 233.68 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid b43beca5-8275-45c3-b026-91b568f01050))
+  (symbol (lib_id "Device:C") (at 116.84 142.24 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid b75ada7e-659c-49dc-a984-12f03102d9a4)
+    (property "Reference" "C7014" (at 116.84 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 116.84 143.51 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 116.84 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 116.84 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 116.84 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 377a92ad-cff6-4ce7-b6af-95a733e181b0))
+    (pin "2" (uuid b4e8f104-26af-46c8-afdb-d68300ce6f4d))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7014") (unit 1))))
+  )
+  (wire (pts (xy 116.84 138.43) (xy 116.84 135.89)) (stroke (width 0) (type default)) (uuid c31544db-4555-44ea-8773-39c3915bf38e))
+  (global_label "PCIE3_AI_TX0_P" (shape passive) (at 116.84 135.89 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 08ae1bae-d057-4e8a-9223-26341e27a7af))
+  (wire (pts (xy 116.84 146.05) (xy 116.84 148.59)) (stroke (width 0) (type default)) (uuid 369cdc61-1a94-494a-880d-025def6fd460))
+  (label "PC_AI_PER0_P" (at 116.84 148.59 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 62256fae-2ccb-4912-a7bd-a74f718b73d9))
+  (symbol (lib_id "Device:C") (at 121.92 142.24 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid ae87e932-3820-4f18-a906-c12ce5c9c0e8)
+    (property "Reference" "C7015" (at 121.92 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 121.92 143.51 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 121.92 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 121.92 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 121.92 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 5d6fe0e5-96d7-4122-bb11-17bfd8d264ac))
+    (pin "2" (uuid e71f76a1-bf30-41d4-84cf-e92c490407c4))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7015") (unit 1))))
+  )
+  (wire (pts (xy 121.92 138.43) (xy 121.92 135.89)) (stroke (width 0) (type default)) (uuid 4fee66e8-c02f-4c6b-ae32-b726f92fc77a))
+  (global_label "PCIE3_AI_TX0_N" (shape passive) (at 121.92 135.89 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 4b7674a0-b79e-4958-8b60-335bd5c88f6b))
+  (wire (pts (xy 121.92 146.05) (xy 121.92 148.59)) (stroke (width 0) (type default)) (uuid 43a121fd-9522-4313-b61c-cbfb6b9cc3a7))
+  (label "PC_AI_PER0_N" (at 121.92 148.59 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 3690b597-99b2-4580-863f-fbf5134ff59d))
+  (symbol (lib_id "Device:C") (at 129.54 142.24 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 9ff87c7c-77dc-4783-bf73-08a2b54c059a)
+    (property "Reference" "C7016" (at 129.54 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 129.54 143.51 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 129.54 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 129.54 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 129.54 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 7544abc9-791d-4beb-a881-c825ab8a6472))
+    (pin "2" (uuid a67400f6-0347-48a4-8803-4e9f505543ed))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7016") (unit 1))))
+  )
+  (wire (pts (xy 129.54 138.43) (xy 129.54 135.89)) (stroke (width 0) (type default)) (uuid 48f7041d-3598-4aab-8af2-eae95ef1ab39))
+  (global_label "PCIE3_AI_TX1_P" (shape passive) (at 129.54 135.89 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid a057c918-0bb3-4b20-b6b3-85c9fbb54371))
+  (wire (pts (xy 129.54 146.05) (xy 129.54 148.59)) (stroke (width 0) (type default)) (uuid 3b4fdaaa-2194-449a-8295-9a5d700c712f))
+  (label "PC_AI_PER1_P" (at 129.54 148.59 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid a44dcf3b-c43a-4567-a6f5-77fcab1955f1))
+  (symbol (lib_id "Device:C") (at 134.62 142.24 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 10d58239-e790-449b-aea8-96efe28968cd)
+    (property "Reference" "C7017" (at 134.62 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 134.62 143.51 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 134.62 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 134.62 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 134.62 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid b03b096f-5ada-4524-b388-a2ca0dddeab8))
+    (pin "2" (uuid c8e5f24b-978e-4951-bf79-00e993b73f03))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7017") (unit 1))))
+  )
+  (wire (pts (xy 134.62 138.43) (xy 134.62 135.89)) (stroke (width 0) (type default)) (uuid ed0ce4bc-ee98-4980-9277-eb67ec9c9fcd))
+  (global_label "PCIE3_AI_TX1_N" (shape passive) (at 134.62 135.89 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid e13d1a14-1373-4a66-b8e1-7bdac56daf6b))
+  (wire (pts (xy 134.62 146.05) (xy 134.62 148.59)) (stroke (width 0) (type default)) (uuid 7ba075cd-cfa6-4b4b-a1a9-7b9bbfe1c7ed))
+  (label "PC_AI_PER1_N" (at 134.62 148.59 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 67c85d58-61b9-4127-93f2-e2198cc797b9))
+  (symbol (lib_id "Device:C") (at 139.70 139.70 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 921d7c48-ddbe-465d-b34e-595af0d5cbd0)
+    (property "Reference" "C7018" (at 139.70 138.43 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "22u 10V" (at 139.70 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 139.70 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 139.70 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 139.70 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 30e0b2a9-9a79-4066-8f79-68869e816c7b))
+    (pin "2" (uuid 10b032d3-510c-4728-8a90-562b71c8087e))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7018") (unit 1))))
+  )
+  (wire (pts (xy 139.70 135.89) (xy 139.70 133.35)) (stroke (width 0) (type default)) (uuid 31864c2b-b33a-4046-8f6e-0eb6ad311a21))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 139.70 133.35 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid f1e94e77-eeb9-4520-9847-a1fd9e655661))
+  (wire (pts (xy 139.70 143.51) (xy 139.70 146.05)) (stroke (width 0) (type default)) (uuid c9a6b178-ed09-479c-9c87-34b810cf7903))
+  (global_label "GND" (shape passive) (at 139.70 146.05 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid c801a7d7-ca62-43b8-b10c-35739d5b4840))
+  (symbol (lib_id "Device:C") (at 147.32 139.70 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 81862adb-b00b-4237-95d9-7de52e34b34d)
+    (property "Reference" "C7019" (at 147.32 138.43 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "22u 10V" (at 147.32 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 147.32 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 147.32 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 147.32 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid a9dd859d-c6e1-4cd1-8ae1-0749e167148c))
+    (pin "2" (uuid 7d63f10a-3c66-4dab-97b0-1a0546fc78fc))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7019") (unit 1))))
+  )
+  (wire (pts (xy 147.32 135.89) (xy 147.32 133.35)) (stroke (width 0) (type default)) (uuid 721965ab-f3e8-418d-8a66-984f2e8ca16f))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 147.32 133.35 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 4ec0ff27-e463-4fa5-a0d3-4ab16342b727))
+  (wire (pts (xy 147.32 143.51) (xy 147.32 146.05)) (stroke (width 0) (type default)) (uuid 02231a3c-2d3d-4304-a066-062f6d730031))
+  (global_label "GND" (shape passive) (at 147.32 146.05 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 7c0d9af7-065b-4a1c-9c6e-78cc251d2ef8))
+  (symbol (lib_id "Device:C") (at 152.40 139.70 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 47dd7759-ed91-4c4e-9cdc-78877f386a0d)
+    (property "Reference" "C7020" (at 152.40 138.43 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 152.40 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 152.40 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 152.40 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 152.40 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 4936a9af-3cd2-42e1-9fd4-743de203f5f7))
+    (pin "2" (uuid 4b6db8d6-4cea-4663-b651-1e8daf65c194))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7020") (unit 1))))
+  )
+  (wire (pts (xy 152.40 135.89) (xy 152.40 133.35)) (stroke (width 0) (type default)) (uuid 912b07c9-e2b6-4e4c-8fd4-fd4b96d0fb26))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 152.40 133.35 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 146d5312-b2e2-4661-be8a-e376ce9e3732))
+  (wire (pts (xy 152.40 143.51) (xy 152.40 146.05)) (stroke (width 0) (type default)) (uuid cdaa934f-bd9b-437d-b71f-aa0ca83e88b5))
+  (global_label "GND" (shape passive) (at 152.40 146.05 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 0a7d4b20-a75e-4df6-b071-1963b7280844))
+  (symbol (lib_id "Device:C") (at 157.48 139.70 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 9d4c45c9-d9e5-40ae-8859-d4c5b4ef7e5c)
+    (property "Reference" "C7021" (at 157.48 138.43 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 157.48 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 157.48 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 157.48 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 157.48 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid b52b0061-9716-4868-aed3-135216b1eec3))
+    (pin "2" (uuid 7a75693a-b0f8-4b01-a634-15ce2d95973d))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7021") (unit 1))))
+  )
+  (wire (pts (xy 157.48 135.89) (xy 157.48 133.35)) (stroke (width 0) (type default)) (uuid 06f83b5f-96a4-4198-8389-95d66dac1148))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 157.48 133.35 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 606c4707-3e20-4b00-99b8-999326fcf255))
+  (wire (pts (xy 157.48 143.51) (xy 157.48 146.05)) (stroke (width 0) (type default)) (uuid 2a98f8bb-16a4-4e90-8aac-714fadd142be))
+  (global_label "GND" (shape passive) (at 157.48 146.05 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid a41ebede-3127-4b23-af6f-8ee61ba4a320))
+  (symbol (lib_id "Device:R") (at 165.10 134.62 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 94f62f9e-37db-458b-9ba7-670c840c05ef)
+    (property "Reference" "R7002" (at 165.10 133.35 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k" (at 165.10 135.89 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 165.10 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 165.10 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 165.10 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid f22b4876-bdff-4c68-9bc0-6db873e247ac))
+    (pin "2" (uuid 88a4fae7-6fe4-4968-b5cf-59efb486e69c))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7002") (unit 1))))
+  )
+  (wire (pts (xy 165.10 130.81) (xy 165.10 128.27)) (stroke (width 0) (type default)) (uuid 6a748da2-5156-40d2-9c4f-f7e62fabd8d5))
+  (global_label "3V3_SYS" (shape passive) (at 165.10 128.27 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid b64a0026-b3be-40a2-8d23-376683bc5760))
+  (wire (pts (xy 165.10 138.43) (xy 165.10 140.97)) (stroke (width 0) (type default)) (uuid c27cf97e-2b4e-468a-85dc-1e40980cb584))
+  (global_label "AI_CLKREQ_N" (shape passive) (at 165.10 140.97 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 813c1211-2c9d-4f6c-a753-994bce22b049))
+  (symbol (lib_id "Device:R") (at 170.18 134.62 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid d5810b00-6d27-4870-b038-a67efa175faf)
+    (property "Reference" "R7003" (at 170.18 133.35 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k" (at 170.18 135.89 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid f2cf076a-1424-4eda-8802-1fcd0344888c))
+    (pin "2" (uuid 376b597b-55a0-4dd2-b077-6c2f0e238e2c))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7003") (unit 1))))
+  )
+  (wire (pts (xy 170.18 130.81) (xy 170.18 128.27)) (stroke (width 0) (type default)) (uuid 046b5b8e-2d3d-433d-bfd5-7360e82f01e6))
+  (global_label "3V3_SYS" (shape passive) (at 170.18 128.27 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 3832392d-c2b4-402a-90f6-ae3715f8d333))
+  (wire (pts (xy 170.18 138.43) (xy 170.18 140.97)) (stroke (width 0) (type default)) (uuid e3a46cb6-0a7a-4e66-a2a2-88f2ee9dd246))
+  (global_label "AI_WAKE_N" (shape passive) (at 170.18 140.97 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f3b1d530-ed9c-43b6-b697-2b671e8c6f22))
+  (symbol (lib_id "Device:R") (at 175.26 137.16 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid aba70fd0-1ee3-4994-ae78-661c59f853ba)
+    (property "Reference" "R7004" (at 175.26 135.89 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100k" (at 175.26 138.43 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 175.26 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 175.26 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 175.26 137.16 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid c97cbc04-dc63-43d0-962c-b8cf7a8147bd))
+    (pin "2" (uuid ab634599-9262-412c-98bf-374683856a50))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7004") (unit 1))))
+  )
+  (wire (pts (xy 175.26 133.35) (xy 175.26 130.81)) (stroke (width 0) (type default)) (uuid de1b8c00-9eae-4ca2-a58a-45d13383d6ee))
+  (global_label "AI_PERST_N" (shape passive) (at 175.26 130.81 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 344c240f-0d49-4416-92d1-41dcde1011c9))
+  (wire (pts (xy 175.26 140.97) (xy 175.26 143.51)) (stroke (width 0) (type default)) (uuid aa51d4a0-01f5-41dc-a12b-5b3ded49e188))
+  (global_label "GND" (shape passive) (at 175.26 143.51 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid fe441d9f-43a5-435f-a084-684fee4dc50d))
+  (symbol (lib_id "Device:R") (at 182.88 139.70 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 988aee08-8aa5-4804-b955-39eefe3b478b)
+    (property "Reference" "R7005" (at 182.88 138.43 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1k" (at 182.88 140.97 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 182.88 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 182.88 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 182.88 139.70 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid f491326a-d6d4-4b8d-b089-dc177c199f0d))
+    (pin "2" (uuid 94f2c88e-01f8-417a-bd00-967fa5ef6273))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7005") (unit 1))))
+  )
+  (wire (pts (xy 182.88 135.89) (xy 182.88 133.35)) (stroke (width 0) (type default)) (uuid cc8055c2-3e8a-4b00-9dc0-fdeaa7dac372))
+  (global_label "3V3_AI_SLOT" (shape passive) (at 182.88 133.35 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 3d202e3b-6455-4e6c-ba0f-0ad7774ce169))
+  (wire (pts (xy 182.88 143.51) (xy 182.88 146.05)) (stroke (width 0) (type default)) (uuid 97495957-3ac5-4186-9ef9-196747b5d646))
+  (label "PC_AI_LEDA" (at 182.88 146.05 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 17b95b1d-cffe-45f7-b5c5-625fe0cec045))
+  (symbol (lib_id "Device:LED") (at 208.28 116.84 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid a08a1069-6859-4772-9b9d-604823bd9b29)
+    (property "Reference" "D7001" (at 208.28 115.57 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "AI activity" (at 208.28 118.11 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 208.28 116.84 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 208.28 116.84 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 208.28 116.84 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 15dde912-bdec-4f79-81f8-47e33b78ea91))
+    (pin "2" (uuid e9cfddf8-d632-4dcd-be63-aba1e6746db1))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "D7001") (unit 1))))
+  )
+  (wire (pts (xy 204.47 116.84) (xy 201.93 116.84)) (stroke (width 0) (type default)) (uuid a7d0dc9a-6f12-4c58-a714-66aa36a734cc))
+  (label "PC_AI_LED" (at 201.93 116.84 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 5da13ad9-8140-47cb-a5ec-f52c2844a73f))
+  (wire (pts (xy 212.09 116.84) (xy 214.63 116.84)) (stroke (width 0) (type default)) (uuid f37c222b-f52a-4e20-8f24-e4756f772ec6))
+  (label "PC_AI_LEDA" (at 214.63 116.84 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 6bb6c4b6-41a6-4dde-8dd7-b2350d13064b))
+  (symbol (lib_id "Vayu:Bus_M.2_Socket_M_Host") (at 71.12 327.66 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 126ec59b-4c8e-4e76-9a5a-3a6b6124267d)
+    (property "Reference" "J701" (at 71.12 326.39 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "M.2 M 2280 NVMe (Gen3 x2)" (at 71.12 328.93 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Vayu:M.2_Socket_KeyM_TE_1-2199230-5" (at 71.12 327.66 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 71.12 327.66 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "TE 1-2199230-5" (at 71.12 327.66 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 44315b03-2346-4998-8169-26dd01d47b13))
+    (pin "10" (uuid 4cef1dcb-b907-419f-acac-d9c9f4db0850))
+    (pin "11" (uuid 20eaf6d3-3cba-485c-be93-9a3e2918439d))
+    (pin "12" (uuid 17a21640-3256-4fa8-8f00-319ee27f68d9))
+    (pin "13" (uuid b6a93a96-c7ff-4c45-8b28-2b68c03ddbc2))
+    (pin "14" (uuid 263e5a7b-6098-4765-80ca-c9be78788e9b))
+    (pin "15" (uuid 9206d32a-4e26-4704-bb68-f375097c8147))
+    (pin "16" (uuid 8efbc0ad-fc9c-4fef-ac34-fa450cf27b35))
+    (pin "17" (uuid 4b9a9aa4-f2f4-4bb2-8036-a2ecaaf1fb96))
+    (pin "18" (uuid 93b9732e-ff93-4340-a7ac-163b517176ec))
+    (pin "19" (uuid 4b7a8abe-5b92-41e6-9089-c9ee9ef10195))
+    (pin "2" (uuid 71bddf88-704f-4dcf-a0c5-99218c6db8ee))
+    (pin "20" (uuid 968ab99c-5daf-4b8a-b1cd-722b33c4631d))
+    (pin "21" (uuid 1305bde3-2bb5-4e7e-a199-5f34eb3e1b32))
+    (pin "22" (uuid c3da6284-356e-4757-90fb-86cacc1817d9))
+    (pin "23" (uuid ebb68396-bd40-418d-9cc1-5cf22fbef8f4))
+    (pin "24" (uuid ae91b62d-aca9-45d7-beff-5fc2a325665d))
+    (pin "25" (uuid 2b828dbe-459c-4b8c-9959-5a9cbbc83886))
+    (pin "26" (uuid 0c422226-298a-47dd-ad61-d34577e75e08))
+    (pin "27" (uuid f6395d1b-d3c5-4367-8375-53bbeff24574))
+    (pin "28" (uuid 76c2f492-b601-4b66-8a56-2249700a5bc3))
+    (pin "29" (uuid 94dc4383-fcca-4e5b-9426-6df0ca6e0506))
+    (pin "3" (uuid 3163e13d-79a3-4510-9d96-c008cd55bb13))
+    (pin "30" (uuid 7b524fdd-0bc7-431a-b0e5-de45d4278262))
+    (pin "31" (uuid f10df74f-b176-462b-997f-1975e93933d4))
+    (pin "32" (uuid b78767f6-252d-4a3b-aaed-372ad56969ba))
+    (pin "33" (uuid acc3894c-0dbe-4727-9c2a-6ccedc65c8e3))
+    (pin "34" (uuid 93668ea2-73df-47f2-9a89-8729aadc0f33))
+    (pin "35" (uuid 1423da20-060c-45c9-b014-edf44c769f9d))
+    (pin "36" (uuid c7a4ab3c-ba12-4c5d-8052-6fa45479155d))
+    (pin "37" (uuid 1e6b8a61-c5f6-4cba-910c-c0841dfc9ed6))
+    (pin "38" (uuid 1b8a8088-4c55-473f-bb47-01243765b5d6))
+    (pin "39" (uuid 40107c3a-ab10-4aa6-bd20-645f342b8ff2))
+    (pin "4" (uuid a0c955e1-eff9-45b1-ab93-3a1cce7d4185))
+    (pin "40" (uuid e897a54e-8b20-4ab1-bea3-1ed937000042))
+    (pin "41" (uuid 85dd51d1-51e9-48f3-91b4-11636a6a1607))
+    (pin "42" (uuid eddfe149-d6b6-4ad7-b05b-f19ec36f9bfe))
+    (pin "43" (uuid 1aaa711b-e8a7-437e-a62f-e8bb1796d43b))
+    (pin "44" (uuid c2e5d143-2cfa-4d59-9bfc-3532003ece3d))
+    (pin "45" (uuid 7c600940-7944-4263-af80-c481f41ff5a9))
+    (pin "46" (uuid 12b37157-6c00-4399-9f69-5632c0f4c395))
+    (pin "47" (uuid a36103fd-7025-417f-adc9-8898e9aad450))
+    (pin "48" (uuid b67a383a-42be-4461-85ed-182c040b80e3))
+    (pin "49" (uuid e4cfa0c8-4101-49ee-b843-9b2fadb214a3))
+    (pin "5" (uuid 22ba3fb8-0e3c-41aa-b7b4-006f79919c30))
+    (pin "50" (uuid e9b3fd64-8a96-4e04-a665-b55ee6bebe48))
+    (pin "51" (uuid ba8ce1bc-99d7-40cc-b499-ebb326dd3293))
+    (pin "52" (uuid 1fc60e14-c2e3-48c3-9809-1dfcea922839))
+    (pin "53" (uuid 56bb9eae-812e-45e0-84e1-b3e29b1ef0ff))
+    (pin "54" (uuid 4b8d6a64-bee7-4023-82b1-b8410f6b4c6d))
+    (pin "55" (uuid 0024c4ce-d211-4be5-afe6-390e3d758f59))
+    (pin "56" (uuid f4136532-3571-44c7-b7b0-5afa1a34470c))
+    (pin "57" (uuid 51b2d0c9-452d-4027-8e43-3e0c30bbecb7))
+    (pin "58" (uuid c00d3a2b-d9e4-4c26-8445-5dd6b04e6b10))
+    (pin "6" (uuid d59b22e1-15cb-4eda-9f6f-28b5dd71ecc7))
+    (pin "67" (uuid 5ac92a6c-a83f-49f3-a628-ec756da96ec2))
+    (pin "68" (uuid 79053256-ea15-4a1e-805e-547792b42c19))
+    (pin "69" (uuid 197e18a9-48c4-41ff-b3bf-a2661f41a10b))
+    (pin "7" (uuid f70ccaf6-fac7-4569-b7ff-77cb4de0e790))
+    (pin "70" (uuid 614100db-4544-4b0e-9734-8ff6dd1c023b))
+    (pin "71" (uuid c09df849-e26d-426c-ac05-9487713c89b6))
+    (pin "72" (uuid f27693f7-474f-404d-bc6d-e8ba8ba7de46))
+    (pin "73" (uuid a59a1574-ff7c-457a-90a8-52d9ee00626f))
+    (pin "74" (uuid 9ca97407-db1f-47bd-a864-594927d13776))
+    (pin "75" (uuid bf18ec17-b075-4e71-860c-f2cfce755743))
+    (pin "8" (uuid f71065ec-43a9-4d6d-9c6e-9b0bc57646c0))
+    (pin "9" (uuid 899a5c13-6ba8-4e87-b0f9-fb0db7ee25eb))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "J701") (unit 1))))
+  )
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 0c5a677a-a130-4a24-8f7f-6a1c7634bd1d))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1d7b6a39-809b-450c-af26-0691b60fb028))
+  (wire (pts (xy 96.52 337.82) (xy 99.06 337.82)) (stroke (width 0) (type default)) (uuid 7e7f70fe-155c-4edb-a834-6eee10b6dd8d))
+  (label "PC_NVME_LED" (at 99.06 337.82 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 96d73bbc-9cc7-4725-b026-8be237c99a3c))
+  (no_connect (at 45.72 327.66) (uuid 56458c03-9f84-4a70-a828-dc4d3deba25b))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid e0cb7d8f-47e8-4080-b512-065122c294f6))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 083d56f3-96ea-4859-a238-fc5235027c23))
+  (no_connect (at 45.72 325.12) (uuid 17877aa4-4e28-44f3-9257-f74d285c0445))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid 501c6c51-9e43-499e-9fee-1ac3996a64ce))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid f46fa9f5-840a-41d4-bf5c-4e76fe274e14))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 3bd5e0df-ede3-4f49-9ca2-9f4703ec508a))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 312fc064-f956-42e2-894f-8a6e46c84276))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid fe99de53-25f7-4b11-b0d3-d4b5ddd5bc2b))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid a30a51f6-7921-470b-8a78-d0f621e5f7b2))
+  (no_connect (at 45.72 322.58) (uuid 2751d7eb-946b-4132-bc19-4e36cde5fd98))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid a6f40568-c4d0-4b6d-aad6-a3fa5dc1533d))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 95f69da1-7acb-4538-bee5-3cb8e621cdf1))
+  (no_connect (at 45.72 320.04) (uuid 7c5dd7ed-c30b-4076-9d79-5085398a2f3c))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid b0db97ea-9119-4c95-8cf8-2bcac0c75b84))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 512a9ccc-8647-4b8b-804e-f4aeb3f2d6a9))
+  (no_connect (at 93.98 325.12) (uuid f9e3e798-3052-4124-8b2f-b048007eecbb))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 37ce70c5-3df6-4b3e-8fcc-b7af90d6a09a))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 50b87202-e8df-4e87-97b9-9fb2d9166a0e))
+  (no_connect (at 93.98 322.58) (uuid 51f41dc4-d5fc-4ed8-b0d0-825ab177f919))
+  (no_connect (at 45.72 317.50) (uuid e4e7133d-3249-40b4-8834-b6b3e5a77db8))
+  (no_connect (at 93.98 320.04) (uuid e400d7ab-fd89-41e3-87ee-bfa32c4e23fb))
+  (no_connect (at 45.72 314.96) (uuid a13b96bf-cc4b-4bc9-91ed-609fd86c52be))
+  (no_connect (at 93.98 317.50) (uuid 7ffb6758-7f25-4e44-a818-ae163b05e590))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 45ae078f-dac5-4597-9286-86e9722096dd))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid b43dfc66-5500-46c1-adba-05950f5db713))
+  (no_connect (at 93.98 314.96) (uuid ea059662-fc99-4cf1-bc74-4931d74d6815))
+  (wire (pts (xy 45.72 312.42) (xy 43.18 312.42)) (stroke (width 0) (type default)) (uuid 1919b3a6-b752-4276-b9df-ea138d72c106))
+  (label "PC_NVME_PER1_N" (at 43.18 312.42 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid e2b2e5a7-0e5c-467a-ad4d-4eda907a63e5))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid ee133c9a-b038-412c-9bd2-3bcb7ceb1c9b))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 15dcea32-60b0-4e71-a3bb-c95e1c3e3b27))
+  (no_connect (at 93.98 312.42) (uuid 505db421-5aee-48a9-8550-f177828774f6))
+  (wire (pts (xy 45.72 309.88) (xy 43.18 309.88)) (stroke (width 0) (type default)) (uuid df29c6ac-5bce-4156-9088-81075b83ddf7))
+  (label "PC_NVME_PER1_P" (at 43.18 309.88 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 8089425c-2925-48fe-b691-d5aa4b4040a2))
+  (no_connect (at 93.98 309.88) (uuid 8d318087-92af-4fdf-936d-ad9a542ebb3f))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 1e671a91-5965-4f7a-97ca-8ec627de53b5))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 940e990a-e18e-4712-a8fa-f7c91e231aa4))
+  (no_connect (at 93.98 307.34) (uuid ca4259e1-810d-4de9-ae99-5fdd284431c7))
+  (wire (pts (xy 45.72 307.34) (xy 43.18 307.34)) (stroke (width 0) (type default)) (uuid 1eea887c-7099-4d30-ae2d-1ccd7cd8788d))
+  (global_label "PCIE3_NVME_RX1_N" (shape passive) (at 43.18 307.34 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1368839c-8901-449e-8b2a-f9e501873728))
+  (no_connect (at 93.98 304.80) (uuid 3208f270-1981-41d6-887e-876e8a5bd33e))
+  (wire (pts (xy 45.72 304.80) (xy 43.18 304.80)) (stroke (width 0) (type default)) (uuid a9a9a1fb-8116-41fa-a267-462d6fce4501))
+  (global_label "PCIE3_NVME_RX1_P" (shape passive) (at 43.18 304.80 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid c078ba83-3b8f-438b-8293-60d7775a7d3e))
+  (no_connect (at 45.72 350.52) (uuid f005b6a8-0ac3-47b3-b691-dea4c8118a6d))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid fa42a1f8-6372-42a5-a574-03bdaea0c786))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 25e42d2a-f64f-47f3-97c1-3332cc2163bc))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid c38ce387-fa22-4aad-8904-11a4aabdd727))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 2fa69ad2-fb08-4ec4-b0f7-e8b3b8c6d9a5))
+  (no_connect (at 93.98 302.26) (uuid 424c7f18-05ad-47a0-be32-360ac3a0f63e))
+  (wire (pts (xy 45.72 302.26) (xy 43.18 302.26)) (stroke (width 0) (type default)) (uuid a43da31d-9b80-4db2-90b9-f0e34f861103))
+  (label "PC_NVME_PER0_N" (at 43.18 302.26 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 76f882dc-8263-4b85-9106-734c4898718a))
+  (no_connect (at 93.98 299.72) (uuid 2c240691-89ce-4ff1-af28-8a0efe4e47e2))
+  (wire (pts (xy 45.72 299.72) (xy 43.18 299.72)) (stroke (width 0) (type default)) (uuid 7f4e4732-eef2-41ee-806b-54154455194c))
+  (label "PC_NVME_PER0_P" (at 43.18 299.72 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 5fb0fb07-bbcd-45ad-a18e-08f2c751fed4))
+  (no_connect (at 93.98 297.18) (uuid 2b387375-1a3a-4c7f-8e58-1f8c7200d400))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 1ce32b4d-b606-474b-b06b-ff4a319ab4f2))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 956367d3-573a-4279-8dde-9a9d559bf705))
+  (no_connect (at 93.98 294.64) (uuid 2b77817c-342f-4387-852b-73851f173672))
+  (wire (pts (xy 45.72 297.18) (xy 43.18 297.18)) (stroke (width 0) (type default)) (uuid ebb6ef97-c6cb-44c7-b56d-6d33372f583b))
+  (global_label "PCIE3_NVME_RX0_N" (shape passive) (at 43.18 297.18 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f92abe22-8a6b-4486-ba34-09edbbb429b2))
+  (no_connect (at 93.98 292.10) (uuid c2f28f1f-0a5a-41e1-b6d7-1d155f48082a))
+  (wire (pts (xy 45.72 294.64) (xy 43.18 294.64)) (stroke (width 0) (type default)) (uuid dae6180d-c4ad-4033-9ef3-d4e679322975))
+  (global_label "PCIE3_NVME_RX0_P" (shape passive) (at 43.18 294.64 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid ec09333e-3f98-44d1-ae7c-865338c8b0a2))
+  (no_connect (at 45.72 332.74) (uuid d84aa69b-3213-4b47-b740-ce4d02221042))
+  (wire (pts (xy 45.72 284.48) (xy 43.18 284.48)) (stroke (width 0) (type default)) (uuid 549a6895-7dce-4126-bd16-02a45c3fb180))
+  (global_label "NVME_PERST_N" (shape passive) (at 43.18 284.48 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid ee25844b-2faa-42af-9a41-4c6ea963e870))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 6bcd8d17-817f-4a1f-a47f-71747d307e78))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 9da5cf37-13d8-4177-9f6a-3e113de282d7))
+  (wire (pts (xy 45.72 287.02) (xy 43.18 287.02)) (stroke (width 0) (type default)) (uuid a2df90e2-3f49-43da-8a79-a3e03a95da7d))
+  (global_label "NVME_CLKREQ_N" (shape passive) (at 43.18 287.02 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid fd2dfb61-e45a-472a-9d8b-b03e48e0a04d))
+  (wire (pts (xy 45.72 365.76) (xy 43.18 365.76)) (stroke (width 0) (type default)) (uuid 580115bf-0d4a-4287-bb0b-0e447ad60b78))
+  (label "PC_NVME_REFCLK_N" (at 43.18 365.76 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 051c7891-a66e-410f-98b3-247a8140b74c))
+  (wire (pts (xy 45.72 289.56) (xy 43.18 289.56)) (stroke (width 0) (type default)) (uuid 234b8b3c-b0a5-4a9d-92a5-2e4cbd4071f8))
+  (global_label "NVME_WAKE_N" (shape passive) (at 43.18 289.56 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 67dc1d26-4afd-4155-b5cf-b1495ebe68da))
+  (wire (pts (xy 45.72 363.22) (xy 43.18 363.22)) (stroke (width 0) (type default)) (uuid 13599733-87cc-4442-8d97-5d4a1f49fa1f))
+  (label "PC_NVME_REFCLK_P" (at 43.18 363.22 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 78929266-ed0e-4c74-9378-fe6a9455bbb3))
+  (no_connect (at 93.98 289.56) (uuid 7958e5d8-fc70-4a4a-85c4-3adb7a151bdc))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid a65df833-e175-4855-8a25-f115e9744b4a))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 0860fd2d-052d-42ea-9285-da76e5c8078c))
+  (no_connect (at 93.98 287.02) (uuid 98482e3d-95c4-48f3-aa01-ceb197ccae09))
+  (no_connect (at 93.98 330.20) (uuid 453e8ddc-30a7-48cb-acf5-d0c58c76e073))
+  (no_connect (at 93.98 332.74) (uuid d082fd73-9fc6-47a2-97af-cf59d322bba4))
+  (no_connect (at 96.52 355.60) (uuid c845499b-a2fa-4c51-aa24-fd1fc80d1913))
+  (no_connect (at 96.52 347.98) (uuid 22d685df-8175-4c65-970b-40e348ef5f08))
+  (no_connect (at 45.72 330.20) (uuid c272f8e1-6a40-420f-9f7b-f473233ce575))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid de77ddab-b890-497b-b2a6-d18699b323e2))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 90786f90-04a3-4920-8329-0ba2ccbb7f01))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 16e605b2-67bf-428c-8344-7e2ab3b4079a))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid ac7b41ec-ee3c-401b-ad0c-8b1ad2fc7e05))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid 3849a9fe-1026-48dd-a55c-b643f2229277))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 37d30f2c-c0c4-4eb6-ac29-db1e9a94370c))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid f33e42fd-8d3b-4742-9876-229807f6ba0a))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 3b7712c3-8025-4529-afd6-5b6b5205f636))
+  (wire (pts (xy 71.12 279.40) (xy 71.12 276.86)) (stroke (width 0) (type default)) (uuid 8ef1a681-5a64-4120-b4a5-c71c03646351))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 71.12 276.86 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid c86f1db0-f85c-4163-a02f-35358d8018bc))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid 5c96bb8d-d0c9-45a7-ac5f-058039709fd4))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1fd8deef-6449-4c74-a927-1b8ff6c434da))
+  (no_connect (at 93.98 327.66) (uuid 905eb52f-38d2-4548-86f4-a32ebd9ab906))
+  (wire (pts (xy 71.12 375.92) (xy 71.12 378.46)) (stroke (width 0) (type default)) (uuid f6ca5623-7357-4531-8507-c51e6f1caad7))
+  (global_label "GND" (shape passive) (at 71.12 378.46 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 2ce2e9f3-4907-4c14-b3c3-6bf6edf66428))
+  (symbol (lib_id "Device:C") (at 119.38 287.02 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 1b315029-7c90-46ef-9904-c2347d8a958b)
+    (property "Reference" "C7022" (at 119.38 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 119.38 288.29 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 119.38 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 119.38 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 119.38 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 4ed4b45f-433b-4243-b185-125e501775fa))
+    (pin "2" (uuid f04ac535-07c3-49c9-b5c5-a876a7815950))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7022") (unit 1))))
+  )
+  (wire (pts (xy 119.38 283.21) (xy 119.38 280.67)) (stroke (width 0) (type default)) (uuid 7b8a5736-dca8-40db-8433-715b8a113d2a))
+  (global_label "PCIE3_NVME_TX0_P" (shape passive) (at 119.38 280.67 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 9f41a9e1-2885-462f-92b9-80b89454805e))
+  (wire (pts (xy 119.38 290.83) (xy 119.38 293.37)) (stroke (width 0) (type default)) (uuid a5cd7e3d-dbaf-4756-b1d0-f42966ff93c1))
+  (label "PC_NVME_PER0_P" (at 119.38 293.37 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid e2c7457f-da46-4f3e-9d21-56988579748e))
+  (symbol (lib_id "Device:C") (at 127.00 287.02 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 27b277af-e741-4c68-bf33-6c251a549608)
+    (property "Reference" "C7023" (at 127.00 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 127.00 288.29 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 127.00 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 127.00 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 127.00 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 21f2234b-5dcd-4f25-9e4f-caf38d374009))
+    (pin "2" (uuid ab4f56d4-6768-4c75-96e4-63c3c0e73c0d))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7023") (unit 1))))
+  )
+  (wire (pts (xy 127.00 283.21) (xy 127.00 280.67)) (stroke (width 0) (type default)) (uuid 258ea5b0-f3b7-4fef-9f9c-aea41a53dd98))
+  (global_label "PCIE3_NVME_TX0_N" (shape passive) (at 127.00 280.67 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid b79ca9d5-9bc3-40c8-b3c9-11154055a274))
+  (wire (pts (xy 127.00 290.83) (xy 127.00 293.37)) (stroke (width 0) (type default)) (uuid 688a37df-de45-4cfd-b672-d09c70d578bd))
+  (label "PC_NVME_PER0_N" (at 127.00 293.37 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 6ebc3676-a75a-48e2-b2c0-8d2667724b86))
+  (symbol (lib_id "Device:C") (at 132.08 287.02 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 8aa8359e-07e6-4b35-98a9-461fd3c1acb4)
+    (property "Reference" "C7024" (at 132.08 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 132.08 288.29 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 132.08 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 132.08 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 132.08 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid bdfb0955-b7e8-4bb8-8a1d-35b8f347a782))
+    (pin "2" (uuid 4b7e92eb-4605-4715-a258-0e4eef62169b))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7024") (unit 1))))
+  )
+  (wire (pts (xy 132.08 283.21) (xy 132.08 280.67)) (stroke (width 0) (type default)) (uuid 208f60b6-fdb6-4686-b8c7-768228e8d3c7))
+  (global_label "PCIE3_NVME_TX1_P" (shape passive) (at 132.08 280.67 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 625bd8dc-7893-42a8-a478-fa6bf4b460b9))
+  (wire (pts (xy 132.08 290.83) (xy 132.08 293.37)) (stroke (width 0) (type default)) (uuid d3c966a6-9321-4c40-b4e3-f3cdf29ad017))
+  (label "PC_NVME_PER1_P" (at 132.08 293.37 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid eaff8589-7209-4aae-8124-f52c43010056))
+  (symbol (lib_id "Device:C") (at 137.16 287.02 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 03f7942a-fa1a-4ee0-bb8a-567d4fc77e5a)
+    (property "Reference" "C7025" (at 137.16 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220n" (at 137.16 288.29 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric" (at 137.16 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 137.16 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 137.16 287.02 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 4eada224-68a2-4317-a674-7ee39a943b7e))
+    (pin "2" (uuid 5b876efb-93c4-4113-b0d8-da564973677d))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7025") (unit 1))))
+  )
+  (wire (pts (xy 137.16 283.21) (xy 137.16 280.67)) (stroke (width 0) (type default)) (uuid 85380775-a9e8-476e-80ff-2a7ebd7d71f5))
+  (global_label "PCIE3_NVME_TX1_N" (shape passive) (at 137.16 280.67 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid edd5b4c8-2733-45e3-8857-a7cc9c843c83))
+  (wire (pts (xy 137.16 290.83) (xy 137.16 293.37)) (stroke (width 0) (type default)) (uuid fefa6bf6-5845-4c60-927b-46f3cea7edd5))
+  (label "PC_NVME_PER1_N" (at 137.16 293.37 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid d5dbd94b-3a00-4c14-81bc-fd17cfd89e3a))
+  (symbol (lib_id "Device:C") (at 144.78 284.48 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 253eaaf5-9cfd-4417-894f-47a76709ed9d)
+    (property "Reference" "C7026" (at 144.78 283.21 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "22u 10V" (at 144.78 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 144.78 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 144.78 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 144.78 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid f096d70a-39f9-4772-ac93-828dffa7aa99))
+    (pin "2" (uuid cfbb8488-e3f4-4fb7-95a0-44fcc9da3cf8))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7026") (unit 1))))
+  )
+  (wire (pts (xy 144.78 280.67) (xy 144.78 278.13)) (stroke (width 0) (type default)) (uuid 5c6fad27-a0f0-43ef-bdc1-2748d62e0c1e))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 144.78 278.13 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 3aab912e-4e58-48ae-8e3b-8050e7d99311))
+  (wire (pts (xy 144.78 288.29) (xy 144.78 290.83)) (stroke (width 0) (type default)) (uuid 93f54ee6-40f3-4ec8-9696-ca0440feab4f))
+  (global_label "GND" (shape passive) (at 144.78 290.83 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid a1f9d05f-23ab-4258-aad6-23fb85c63b61))
+  (symbol (lib_id "Device:C") (at 149.86 284.48 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 16538d7d-ef05-4246-85f6-d1ab9590de08)
+    (property "Reference" "C7027" (at 149.86 283.21 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "22u 10V" (at 149.86 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 149.86 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 149.86 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 149.86 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 181059e8-0da9-4a8f-ab44-1adbc0e59e60))
+    (pin "2" (uuid c88bb472-c2fa-4dc6-a64f-6f5b3e7a5779))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7027") (unit 1))))
+  )
+  (wire (pts (xy 149.86 280.67) (xy 149.86 278.13)) (stroke (width 0) (type default)) (uuid 50422392-ced8-470b-a105-c62b2947dbf2))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 149.86 278.13 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid a6b11ac3-657e-4ba1-a03d-8ca21b357c61))
+  (wire (pts (xy 149.86 288.29) (xy 149.86 290.83)) (stroke (width 0) (type default)) (uuid de75414b-1e0a-484e-bba4-2d133d29acbb))
+  (global_label "GND" (shape passive) (at 149.86 290.83 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 1f1943de-96e1-4d63-8b18-66fb649ec520))
+  (symbol (lib_id "Device:C") (at 154.94 284.48 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid c9156123-8cec-46f0-91e9-ecd2dbca5d25)
+    (property "Reference" "C7028" (at 154.94 283.21 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 154.94 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 154.94 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 154.94 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 154.94 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 3c30593c-33b4-48ed-a705-5fed8436a463))
+    (pin "2" (uuid d0a4d19e-a85c-410a-b679-e4a5e2a2a280))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7028") (unit 1))))
+  )
+  (wire (pts (xy 154.94 280.67) (xy 154.94 278.13)) (stroke (width 0) (type default)) (uuid 397418fa-c070-4b56-b54e-b84e98d1c3f2))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 154.94 278.13 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 8eced5a5-e913-4f1c-a0cb-8f6dfc0ac011))
+  (wire (pts (xy 154.94 288.29) (xy 154.94 290.83)) (stroke (width 0) (type default)) (uuid 3710b380-4559-4c8a-9227-11fe4ef41b24))
+  (global_label "GND" (shape passive) (at 154.94 290.83 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid c87e298f-2744-4a2f-bb7b-93ec2e48a50c))
+  (symbol (lib_id "Device:C") (at 162.56 284.48 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 483ffbce-310b-48d3-b748-2f86593623c4)
+    (property "Reference" "C7029" (at 162.56 283.21 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 162.56 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 162.56 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 162.56 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 162.56 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 6e0c7a9f-6e35-4359-854e-196e52ec0173))
+    (pin "2" (uuid 926da52a-dc23-4cce-8a43-79ecc0d0a41f))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "C7029") (unit 1))))
+  )
+  (wire (pts (xy 162.56 280.67) (xy 162.56 278.13)) (stroke (width 0) (type default)) (uuid c73e269f-02a5-4c1c-ac8d-48b8de4d2858))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 162.56 278.13 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 96a8952c-2c47-46b9-abcb-a98ae43dee2e))
+  (wire (pts (xy 162.56 288.29) (xy 162.56 290.83)) (stroke (width 0) (type default)) (uuid d0e5f1b6-3c39-47c8-b5fc-03019b7d98cb))
+  (global_label "GND" (shape passive) (at 162.56 290.83 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f1409e06-33e8-4b4a-acac-e4671ac43b0c))
+  (symbol (lib_id "Device:R") (at 167.64 279.40 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 1b08a086-da47-4016-a61d-c913d1b4b087)
+    (property "Reference" "R7006" (at 167.64 278.13 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k" (at 167.64 280.67 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 167.64 279.40 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 167.64 279.40 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 167.64 279.40 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid abc7b3f6-dff9-40f9-9d6b-2e9902af5ca3))
+    (pin "2" (uuid 2558b7bf-961e-41fa-9a66-ac720f94750c))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7006") (unit 1))))
+  )
+  (wire (pts (xy 167.64 275.59) (xy 167.64 273.05)) (stroke (width 0) (type default)) (uuid f6cce8bd-7b8c-4256-abf1-ec4be9415b8c))
+  (global_label "3V3_SYS" (shape passive) (at 167.64 273.05 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 74c206d4-fdac-40da-a702-3f0e4e44021b))
+  (wire (pts (xy 167.64 283.21) (xy 167.64 285.75)) (stroke (width 0) (type default)) (uuid aab05e11-2b78-410a-8949-8e72aa6aaa30))
+  (global_label "NVME_CLKREQ_N" (shape passive) (at 167.64 285.75 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 04948be4-ebc5-4845-9b50-0b4e58238c75))
+  (symbol (lib_id "Device:R") (at 172.72 279.40 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid a0dea618-9b39-4e9a-ac08-e29032a57fef)
+    (property "Reference" "R7007" (at 172.72 278.13 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k" (at 172.72 280.67 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 172.72 279.40 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 172.72 279.40 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 172.72 279.40 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 30349c57-ada5-45b2-964e-2c0c209eacd1))
+    (pin "2" (uuid e84f782b-042d-4ee2-b3a0-368568d4a11b))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7007") (unit 1))))
+  )
+  (wire (pts (xy 172.72 275.59) (xy 172.72 273.05)) (stroke (width 0) (type default)) (uuid 6b740081-9566-4e1c-8e6b-ba09c2ebd3cc))
+  (global_label "3V3_SYS" (shape passive) (at 172.72 273.05 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 5b7b5267-e9db-40f6-9764-7fca3c5a295c))
+  (wire (pts (xy 172.72 283.21) (xy 172.72 285.75)) (stroke (width 0) (type default)) (uuid 8090bcf0-2df5-4b0e-a6d3-667c0dab6211))
+  (global_label "NVME_WAKE_N" (shape passive) (at 172.72 285.75 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid f8db4787-c419-4396-8438-9ec59259f7a8))
+  (symbol (lib_id "Device:R") (at 180.34 281.94 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 06ad1df7-06ea-4af8-8048-228f1c95d4e7)
+    (property "Reference" "R7008" (at 180.34 280.67 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100k" (at 180.34 283.21 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 180.34 281.94 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 180.34 281.94 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 180.34 281.94 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid d3ba3d9b-76a3-4904-bc80-529f469f60e4))
+    (pin "2" (uuid 4d336233-c721-48e6-bb91-1dfadef9f8de))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7008") (unit 1))))
+  )
+  (wire (pts (xy 180.34 278.13) (xy 180.34 275.59)) (stroke (width 0) (type default)) (uuid f96fb700-f2c3-482f-aab4-f9000a04c6d3))
+  (global_label "NVME_PERST_N" (shape passive) (at 180.34 275.59 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid c84a5855-e31c-4894-9e59-24754cb588fa))
+  (wire (pts (xy 180.34 285.75) (xy 180.34 288.29)) (stroke (width 0) (type default)) (uuid 1941685e-f694-4c92-adf5-57819d69a6ea))
+  (global_label "GND" (shape passive) (at 180.34 288.29 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 5738d999-5178-4f76-876c-1f5e89f0ed69))
+  (symbol (lib_id "Device:R") (at 185.42 284.48 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 377361d7-1204-42aa-9120-62ca949245c8)
+    (property "Reference" "R7009" (at 185.42 283.21 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1k" (at 185.42 285.75 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 185.42 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 185.42 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 185.42 284.48 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 06a57377-0795-474f-9882-7bdf76992eda))
+    (pin "2" (uuid dc639b01-c708-46b0-b878-27764b5d4c91))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "R7009") (unit 1))))
+  )
+  (wire (pts (xy 185.42 280.67) (xy 185.42 278.13)) (stroke (width 0) (type default)) (uuid ae6c0888-7aae-4db4-94c0-c7c062a064b6))
+  (global_label "3V3_NVME_SLOT" (shape passive) (at 185.42 278.13 90) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 4b30d006-c753-4dca-b5c3-34c3f876ac28))
+  (wire (pts (xy 185.42 288.29) (xy 185.42 290.83)) (stroke (width 0) (type default)) (uuid 1bde9015-4ad0-4e88-8484-3013772377fd))
+  (label "PC_NVME_LEDA" (at 185.42 290.83 270) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 8b03d41a-484b-41a8-a910-509d3aef73ab))
+  (symbol (lib_id "Device:LED") (at 213.36 261.62 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid 27d64c99-0cba-4635-9154-e31530c641ff)
+    (property "Reference" "D7002" (at 213.36 260.35 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "NVME activity" (at 213.36 262.89 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 213.36 261.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 213.36 261.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "" (at 213.36 261.62 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 1475d34c-2a7a-4230-bee3-99cf6fdd894b))
+    (pin "2" (uuid 46d4ed1a-dc41-436b-95d0-0ed3e70b2250))
+    (instances (project "vayu-neo" (path "/cd1d5ac6-d94e-4ad0-b07e-a74a4926e330/01c2d6eb-3a83-41d9-be2c-5e2a32e2a7c9" (reference "D7002") (unit 1))))
+  )
+  (wire (pts (xy 209.55 261.62) (xy 207.01 261.62)) (stroke (width 0) (type default)) (uuid c78a8669-5c43-47d2-b832-95273e2e4c72))
+  (label "PC_NVME_LED" (at 207.01 261.62 180) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify right))
+    (uuid 30f64dbb-177e-4f7a-ab33-de5cec7449ca))
+  (wire (pts (xy 217.17 261.62) (xy 219.71 261.62)) (stroke (width 0) (type default)) (uuid 8a86cc7d-9358-416c-83a3-5b353edc13c5))
+  (label "PC_NVME_LEDA" (at 219.71 261.62 0) (fields_autoplaced)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid 12dc1c47-b3a9-414e-9233-32329b9d2c34))
+)

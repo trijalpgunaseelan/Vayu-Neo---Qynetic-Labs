@@ -29,13 +29,24 @@ SOT23 = "Package_TO_SOT_SMD:SOT-23"
 SOT323 = "Package_TO_SOT_SMD:SOT-323_SC-70"
 
 
+# ISO paper sizes (mm). gen_neo.py builds each sheet on the smallest size its content fits.
+PAPERS = [("A3", 420.0, 297.0), ("A2", 594.0, 420.0), ("A1", 841.0, 594.0), ("A0", 1189.0, 841.0)]
+FORCE_PAPER = None  # set by gen_neo.py while it tries paper sizes
+
+
 class NeoSheet(Sheet):
     def __init__(self, fname, title, notes, local_prefix, refbase, paper="A0", width=1100.0):
+        if FORCE_PAPER:
+            paper, pw, ph = next(p for p in PAPERS if p[0] == FORCE_PAPER)
+            width, self.height = pw - 30.0, ph
+        else:
+            self.height = dict((p[0], p[2]) for p in PAPERS).get(paper, 841.0)
         lp = tuple(local_prefix) if isinstance(local_prefix, (list, tuple)) else (local_prefix,)
         super().__init__(fname, title, [], notes, paper=paper,
                          global_pred=lambda n: not n.startswith(lp))
         self.cnt = defaultdict(lambda: refbase)
-        self.cx, self.cy, self.rowh = 20.0, 30.0, 0.0
+        self.note_at = (20.0, 14.0)  # sheet notes top left, parts start below them
+        self.cx, self.cy, self.rowh = 20.0, 14.0 + 2.5 * len(notes) + 8.0, 0.0
         self.width = width
         self.confirms = []
 
@@ -73,6 +84,10 @@ class NeoSheet(Sheet):
         if mpn and "CONFIRM" in mpn and not (value and "[CONFIRM]" in value):
             self.confirms.append((self.fname, ref, value or "", mpn))
         super().add(ref, sym, x, y, nets, value=value, fp=fp, mpn=mpn, dnp=dnp, unit=unit)
+
+    def fits(self):
+        """Content clear of the bottom border and the title block (about 40 mm)."""
+        return self.cy + self.rowh < self.height - 45.0
 
     def newrow(self, gap=12):
         self.cx, self.cy, self.rowh = 20.0, self.cy + self.rowh + gap, 0.0
