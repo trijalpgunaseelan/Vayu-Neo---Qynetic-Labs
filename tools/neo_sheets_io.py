@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Qynetic Labs Private Limited
 """Vayu Neo sheets 07-12: PCIe and M.2, Ethernet and Wi-Fi, USB, video, audio, GPIO and misc."""
-from neo_parts import (CK9FGV, CK_DIF, CK_VDD, CK_VDDIO, CK_GND, RTL8125BG, RTL_PINS, MAGJACK, SY8089, SY6280,
+from neo_parts import (M2M_HOST, CK9FGV, CK_DIF, CK_VDD, CK_VDDIO, CK_GND, RTL8125BG, RTL_PINS, MAGJACK, SY8089, SY6280,
                        ES8388)
 from neo_sheet import NeoSheet, C0201, C0402, C0603, C0805, C1206, R0402, FB0402, SOT23
 
@@ -29,7 +29,7 @@ def _m2_keym(s, ref, slot, rail, lanes, refclk, perst, clkreq, wake, value, mpn)
             nets[pp] = nets[pn] = nets[tp] = nets[tn] = "NC"
     nets.update({"50": perst, "52": clkreq, "54": wake, "55": refclk + "_P", "53": refclk + "_N",
                  "10": f"PC_{slot}_LED"})
-    s.add(ref, "Connector:Bus_M.2_Socket_M", nets=nets, value=value, fp=M2M_FP, mpn=mpn)
+    s.add(ref, M2M_HOST, nets=nets, value=value, fp=M2M_FP, mpn=mpn)
     for i in range(lanes):
         s.C(f"PCIE3_{slot}_TX{i}_P", f"PC_{slot}_PER{i}_P", "220n", C0201)
         s.C(f"PCIE3_{slot}_TX{i}_N", f"PC_{slot}_PER{i}_N", "220n", C0201)

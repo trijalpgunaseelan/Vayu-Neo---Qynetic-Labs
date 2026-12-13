@@ -1,0 +1,25 @@
+{
+  "stage": 3,
+  "check": "erc self-test",
+  "kicad": "9.0.3",
+  "cases": [
+    {
+      "fault": "drop PWR_FLAG on ST_EMMC_VDDI",
+      "expect": "power_pin_not_driven",
+      "found": {
+        "unconnected_wire_endpoint": 1,
+        "power_pin_not_driven": 1
+      },
+      "caught": true
+    },
+    {
+      "fault": "alter embedded Device:R symbol",
+      "expect": "lib_symbol_mismatch",
+      "found": {
+        "lib_symbol_mismatch": 16
+      },
+      "caught": true
+    }
+  ],
+  "status": "passed"
+}

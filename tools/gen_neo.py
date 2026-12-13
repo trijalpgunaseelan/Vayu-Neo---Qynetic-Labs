@@ -145,7 +145,7 @@ def main():
     lib = "(kicad_symbol_lib (version 20220914) (generator vayu_neo_gen)\n"
     for _, node in neo_parts.CUSTOM:
         lib += "  " + dump(node, 1) + "\n"
-    lib += "  " + (ROOT / "tools/data/rk3588_symbol.kicad_sym_fragment").read_text().strip() + "\n"
+    lib += "  " + SC.soc_fragment().strip() + "\n"
     lib += "  " + dump(SC.lp5_symbol(), 1) + "\n"
     (OUT / "vayu.kicad_sym").write_text(lib + ")\n")
     (OUT / "fp-lib-table").write_text('(fp_lib_table\n  (lib (name "Vayu")(type "KiCad")(uri "${KIPRJMOD}/vayu.pretty")'

@@ -64,8 +64,21 @@ def pinmux_nets():
     return {r["ball"]: r["net"] for r in csv.DictReader(PINMUX.open())}
 
 
-def sheet_soc():
+SOC_SUPPLY = re.compile(r"(VDD|VCC|VSS|VPH|^PMUIO)")
+
+
+def soc_fragment():
+    """RK3588 symbol fragment (copied from Vayu Ultra) with its supply pins re-typed from
+    bidirectional to power_in, so KiCad ERC checks that every SoC rail is driven."""
     frag = (DATA / "rk3588_symbol.kicad_sym_fragment").read_text()
+
+    def fix(m):
+        return m.group(0).replace("(pin bidirectional", "(pin power_in", 1) if SOC_SUPPLY.search(m.group(1)) else m.group(0)
+    return re.sub(r'\(pin bidirectional line[^()]*\([^)]*\)[^()]*\([^)]*\) \(name "([^"]*)"', fix, frag)
+
+
+def sheet_soc():
+    frag = soc_fragment()
     node = parse(frag)[0]
     pins = collect_pins(node)
     units = sorted({p["unit"] for p in pins})

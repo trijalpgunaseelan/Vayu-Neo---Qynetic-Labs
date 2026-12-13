@@ -44,8 +44,12 @@ RK806_NAMES = {
 def _rk806_type(n):
     if n.startswith(("VCC", "EPAD")):
         return PW
+    if n in ("SW1_2", "SW2_2"):
+        return P  # second pin of a doubled switch node: passive, so ERC sees one driver per net
     if n.startswith(("SW", "PLDO", "NLDO")):
         return PO
+    if n.startswith(("VOUT", "FB")):
+        return I  # buck output sense / feedback inputs
     if n in ("INT", "RESETB"):
         return OC
     return B
@@ -58,7 +62,7 @@ RK806 = ("Vayu:RK806-1", custom_symbol("RK806-1", "U", _rk[:35], _rk[35:],
 RK860 = ("Vayu:RK860", custom_symbol("RK860", "U", [
     ("D1", "VIN_1", PW), ("D2", "VIN_2", PW), ("E1", "VIN_3", PW), ("E2", "VIN_4", PW),
     ("A2", "EN", I), ("A1", "VSEL", I), ("B1", "SDA", B), ("A3", "SCL", I), ("B4", "AGND", PW)], [
-    ("D3", "SW_1", PO), ("D4", "SW_2", PO), ("E3", "SW_3", PO), ("E4", "SW_4", PO), ("A4", "VOUT", I),
+    ("D3", "SW_1", PO), ("D4", "SW_2", P), ("E3", "SW_3", P), ("E4", "SW_4", P), ("A4", "VOUT", I),
     ("B2", "GND1", PW), ("B3", "GND2", PW), ("C1", "GND3", PW), ("C2", "GND4", PW), ("C3", "GND5", PW),
     ("C4", "GND6", PW)],
     "Package_CSP:ST_WLCSP-20_1.94x2.40mm_Layout4x5_P0.4mm",
@@ -178,4 +182,23 @@ ES8388 = ("Vayu:ES8388", custom_symbol("ES8388", "U", [
     "Vayu:Everest_QFN-28-1EP_4x4mm_P0.45mm_EP2.6x2.6mm", "http://www.everest-semi.com/pdf/ES8388%20DS.pdf",
     body_w=20.32))
 
-CUSTOM = [RK806, RK860, SY8089, SGM2576, TPS56637, SY6280, RTL8125BG, MAGJACK, EMMC, W25Q, CK9FGV, HUSB238, ES8388]
+def _m2_host():
+    """KiCad Bus_M.2_Socket_M with REFCLKp/n re-typed output -> input. The library symbol types the
+    socket's REFCLK from the card's view; on a host board the clock generator drives it."""
+    import schgen
+    node, _ = schgen.lib_symbol("Connector:Bus_M.2_Socket_M")
+    node[1] = schgen.q("Bus_M.2_Socket_M_Host")
+    schgen._rename_units(node, "Bus_M.2_Socket_M", "Bus_M.2_Socket_M_Host")
+    for sub in node:
+        if isinstance(sub, list) and sub[0] == "symbol":
+            for p in sub:
+                if isinstance(p, list) and p[0] == "pin":
+                    nm = next(x for x in p if isinstance(x, list) and x[0] == "name")
+                    if schgen.unq(nm[1]) in ("REFCLKp", "REFCLKn"):
+                        p[1] = "input"
+    return node
+
+
+M2M_HOST = ("Vayu:Bus_M.2_Socket_M_Host", _m2_host())
+
+CUSTOM = [M2M_HOST, RK806, RK860, SY8089, SGM2576, TPS56637, SY6280, RTL8125BG, MAGJACK, EMMC, W25Q, CK9FGV, HUSB238, ES8388]
