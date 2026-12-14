@@ -117,7 +117,7 @@ Output is `vayu-neo-burnin-<serial>-<date>.csv` and `.json` with the verdict.
 - RK8602 / RK8603 addresses (0x42, 0x43 on I2C0; 0x42 on I2C1) come from the ROCK 5B tree. They are confirmed only when Rockchip gives the orderable part (OI-PWR-06).
 - ES8388 at 0x10 assumes CE low (OI-AUD-01).
 - The recovery key uses SARADC channel 1 as on the RK3588 EVB1. The pin map names ball AM16 `SARADC_VIN1_KEY/RECOVERY`; check that channel 1 reads the key at EVT.
-- `dtbs_check` results are in `docs/evidence/stage9-kernel-build.json`. The only expected message is the unregistered `qynetic,vayu-neo` compatible, as on Vayu One.
+- `dtbs_check` (dt-schema 2026.12) found one real fault, which is fixed: the ES8388 node now carries the `everest,es8328` fallback compatible that its binding requires. What remains is the unregistered `qynetic,vayu-neo` compatible, as on Vayu One, and two eDP `clock-names` messages from the mainline SoC file, which the ROCK 5B gets too.
 
 ## 9. Evidence
 
@@ -126,7 +126,7 @@ Output is `vayu-neo-burnin-<serial>-<date>.csv` and `.json` with the verdict.
 | DT compiles against Linux v7.2.11 and U-Boot v2026.10 `dts/upstream` | `docs/evidence/stage9-dts-compile.json` | 0 errors; 1 warning, also present on the ROCK 5B |
 | kernel config symbols exist | `docs/evidence/stage9-kconfig-check.json` | 70 of 70 |
 | U-Boot with the LPDDR5 blobs | `docs/evidence/stage9-uboot-build.json` | builds; SPL carries the Vayu Neo DT |
-| kernel, modules and `dtbs_check` | `docs/evidence/stage9-kernel-build.json` | see the file |
+| kernel, modules and `dtbs_check` | `docs/evidence/stage9-kernel-build.json` | builds; 0 fragment symbols lost; `dtbs_check` messages are only the unregistered board compatible and two eDP messages the ROCK 5B also gets |
 | factory script flow off-target | run on the build host: every hardware check fails as expected, timing and JSON work | not a pass of the board |
 
 Not done: root file system, image and QEMU smoke test (deb.debian.org is not reachable from this build host; run in CI); anything on hardware.

@@ -1,0 +1,31 @@
+{
+  "step": "firmware/build.sh kernel",
+  "linux": "v7.2.11 (github.com/gregkh/linux)",
+  "fragment_lost": [],
+  "build_errors": [],
+  "artifacts": {
+    "Image": {
+      "bytes": 43485696,
+      "sha256": "50f7fe71877de901ed5e61d057752acd731d0cc19c6db0d7276a59c30dfc82b3"
+    },
+    "rk3588-vayu-neo.dtb": {
+      "bytes": 106644,
+      "sha256": "2315bfbc72d0c6af0f8abf92c320f4e221e9952b5377b9d22b49201029a229a5"
+    }
+  },
+  "dtbs_check_ran": true,
+  "dtbs_check_messages": [
+    "arch/arm64/boot/dts/rockchip/rk3588-vayu-neo.dtb: / (qynetic,vayu-neo): compatible: 'oneOf' conditional failed, one must be fixed:",
+    "\tarch/arm64/boot/dts/rockchip/rk3588-vayu-neo.dtb: / (qynetic,vayu-neo): compatible: 'oneOf' conditional failed, one must be fixed:",
+    "arch/arm64/boot/dts/rockchip/rk3588-vayu-neo.dtb: /: failed to match any schema with compatible: ['qynetic,vayu-neo', 'rockchip,rk3588']",
+    "arch/arm64/boot/dts/rockchip/rk3588-vayu-neo.dtb: edp@fdec0000 (rockchip,rk3588-edp): clock-names:2: 'grf' was expected",
+    "arch/arm64/boot/dts/rockchip/rk3588-vayu-neo.dtb: edp@fded0000 (rockchip,rk3588-edp): clock-names:2: 'grf' was expected"
+  ],
+  "dtbs_check_unexpected": [],
+  "dtbs_check_also_on_rock5b": [
+    "arch/arm64/boot/dts/rockchip/rk3588-vayu-neo.dtb: edp@fdec0000 (rockchip,rk3588-edp): clock-names:2: 'grf' was expected",
+    "arch/arm64/boot/dts/rockchip/rk3588-vayu-neo.dtb: edp@fded0000 (rockchip,rk3588-edp): clock-names:2: 'grf' was expected"
+  ],
+  "status": "passed",
+  "note": "dtbs_check re-run after the ES8388 compatible fix, with the ROCK 5B DT as reference. The build script hit a bash syntax error after its last step because it was edited while running; the file passes bash -n. Cross-compiled in the KiCad 9 chroot (aarch64-linux-gnu-gcc 15.2.0) with dt-schema from PyPI. Not run on hardware."
+}

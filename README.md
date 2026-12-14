@@ -26,7 +26,7 @@ A stage is done only when its check output shows a pass; the output is pasted in
 | 6 | Routing | **blocked**: placement, LPDDR5 routing table (Rockchip), JLC stack-up | `failed  ddrcheck  272 checks, 0 DDR nets measured` |
 | 7 | Verification and BOM | **blocked**: 118 BOM lines need an MPN or CONFIRM value; no prices (OI-SRC-06) | `info  bom  173 lines, 994 placed parts` |
 | 8 | Fab package | **blocked**: script ready, gate refuses | `failed  fab  gate not met: no fab files written` |
-| 9 | Bring-up and test | firmware builds; self-test, factory test (under 180 s) and 72 h burn-in written; nothing run on hardware | `passed  dts …`; `passed  u-boot  U-Boot SPL 2026.10 …, 0 errors` |
+| 9 | Bring-up and test | firmware builds (U-Boot, kernel, dtbs_check); self-test, factory test (under 180 s) and 72 h burn-in written; nothing run on hardware | `passed  dts …`; `passed  u-boot  U-Boot SPL 2026.10 …, 0 errors` |
 | 10 | Benchmark vs Jetson Orin Nano | plan and report tool ready; no numbers until boards exist | `passed  bench-report  selftest: metrics and 2 injected faults` |
 
 ## What is in this repo

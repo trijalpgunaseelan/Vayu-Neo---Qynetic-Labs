@@ -417,7 +417,7 @@
 	status = "okay";
 
 	es8388: audio-codec@10 {	/* CE tied low; address 0x10 CONFIRM vs Everest datasheet (OI-AUD-01) */
-		compatible = "everest,es8388";
+		compatible = "everest,es8388", "everest,es8328";
 		reg = <0x10>;
 		clocks = <&cru I2S0_8CH_MCLKOUT>;
 		assigned-clocks = <&cru I2S0_8CH_MCLKOUT>;
