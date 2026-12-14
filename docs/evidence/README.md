@@ -12,3 +12,6 @@ Every check result is saved here as JSON by the tool that produced it. A stage i
 | `stage3-decoupling-check.json` | `tools/check_decoupling.py` | 3 | each SoC rail has its planned caps; each IC supply net has a cap |
 | `stage3-erc.json` | KiCad 9.0.3 `kicad-cli sch erc` via `tools/run_erc.sh` | 3 | 0 errors and 0 warnings, all rules |
 | `stage3-erc-selftest.json` | `tools/erc_selftest.py` | 3 | ERC caught each injected fault, so the clean result above is real |
+| `stage4-impedance.json` | `tools/zsolve.py` | 4 | every impedance target solved within 3 % at a width JLC can build (≥ 0.089 mm) on the proposed stack |
+| `stage4-netclass-check.json` | `tools/check_netclasses.py` | 4 | every differential net is in a controlled class; every pattern matches a net |
+| `stage5-drc-staging.json` | KiCad 9.0.3 `kicad-cli pcb drc` | 5 | baseline only: rules load, schematic parity 0. Not a pass (parts unplaced, nothing routed) |

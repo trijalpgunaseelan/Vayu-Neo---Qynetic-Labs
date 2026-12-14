@@ -1,0 +1,7 @@
+Item,Impedance type,Layer,Reference layers,Trace width (mm),Spacing / gap (mm),Target impedance (ohm),Tolerance,Our solved value on the requested stack (ohm),Used for,Note for JLC engineering
+1,Single-ended microstrip,"L1, L8 (outer)","L2 (for L1), L7 (for L8)",0.142,,50,+/-10%,49.9,"LPDDR5 CA/DQ escape, eMMC, SD, SPI NOR, I2S on outer layers",Requested stack: 0.100 mm prepreg L1-L2 and L7-L8; Dk 4.3
+2,Differential microstrip (edge-coupled),"L1, L8 (outer)","L2 (for L1), L7 (for L8)",0.089,0.147,100,+/-10%,100.4,"PCIe, HDMI, MIPI, Ethernet MDI, LPDDR5 CK/WCK/DQS on outer layers",3.5 mil track. Please do not change track width or gap
+3,Differential microstrip (edge-coupled),"L1, L8 (outer)","L2 (for L1), L7 (for L8)",0.089,0.098,90,+/-10%,89.5,USB 2.0 and USB 3 pairs on outer layers,
+4,Single-ended stripline,"L3, L6 (inner signal)","L2+L4 (L3), L5+L7 (L6)",0.103,,50,+/-10%,49.6,LPDDR5 and other single-ended tracks on inner layers,Requested stack: 0.130 mm each side of L3 and L6
+5,Differential stripline (edge-coupled),"L3, L6 (inner signal)","L2+L4 (L3), L5+L7 (L6)",0.089,0.202,100,+/-10%,100.2,"PCIe, HDMI, MIPI, MDI, LPDDR5 differential on inner layers",
+6,Differential stripline (edge-coupled),"L3, L6 (inner signal)","L2+L4 (L3), L5+L7 (L6)",0.089,0.108,90,+/-10%,90.2,USB pairs on inner layers,

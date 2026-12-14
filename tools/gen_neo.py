@@ -86,37 +86,46 @@ def gen_root(rid, sheets):
     (OUT / f"{PROJECT}.kicad_sch").write_text("".join(out))
 
 
-NETCLASSES = [  # provisional until the fab confirms the stack-up (Stage 4)
-    # name, clearance, track, diff_w, diff_gap, patterns
-    ("Default", 0.1, 0.1, 0.1, 0.12, []),
-    ("PCIE_100", 0.15, 0.09, 0.09, 0.15, ["PCIE*", "PC_*_PER*", "EW_HS*", "EW_WF_PER*"]),
-    ("USB_90", 0.15, 0.09, 0.09, 0.13, ["USB*", "TYPEC0_SS*", "TYPEC0_USB2*", "US_*"]),
-    ("DIFF_100", 0.15, 0.08, 0.08, 0.18, ["HDMI_TX0_D*", "VD_TX_*", "CSI*", "DSI_D*", "DSI_CLK*", "EW_MDI*"]),
-    ("DDR", 0.075, 0.075, 0.075, 0.1, ["DDR_*", "LPDDR5*"]),
-    ("PWR", 0.2, 0.3, 0.2, 0.2, ["VIN_SYS", "VCC4V0_SYS", "5V0_SYS", "3V3_*", "VDD_*", "VCC_*", "VDD2*", "VDDQ*"]),
+NETCLASSES = [  # Stage 4 widths from tools/zsolve.py on the proposed stack (docs/04-stackup-rules.md).
+    # name, clearance, track, diff_w, diff_gap, patterns. Track and gap are the OUTER-layer values;
+    # hardware/kicad/vayu-neo.kicad_dru sets the inner-layer values. Patterns use KiCad wildcards.
+    ("Default", 0.1, 0.127, 0.127, 0.15, []),
+    ("SE_50", 0.1, 0.142, 0.142, 0.15, ["EMMC_*", "SDMMC_*", "FSPI_*", "*ST_SD_CLK", "I2S0_*"]),
+    ("DDR", 0.089, 0.142, 0.089, 0.147, ["DDR_*"]),  # 50 R SE / 100 R diff, as Vayu One rev 2; RK3588 LPDDR5 value OI-SRC-02
+    ("USB_90", 0.15, 0.089, 0.089, 0.098, ["USB*_D?", "USB*_SS*", "TYPEC0_SS*", "TYPEC0_USB2_D?",
+                                           "*US_*_D?", "*US_*_DPR", "*US_*_DMR", "*US_*_TX*", "*US_*_RX*"]),
+    ("PCIE_100", 0.15, 0.089, 0.089, 0.147, ["PCIE*_TX*", "PCIE*_RX*", "PCIE*REFCLK*", "*PC_*_PER*",
+                                             "*PC_*_REFCLK*", "*EW_WF_PER*", "*EW_HS*"]),
+    ("DIFF_100", 0.15, 0.089, 0.089, 0.147, ["HDMI_TX0_D*", "HDMI_TX0_SBD*", "*VD_TX_D*", "*VD_TX_SBD*", "CSI*_D*", "CSI*_CLK*", "DSI_D*",
+                                             "DSI_CLK*", "*EW_MDI*"]),
+    ("PWR", 0.1, 0.3, 0.2, 0.2, [  # 0.1 mm: IPC-2221 Table 6-1 B2 for <= 30 V, CONFIRM vs the standard
+            "VIN_SYS", "VCC4V0_SYS", "5V0_SYS", "3V3_*", "VDD_*", "VCC_*", "VDD2*", "VDDQ*"]),
 ]
 
 
 def gen_project(rid):
+    """Write net classes in KiCad 9 form (project meta 3, net_settings meta 4, class priority). Merge into an
+    existing project file so the board settings pcbnew keeps there (design rules, stack-up) survive."""
     classes, patterns = [], []
-    for n, cl, tw, dw, dg, pats in NETCLASSES:
-        classes.append({"name": n, "clearance": cl, "track_width": tw, "diff_pair_width": dw, "diff_pair_gap": dg,
+    for i, (n, cl, tw, dw, dg, pats) in enumerate(NETCLASSES):
+        classes.append({"name": n, "priority": 2147483647 if n == "Default" else i, "clearance": cl,
+                        "track_width": tw, "diff_pair_width": dw, "diff_pair_gap": dg,
                         "diff_pair_via_gap": 0.25, "via_diameter": 0.45, "via_drill": 0.2,
                         "microvia_diameter": 0.25, "microvia_drill": 0.1, "wire_width": 6, "bus_width": 12,
                         "line_style": 0, "pcb_color": "rgba(0, 0, 0, 0.000)",
                         "schematic_color": "rgba(0, 0, 0, 0.000)"})
         patterns += [{"netclass": n, "pattern": p} for p in pats]
-    proj = {
-        "meta": {"filename": f"{PROJECT}.kicad_pro", "version": 1},
-        "net_settings": {"classes": classes, "meta": {"version": 3}, "net_colors": None,
-                         "netclass_assignments": None, "netclass_patterns": patterns},
-        "schematic": {"legacy_lib_dir": "", "legacy_lib_list": [],
-                      "erc_exclusions": [], "meta": {"version": 0}},
-        "erc": {"meta": {"version": 0}, "pin_map": [], "rule_severities": {}},
-        "sheets": [[rid, ""]],
-        "text_variables": {"REV": REV, "BOARD": "Vayu Neo"},
-    }
-    (OUT / f"{PROJECT}.kicad_pro").write_text(json.dumps(proj, indent=2) + "\n")
+    path = OUT / f"{PROJECT}.kicad_pro"
+    proj = json.loads(path.read_text()) if path.exists() else {}
+    proj.setdefault("meta", {})["filename"] = f"{PROJECT}.kicad_pro"
+    proj["meta"]["version"] = max(3, proj["meta"].get("version", 3))
+    proj["net_settings"] = {"classes": classes, "meta": {"version": 4}, "net_colors": None,
+                            "netclass_assignments": None, "netclass_patterns": patterns}
+    proj.setdefault("schematic", {"legacy_lib_dir": "", "legacy_lib_list": [], "meta": {"version": 1}})
+    proj.setdefault("erc", {"meta": {"version": 0}, "pin_map": [], "rule_severities": {}})
+    proj["sheets"] = [[rid, ""]]
+    proj.setdefault("text_variables", {}).update({"REV": REV, "BOARD": "Vayu Neo"})
+    path.write_text(json.dumps(proj, indent=2) + "\n")
 
 
 def main():

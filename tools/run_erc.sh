@@ -9,6 +9,6 @@ OUT=docs/evidence/stage3-erc.json
 if kicad-cli version 2>/dev/null | grep -q '^9'; then
   kicad-cli sch erc --format json --severity-all --units mm -o "$OUT" hardware/kicad/vayu-neo.kicad_sch
 else
-  chroot "$ROOT" bash -c "cd /work && kicad-cli sch erc --format json --severity-all --units mm -o $OUT hardware/kicad/vayu-neo.kicad_sch"
+  KICAD9_ROOT=$ROOT "$(dirname "$0")/kicad9_chroot.sh" kicad-cli sch erc --format json --severity-all --units mm -o $OUT hardware/kicad/vayu-neo.kicad_sch
 fi
 python3 tools/erc_summary.py "$OUT"
