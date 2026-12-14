@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * U-Boot additions for Vayu Neo rev A0, after the ROCK 5B file in U-Boot v2026.10
+ * (arch/arm/dts/rk3588-rock-5b-u-boot.dtsi), which drives the same SFC, SARADC and FUSB302 parts.
+ * Copyright (c) 2026 Qynetic Labs Private Limited
+ */
+
+#include "rk3588-u-boot.dtsi"
+
+&fspim2_pins {
+	bootph-pre-ram;
+	bootph-some-ram;
+};
+
+/* SARADC channel 1 recovery key: U-Boot reads it to enter rockusb / maskrom-free recovery */
+&saradc {
+	bootph-pre-ram;
+	vdd-microvolts = <1800000>;
+};
+
+/* eMMC: HS200 in U-Boot (HS400 in Linux), as ROCK 5B */
+&sdhci {
+	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
+};
+
+&sfc {
+	flash@0 {
+		bootph-pre-ram;
+		bootph-some-ram;
+	};
+};
+
+&usbc0 {
+	status = "okay";
+};

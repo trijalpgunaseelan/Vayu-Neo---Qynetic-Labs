@@ -108,7 +108,7 @@ Status: **pass** = shown by a check above or by inspection against a cited sourc
 | 18 | Debug UART on header pins | pass | UART2 m0, 1.5 Mbaud, J904 |
 | 19 | Test points on every rail power-good and key rail | pass / open | PG test points on the 5 bucks; more test points to add at placement |
 | 20 | Mounting holes grounded | pass | H1 to H6 pad to GND |
-| 21 | BOM: every line with MPN, alternate and price | open | 55 of 185 lines have an MPN; prices OI-SRC-06 |
+| 21 | BOM: every line with MPN, alternate and price | open | 55 of 173 lines have an MPN; prices OI-SRC-06 |
 | 22 | Silkscreen and fab notes | open | Stage 8 |
 
 ## 5. Values marked CONFIRM

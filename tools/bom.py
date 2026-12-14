@@ -29,11 +29,14 @@ def natural(r):
 def main():
     root = parse(open(sys.argv[1]).read())
     groups = defaultdict(list)
-    dnp = []
+    dnp, nobom = [], []
     for c in find(find(root, "components")[0], "comp"):
         ref = field(c, "ref")
         props = {field(p, "name"): field(p, "value") for p in find(c, "property")}
-        if "dnp" in props or "exclude_from_bom" in props:
+        if "exclude_from_bom" in props:      # test points, mounting holes: not purchased parts
+            nobom.append(ref)
+            continue
+        if "dnp" in props:
             dnp.append(ref)
             continue
         key = (field(c, "value"), field(c, "footprint") or "", props.get("MPN", ""))
@@ -53,7 +56,7 @@ def main():
         w.writerows(rows)
     parts = sum(r["qty"] for r in rows)
     sel = sum(1 for r in rows if r["status"] == "selected")
-    print(f"info  bom  {len(rows)} lines, {parts} placed parts, {len(dnp)} DNP, {sel} lines with a selected MPN")
+    print(f"info  bom  {len(rows)} lines, {parts} placed parts, {len(dnp)} DNP, {len(nobom)} not in BOM (test points, mounting holes), {sel} lines with a selected MPN")
     print(f"warning  bom  {len(rows) - sel} lines need an MPN or value CONFIRM; prices CONFIRM on every line (OI-SRC-06)")
 
 

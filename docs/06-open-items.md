@@ -42,19 +42,19 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 |---|---|---|
 | OI-PMX-01 | IO domain of GPIO1_D3–D5, GPIO2_A6–C5, GPIO4_C2–C6 and GPIO0_A0 | C-09 |
 | OI-PMX-02 | PCIe 3.0 2×2: confirm PHY port 0 lanes → pcie3x4 controller and port 1 → pcie3x2; both PORTx_REF_CLK inputs needed? | §2 |
-| OI-PMX-03 | Combo PHY 0/1/2 → controller pairing (pcie2x1l2 / l0 / l1) | §2 |
+| OI-PMX-03 | Combo PHY 0/1/2 → controller pairing (pcie2x1l2 / l0 / l1). **Answered from a secondary source, 14 December 2026:** mainline Linux v7.2.11 `rk3588-base.dtsi` / `rk3588-extra.dtsi` wire combphy0_ps → pcie2x1l2, combphy1_ps → pcie2x1l0, combphy2_psu → usb_host2_xhci; the board DT compiles on that basis. Rockchip to confirm against the datasheet | §2 |
 | OI-PMX-04 | Treatment of unused PHYs: HDMI TX1, HDMI RX, DC-PHY1, DC-PHY0 RX, CSI CLK1 (supplies powered or not, signal balls NC or terminated) | `08` |
 | OI-PMX-05 | TSADC_SHUT target pin on RK806, and `tsadc_shut` (mux 2) vs `tsadc_shut_org` (mux 1) | C-10 |
 | OI-PMX-06 | HDMI_TX0_SBDP/N use in HDMI 2.1 mode | `08` |
 | OI-PMX-07 | One DDR reset for both packages (DDR_CH0_RESET_A) acceptable? | §6 |
-| OI-CLK-01 | PCIe 3.0 refclk: external generator or SoC; EVB part number | C-08 |
+| OI-CLK-01 | PCIe 3.0 refclk: external generator or SoC; EVB part number. Supporting evidence: the mainline ROCK 5 ITX tree splits the PCIe 3.0 PHY 2×2 with `rx-common-refclk-mode = <0 0 0 0>` and an external clock generator, as Vayu Neo does with the 9FGV0841 | C-08 |
 | OI-CLK-02 | 32.768 kHz sleep clock source on the EVB | §5 |
 | OI-CLK-03 | 24 MHz crystal specification | §5 |
-| OI-BOOT-01 | Boot ROM probe order; FSPI M2 supported for boot; MaskROM entry via SARADC_VIN1_KEY/RECOVERY | §7 |
+| OI-BOOT-01 | Boot ROM probe order; FSPI M2 supported for boot; MaskROM entry via SARADC_VIN1_KEY/RECOVERY. Also: which SARADC channel reads that ball (the board DT uses channel 1, as the RK3588 EVB1 tree) | §7 |
 | OI-PWR-01 | RK3588 per-rail maximum currents (power table) | `03` §3 |
 | OI-PWR-02 | RK806-1 channel ratings, RK860 rating, RK806 OTP variant | `03` §3 |
 | OI-PWR-04 | RK806 power-on sequence and RK860 enable order | `03` §4 |
-| OI-PWR-06 | RK8602/RK8603 vs RK860-2/RK860-3: orderable MPN; I2C addresses on I2C0/I2C1 | C-07 |
+| OI-PWR-06 | RK8602/RK8603 vs RK860-2/RK860-3: orderable MPN; I2C addresses on I2C0/I2C1. The board DT uses the mainline ROCK 5B values (RK8602 big0 at I2C0 0x42, RK8603 big1 at I2C0 0x43, RK8602 NPU at I2C1 0x42) until Rockchip confirms | C-07 |
 | OI-PWR-07 | CPU BIG0/BIG1 MEM supply: separate filtered rail or tied to the core rail | C-10 |
 | OI-PWR-08 | RK806 pin 16 as SPI MISO | C-11 |
 
@@ -82,7 +82,14 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-ESD-02 | 40-pin header has no ESD. Add low-capacitance ESD on the user pins, or state the header is an internal port in the IEC 61000-4-2 test plan | us, Stage 7; you to agree the test plan |
 | OI-HDMI-01 | HDMI +5 V (VD_TX_5V) has a Schottky but no current limit. Add a current-limited switch or PTC per the HDMI source +5 V requirement | HDMI spec clause, Stage 7 |
 | OI-LED-01 | Status LED FET with Vgs(th) ≤ 1.0 V driven from 1.8 V GPIO (DMG2302U class) | Stage 7 part selection |
-| OI-FAB-01 | 8-layer HDI stack-up and impedance table | the fab, Stage 4 |
+| OI-FAB-01 | 8-layer HDI stack-up and impedance table. Request drafted in `hardware/fab/JLC-stackup-request.md` with `JLC-impedance-requirements.csv`; **not sent** (OI-DEC-12) | the fab, Stage 4 |
+| OI-LAY-01 | Stock J900 footprint (Amphenol 12401610E4-2A): NPTH peg inside the 0.3 mm copper-to-edge rule next to pad A12. One DRC error on the staged board. Fix at placement with a checked footprint-level rule or a Qynetic copy of the footprint, not a global exclusion | us, Stage 5 |
+| OI-LAY-02 | `ddrcheck_kicad.py` length engine was proven on kicad-cli 10 (Vayu One); prove kicad-cli 9.0.3 reports the same on the first routed byte lane | us, Stage 6 |
+| OI-LAY-03 | TE 1-2199230-5 socket stand-off height (sets what may sit under the bottom-side M.2 cards) | TE drawing |
+| OI-PWR-15 | PWR net-class clearance 0.1 mm is the JLC floor; the IPC-2221 B2 spacing for the 12 V / 20 V nets is marked CONFIRM in `gen_neo.py` | us, against IPC-2221 table 6-1 |
+| OI-FW-01 | U-Boot uses the ROCK 5B board file, which reads SARADC channel 5 for a HW_ID. Harmless (extlinux names the DT) but replace with a Vayu Neo board file before DVT | us |
+| OI-FW-02 | rootfs, image and QEMU smoke test not run: deb.debian.org is not reachable from this build host. Run `build.sh rootfs image` and `qemu-smoke-test.sh` in CI or on an arm64 host | you (CI), or allow the host |
+| OI-FW-03 | ES8388 I2C address 0x10 assumes CE low; confirm against the Everest datasheet with OI-AUD-01 | Everest datasheet |
 
 ## Cross-repository findings (Vayu Ultra not modified)
 

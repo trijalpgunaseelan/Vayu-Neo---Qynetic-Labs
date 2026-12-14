@@ -197,7 +197,8 @@ class Sheet:
         pin_uuids = "".join(f'    (pin {q(p["num"])} (uuid {uid()}))\n' for p in upins)
         self.items.append(
             f'  (symbol (lib_id {q(libid)}) (at {x:.2f} {y:.2f} 0) (unit {unit})\n'
-            f'    (in_bom yes) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid {uid()})\n'
+            f'    (in_bom {"no" if libid.startswith(("Connector:TestPoint", "Mechanical:MountingHole")) else "yes"}) (on_board yes) '
+            f'(dnp {"yes" if dnp else "no"}) (uuid {uid()})\n'
             f'    (property "Reference" {q(ref)} (at {x:.2f} {y - 1.27:.2f} 0) (effects (font (size 1.27 1.27))))\n'
             f'    (property "Value" {q(value)} (at {x:.2f} {y + 1.27:.2f} 0) (effects (font (size 1.27 1.27))))\n'
             f'    (property "Footprint" {q(fp)} (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) hide))\n'

@@ -1,0 +1,32 @@
+{
+  "step": "firmware/build.sh uboot",
+  "uboot": "v2026.10 (github.com/u-boot/u-boot)",
+  "host": "KiCad 9 chroot (Ubuntu 25.10), aarch64-linux-gnu-gcc 15.2.0, cross-compiled",
+  "rkbin_commit": "3e288fe814e059dd06833495f845cab04ac20a5c",
+  "ddr_blob": "rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.24.bin",
+  "bl31": "rk3588_bl31_v1.56.elf",
+  "fallback_ddr_blob": "rk3588_ddr_lp4_1848MHz_lp5_2112MHz_v1.24.bin",
+  "outputs": {
+    "u-boot-rockchip.bin": {
+      "bytes": 9782272,
+      "sha256": "8452f413cd15f017346cf21590e475c01efc349b00a21c324ecb115e72bb997e"
+    },
+    "u-boot-rockchip-spi.bin": {
+      "bytes": 1819648,
+      "sha256": "2f20e5798035b54907243f950ce0ba3825ebc9828f93a54525b7ed3b18c41ea3"
+    },
+    "u-boot-rockchip-lp5-2112MHz.bin": {
+      "bytes": 9782272,
+      "sha256": "d9e21f3ea779628d6cbb4800f51232b134a496120e4e40ea3584659c43245577"
+    }
+  },
+  "spl_banner": "U-Boot SPL 2026.10 (Dec 14 2026 - 03:31:11 +0000)",
+  "embedded_dt": "rockchip/rk3588-vayu-neo (compatible qynetic,vayu-neo)",
+  "errors": [],
+  "notices": [
+    "Image 'simple-bin' is missing optional external blobs but is still functional: tee-os",
+    "Image 'simple-bin-spi' is missing optional external blobs but is still functional: tee-os"
+  ],
+  "note": "OP-TEE (tee-os) is optional and absent, as for ROCK 5B mainline builds. Not run on hardware.",
+  "status": "passed"
+}

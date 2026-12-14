@@ -1,0 +1,104 @@
+#!/bin/bash
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Qynetic Labs Private Limited
+# Vayu Neo factory functional test: under 3 min per board on the fixture in docs/05-bringup-validation.md
+# section 6. It is booted from the fixture microSD; every step has a time budget and the whole run fails
+# if it takes longer than 180 s.
+#   sudo vayu-neo-factory --server 10.0.0.1 [--no-operator]
+# Fixture: golden NVMe in J701, golden AI module in J700, AX210 in J801, 2.5G link to the server (iperf3 -s),
+# USB 3 sticks in both J901 ports and J900, USB 2 sticks in both J902 ports, HDMI EDID emulator on J1000,
+# TRRS loop-back plug on J1100, 40-pin loop-back board on J1200, 4-pin fan on J1202, CR2032 lead on J1201.
+# Result: /var/log/vayu-neo-factory-<serial>-<date>.json; copied to the server when it runs an HTTP upload
+# endpoint at :8080/upload (optional). Exit code 0 = board passes.
+set -u
+. "$(dirname "$(readlink -f "$0")")/lib-vayu-neo.sh" 2>/dev/null || . /usr/local/lib/vayu-neo/lib-vayu-neo.sh
+SERVER=""; OPERATOR=1
+while [ $# -gt 0 ]; do case $1 in --server) SERVER=$2; shift ;; --no-operator) OPERATOR=0 ;;
+    -h|--help) sed -n '4,13p' "$0"; exit 0 ;; *) echo "failed  args  unknown option $1"; exit 2 ;; esac; shift; done
+[ "$(id -u)" = 0 ] || { echo "failed  args  run as root"; exit 2; }
+T0=$(date +%s.%N); SER=$(board_serial)
+OUTJ=/var/log/vayu-neo-factory-$SER-$(date +%Y%m%d-%H%M%S).json
+step() { # name budget-seconds function: run in a subshell, kill it at the budget, replay its result lines
+    local s p n=0 st sub msg; s=$(date +%s.%N)
+    ( "$3" ) > "/tmp/vnf.$1" 2>/dev/null & p=$!
+    while kill -0 $p 2>/dev/null && [ $n -lt $(( $2 * 10 )) ]; do sleep 0.1; n=$((n + 1)); done
+    if kill -0 $p 2>/dev/null; then kill $p 2>/dev/null; fail "$1" "step did not finish in $2 s"; fi
+    while read -r st sub msg; do case $st in passed) pass "$sub" "$msg";; failed) fail "$sub" "$msg";;
+        skipped) skip "$sub" "$msg";; info) info "$sub" "$msg";; esac; done < "/tmp/vnf.$1"
+    info time "$1 $(printf '%.1f' "$(echo "$(date +%s.%N) - $s" | bc)") s"; }
+mbps_read() { dd if="$1" of=/dev/null bs=4M count=$2 iflag=direct 2>&1 | awk '/copied/ {print int($(NF-1) * ($NF == "GB/s" ? 1000 : 1))}'; }
+
+t_identity() {
+    [ "$SER" != unknown ] && pass id "SoC serial $SER" || fail id "no serial in the device tree"
+    local cid; cid=$(cat /sys/bus/mmc/devices/mmc*:0001/cid 2>/dev/null | head -1); [ -n "$cid" ] && info id "eMMC CID $cid"
+    local e; e=$(for n in /sys/class/net/*; do [ "$(basename "$(readlink "$n/device/driver" 2>/dev/null)")" = r8169 ] && cat "$n/address"; done)
+    [ -n "$e" ] && info id "LAN MAC $e" || fail id "no RTL8125BG MAC"; }
+t_power() {
+    for n in vdd_cpu_big0_s0 vdd_cpu_big1_s0 vdd_cpu_lit_s0 vdd_npu_s0 vdd_gpu_s0 vdd_log_s0 vcc_3v3_s3 vcc_1v8_s3 vcc3v3_ai vcc3v3_nvme; do
+        set -- $(reg_uv $n); [ "$1" != missing ] && pass power "$n $2 uV" || fail power "$n missing"; done; }
+t_dram() {
+    local g; g=$(awk '/MemTotal/ {print int($2/1048576 + 0.5)}' /proc/meminfo)
+    case $g in 4|8|16|32) pass dram "$g GiB";; *) fail dram "$g GiB is not a full configuration";; esac
+    memtester 256M 1 >/tmp/memtester.log 2>&1 && pass dram "memtester 256M x1" || fail dram "memtester errors"; }
+t_storage() {
+    local d; d=/dev/$(basename "$(ls -d /sys/bus/mmc/devices/mmc*:0001/block/mmcblk? | head -1)")
+    local r; r=$(mbps_read "$d" 32); [ "${r:-0}" -ge 150 ] && pass emmc "read $r MB/s" || fail emmc "read ${r:-?} MB/s, want >= 150"
+    [ -e /dev/mtd0 ] && dd if=/dev/mtd0 of=/dev/null bs=64k count=16 2>/dev/null && pass nor "U601 readable" || fail nor "U601 not readable"
+    local sd; sd=$(findmnt -n -o SOURCE /); pass sd "booted from $sd (J601)"; }
+t_pcie() {
+    local p name base sp w dev
+    for p in $PCIE_PORTS; do IFS=: read -r name base sp w <<<"$p"; dev=$(pcie_dev_on "$base")
+        [ -z "$dev" ] && { fail pcie "$name: no endpoint"; continue; }
+        set -- $(pci_link "$dev"); [ "$1" = "$sp" ] && [ "${!#}" = "$w" ] && pass pcie "$name $1 GT/s x${!#}" || fail pcie "$name $1 GT/s x${!#}, want $sp x$w"; done
+    local nv; nv=$(ls /dev/nvme0n1 2>/dev/null); [ -n "$nv" ] && { local r; r=$(mbps_read $nv 128)
+        [ "${r:-0}" -ge 1400 ] && pass nvme "golden SSD read $r MB/s" || fail nvme "golden SSD read ${r:-?} MB/s, want >= 1400"; } || fail nvme "no /dev/nvme0n1"; }
+t_eth() {
+    [ -n "$SERVER" ] || { skip eth "no --server"; return; }
+    local d b; for d in "" -R; do
+        b=$(iperf3 -c "$SERVER" -t 4 $d -J 2>/dev/null | python3 -c 'import json,sys; print(int(json.load(sys.stdin)["end"]["sum_received"]["bits_per_second"]/1e6))' 2>/dev/null)
+        [ "${b:-0}" -ge 2200 ] && pass eth "iperf3 ${d:-tx} $b Mbit/s" || fail eth "iperf3 ${d:-tx} ${b:-?} Mbit/s, want >= 2200"; done
+    iw dev 2>/dev/null | grep -q Interface && pass wifi "AX210 interface up" || fail wifi "no Wi-Fi interface"; }
+t_usb() {
+    local ss hs; ss=$(for d in /sys/bus/usb/devices/*; do [ "$(cat $d/bDeviceClass 2>/dev/null)" = 00 ] && [ "$(cat $d/speed 2>/dev/null)" -ge 5000 ] 2>/dev/null && echo; done | wc -l)
+    hs=$(for d in /sys/bus/usb/devices/*-*; do [ "$(cat $d/bDeviceClass 2>/dev/null)" = 00 ] && [ "$(cat $d/speed 2>/dev/null)" = 480 ] && echo; done | wc -l)
+    [ "$ss" -ge 3 ] && pass usb "$ss SuperSpeed sticks (J901 x2, J900)" || fail usb "$ss SuperSpeed sticks, want 3"
+    [ "$hs" -ge 2 ] && pass usb "$hs high-speed sticks (J902 x2 via U903)" || fail usb "$hs high-speed sticks, want 2"
+    for b in /sys/block/sd?; do local r; r=$(mbps_read /dev/$(basename $b) 8); info usb "$(basename $b) read ${r:-?} MB/s"; done; }
+t_av() {
+    local c; c=$(ls -d /sys/class/drm/card*-HDMI-A-1 2>/dev/null | head -1)
+    [ -n "$c" ] && [ "$(cat $c/status)" = connected ] && [ "$(stat -c %s $c/edid)" -ge 128 ] && pass hdmi "EDID emulator read" || fail hdmi "no EDID on J1000"
+    # 1 kHz tone out of the headphone path, back into the mic path through the TRRS loop-back plug
+    local card; card=$(aplay -l | awk -F'[ :]' '/ES8388|es8388/ {print $2; exit}')
+    [ -z "$card" ] && { fail audio "no ES8388 card"; return; }
+    python3 -c 'import math,struct,sys; sys.stdout.buffer.write(b"".join(struct.pack("<hh",int(8000*math.sin(2*math.pi*1000*i/48000)),0) for i in range(96000)))' > /tmp/tone.raw
+    arecord -D plughw:$card,0 -f S16_LE -r 48000 -c 2 -d 2 /tmp/rec.raw 2>/dev/null & local ap=$!
+    sleep 0.2; aplay -D plughw:$card,0 -f S16_LE -r 48000 -c 2 /tmp/tone.raw 2>/dev/null; wait $ap
+    local rms; rms=$(python3 -c 'import struct,math; d=open("/tmp/rec.raw","rb").read()[19200:]; s=struct.unpack("<%dh"%(len(d)//2),d); print(int(math.sqrt(sum(x*x for x in s[::2])/max(1,len(s)//2))))')
+    [ "${rms:-0}" -ge 300 ] && pass audio "loop-back RMS $rms" || fail audio "loop-back RMS ${rms:-0}, want >= 300 [CONFIRM limit at EVT]"; }
+t_header() {
+    stty -F /dev/ttyS6 115200 raw -echo 2>/dev/null; timeout 2 cat /dev/ttyS6 >/tmp/u6 & local rp=$!; sleep 0.2
+    printf 'vayu-neo-uart6\n' >/dev/ttyS6; wait $rp; grep -q vayu-neo-uart6 /tmp/u6 && pass header "UART6 loop-back pins 8-10" || fail header "UART6 loop-back"
+    local spi; spi=$(ls /dev/spidev0.0 2>/dev/null); [ -n "$spi" ] && [ "$(printf VAYU-NEO | spi-pipe -d $spi -s 1000000 2>/dev/null)" = VAYU-NEO ] \
+        && pass header "SPI0 loop-back pins 19-21" || fail header "SPI0 loop-back"
+    for b in 2 8; do i2cdetect -y $b 0x50 0x50 2>/dev/null | grep -q ' 50' && pass header "I2C$b fixture EEPROM 0x50" || fail header "I2C$b fixture EEPROM 0x50"; done
+    for b in 4 5 7; do i2cdetect -y $b 0x50 0x50 2>/dev/null | grep -q ' 50' && pass csi "I2C$b fixture EEPROM 0x50 (FPC adapter)" || fail csi "I2C$b no ACK at 0x50"; done; }
+t_misc() {
+    hwclock -w && sleep 1.1 && hwclock -r >/dev/null && pass rtc "PCF8563 write and read" || fail rtc "PCF8563"
+    local fan; for h in /sys/class/hwmon/hwmon*; do case $(cat $h/name) in pwmfan|pwm_fan) fan=$h;; esac; done
+    [ -n "${fan:-}" ] && { echo 255 > $fan/pwm1; sleep 2; local r; r=$(cat $fan/fan1_input 2>/dev/null)
+        [ "${r:-0}" -gt 1000 ] && pass fan "J1202 $r rpm at full PWM" || fail fan "J1202 ${r:-0} rpm"; } || fail fan "pwm-fan missing"; }
+t_operator() {
+    [ $OPERATOR = 1 ] || { skip keys "--no-operator"; return; }
+    local ev; ev=$(grep -l adc-keys /sys/class/input/event*/device/name | head -1 | sed 's#/sys/class/input/\(event[0-9]*\)/.*#/dev/input/\1#')
+    echo "         press RECOVERY (SW1200) now" >/dev/tty; timeout 10 evtest "$ev" 2>/dev/null | grep -q 'KEY_VENDOR), value 1' && pass keys "SW1200 seen" || fail keys "SW1200 not seen in 10 s"; }
+
+info factory "Vayu Neo factory test, serial $SER, kernel $(uname -r)"
+step identity 5 t_identity; step power 5 t_power; step dram 45 t_dram; step storage 10 t_storage
+step pcie 10 t_pcie; step eth 15 t_eth; step usb 15 t_usb; step av 8 t_av; step header 8 t_header
+step misc 6 t_misc; step operator 12 t_operator
+el=$(printf '%.0f' "$(echo "$(date +%s.%N) - $T0" | bc)")
+[ "$el" -le 180 ] && pass time "total $el s (limit 180)" || fail time "total $el s exceeds 180"
+json_out "$OUTJ" "$SER" factory
+[ -n "$SERVER" ] && curl -s -m 5 -F "file=@$OUTJ" "http://$SERVER:8080/upload" >/dev/null && info factory "result uploaded"
+echo; [ $NFAIL = 0 ] && info result "PASS  $NPASS checks, $el s" || info result "FAIL  $NFAIL of $((NPASS + NFAIL)) checks failed"
+exit $(( NFAIL > 0 ))

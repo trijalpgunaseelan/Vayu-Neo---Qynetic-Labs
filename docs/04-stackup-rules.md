@@ -98,7 +98,7 @@ warning  drc  silk_over_copper: 199
 warning  drc  silk_overlap: 199
 ```
 
-This is the expected state before placement, not a pass. Schematic parity is 0, so the board matches the schematic. The 499 unconnected items are the ratsnest. The one error is inside the stock USB-C footprint (J900: an NPTH peg counts as board edge next to pad A12); the remedy is a DRC exclusion with a note, or a Qynetic copy of the footprint, decided at placement. Silk warnings come from staged parts sitting on top of each other's text.
+This is the expected state before placement, not a pass. Correction, 14 December 2026: the first run of this check did not pass `--schematic-parity`, so its "0 parity" proved nothing. Run with parity on, it found 22 footprint-flag mismatches (DNP, exclude-from-BOM). They are fixed in the generators, and the output above is the re-run with parity on (`07-layout-status.md` section 2). The 499 unconnected items are the ratsnest. The one error is inside the stock USB-C footprint (J900: an NPTH peg counts as board edge next to pad A12); the remedy is a DRC exclusion with a note, or a Qynetic copy of the footprint, decided at placement. Silk warnings come from staged parts sitting on top of each other's text.
 
 ## 6. JLC request
 

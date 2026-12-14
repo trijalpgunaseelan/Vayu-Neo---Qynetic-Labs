@@ -14,4 +14,11 @@ Every check result is saved here as JSON by the tool that produced it. A stage i
 | `stage3-erc-selftest.json` | `tools/erc_selftest.py` | 3 | ERC caught each injected fault, so the clean result above is real |
 | `stage4-impedance.json` | `tools/zsolve.py` | 4 | every impedance target solved within 3 % at a width JLC can build (≥ 0.089 mm) on the proposed stack |
 | `stage4-netclass-check.json` | `tools/check_netclasses.py` | 4 | every differential net is in a controlled class; every pattern matches a net |
-| `stage5-drc-staging.json` | KiCad 9.0.3 `kicad-cli pcb drc` | 5 | baseline only: rules load, schematic parity 0. Not a pass (parts unplaced, nothing routed) |
+| `stage5-drc-staging.json` | KiCad 9.0.3 `kicad-cli pcb drc --schematic-parity` | 5 | baseline only: rules and net classes load, schematic parity 0 (checked). Not a pass (parts unplaced, nothing routed) |
+| `stage5-area-budget.json` | `tools/area_check.py` | 5 | information: courtyard area of every footprint against the outline (68 % of two sides) |
+| `stage6-ddrcheck-staging.json` | `tools/ddrcheck_kicad.py` | 6 | LPDDR5 length groups measured against `tools/data/rk3588_lpddr5_rules.json`. Today: 272 checks, nothing routed, every limit null (blocked) |
+| `stage8-gate-drc.json`, `stage8-gate-ddrcheck.json` | `tools/fab_package.sh --gate` | 8 | the fab gate's own DRC and ddrcheck runs. Today the gate refuses |
+| `stage9-dts-compile.json` | `tools/build_dts.sh` | 9 | board DT compiles with cpp + dtc 1.7.2 against Linux v7.2.11 and U-Boot v2026.10 `dts/upstream`, with no warning beyond those of the ROCK 5B reference |
+| `stage9-kconfig-check.json` | `tools/check_kconfig.py` | 9 | every symbol in `firmware/linux/vayu-neo.config` exists in Linux v7.2.11 |
+| `stage9-uboot-build.json` | `firmware/build.sh uboot` | 9 | U-Boot v2026.10 with the rkbin LPDDR5 TPL and BL31 builds with 0 errors; hashes of the loaders and blobs |
+| `stage9-kernel-build.json` | `firmware/build.sh kernel` | 9 | kernel and modules build; no fragment symbol lost in olddefconfig; `dtbs_check` messages listed |

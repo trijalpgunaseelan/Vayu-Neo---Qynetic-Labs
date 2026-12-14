@@ -105,10 +105,11 @@ def main():
     libs = fp_lib_dirs()
     comps = []
     for c in find(find(root, "components")[0], "comp"):
-        comps.append((field(c, "ref"), field(c, "value"), field(c, "footprint")))
+        props = {field(pr, "name") for pr in find(c, "property")}
+        comps.append((field(c, "ref"), field(c, "value"), field(c, "footprint"), "dnp" in props, "exclude_from_bom" in props))
     comps.sort(key=lambda r: (re.sub(r"\d", "", r[0]), int(re.sub(r"\D", "", r[0]) or 0)))
     x, y, rowh, missing = 0.0, H + 10.0, 0.0, []
-    for ref, val, fpid in comps:
+    for ref, val, fpid, dnp, no_bom in comps:
         lib, name = fpid.split(":")
         fp = pcbnew.FootprintLoad(str(libs[lib]), name)
         if fp is None:
@@ -117,6 +118,8 @@ def main():
         fp.SetReference(ref)
         fp.SetValue(val)
         fp.SetFPIDAsString(fpid)
+        fp.SetDNP(dnp)                    # footprint attributes follow the schematic symbol (schematic parity)
+        fp.SetExcludedFromBOM(no_bom)
         for pad in fp.Pads():
             net = pad_net.get((ref, pad.GetNumber()))
             if net:
@@ -145,6 +148,8 @@ def main():
     ds.m_MicroViasMinSize = mm(0.2)
     ds.m_MicroViasMinDrill = mm(0.1)
     board.Save(str(OUT))
+    import gen_neo  # the save above rewrote the project file with the Default net class only
+    gen_neo.apply_netclasses()
     print(f"{'passed' if not missing else 'failed'}  pcb  {len(comps) - len(missing)} footprints staged below a "
           f"{W:g} x {H:g} mm outline, {len(nets)} nets, stack {total:.3f} mm, {len(missing)} missing")
     for m in missing[:10]:

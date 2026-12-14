@@ -90,8 +90,8 @@ Generated from the exported netlist. Generic R, C, L, ferrites, diodes and FETs 
 - BOM: `hardware/bom/vayu-neo-bom.csv`, written by `tools/bom.py` from the netlist.
 
 ```
-info  bom  185 lines, 1010 placed parts, 6 DNP, 55 lines with a selected MPN
-warning  bom  130 lines need an MPN or value CONFIRM; prices CONFIRM on every line (OI-SRC-06)
+info  bom  173 lines, 994 placed parts, 6 DNP, 16 not in BOM (test points, mounting holes), 55 lines with a selected MPN
+warning  bom  118 lines need an MPN or value CONFIRM; prices CONFIRM on every line (OI-SRC-06)
 ```
 
 - LCSC, Mouser and the vendor datasheet hosts (ti.com, diodes.com, everest-semi.com, rock-chips.com, radxa.com) returned 403 through the build machine's proxy. Alternates, distributor numbers and Rs. prices at 1K and 10K therefore stay CONFIRM. The fix is in OI-SRC-06: allow those hosts, or export the LCSC/Mouser carts and drop the CSVs into `tools/data/`.

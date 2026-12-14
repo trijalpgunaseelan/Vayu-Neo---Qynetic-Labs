@@ -1,0 +1,12 @@
+[Unit]
+Description=Grow root filesystem to fill the SD card (first boot)
+After=local-fs.target
+ConditionPathExists=!/etc/vayu-growroot.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vayu-growroot
+ExecStartPost=/usr/bin/touch /etc/vayu-growroot.done
+
+[Install]
+WantedBy=multi-user.target

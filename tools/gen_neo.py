@@ -103,9 +103,8 @@ NETCLASSES = [  # Stage 4 widths from tools/zsolve.py on the proposed stack (doc
 ]
 
 
-def gen_project(rid):
-    """Write net classes in KiCad 9 form (project meta 3, net_settings meta 4, class priority). Merge into an
-    existing project file so the board settings pcbnew keeps there (design rules, stack-up) survive."""
+def net_settings():
+    """Net classes in KiCad 9 form (net_settings meta 4, class priority)."""
     classes, patterns = [], []
     for i, (n, cl, tw, dw, dg, pats) in enumerate(NETCLASSES):
         classes.append({"name": n, "priority": 2147483647 if n == "Default" else i, "clearance": cl,
@@ -115,12 +114,27 @@ def gen_project(rid):
                         "line_style": 0, "pcb_color": "rgba(0, 0, 0, 0.000)",
                         "schematic_color": "rgba(0, 0, 0, 0.000)"})
         patterns += [{"netclass": n, "pattern": p} for p in pats]
+    return {"classes": classes, "meta": {"version": 4}, "net_colors": None,
+            "netclass_assignments": None, "netclass_patterns": patterns}
+
+
+def apply_netclasses(path=None):
+    """Re-apply the net classes to the project file only. gen_pcb.py calls this after pcbnew saves the board,
+    because that save rewrites the project file with the Default class alone."""
+    path = path or OUT / f"{PROJECT}.kicad_pro"
+    proj = json.loads(path.read_text())
+    proj["net_settings"] = net_settings()
+    path.write_text(json.dumps(proj, indent=2) + "\n")
+
+
+def gen_project(rid):
+    """Write the project file in KiCad 9 form (project meta 3). Merge into an existing project file so the
+    board settings pcbnew keeps there (design rules, stack-up) survive."""
     path = OUT / f"{PROJECT}.kicad_pro"
     proj = json.loads(path.read_text()) if path.exists() else {}
     proj.setdefault("meta", {})["filename"] = f"{PROJECT}.kicad_pro"
     proj["meta"]["version"] = max(3, proj["meta"].get("version", 3))
-    proj["net_settings"] = {"classes": classes, "meta": {"version": 4}, "net_colors": None,
-                            "netclass_assignments": None, "netclass_patterns": patterns}
+    proj["net_settings"] = net_settings()
     proj.setdefault("schematic", {"legacy_lib_dir": "", "legacy_lib_list": [], "meta": {"version": 1}})
     proj.setdefault("erc", {"meta": {"version": 0}, "pin_map": [], "rule_severities": {}})
     proj["sheets"] = [[rid, ""]]

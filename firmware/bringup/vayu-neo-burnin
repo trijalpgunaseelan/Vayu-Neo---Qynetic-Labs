@@ -1,0 +1,64 @@
+#!/bin/bash
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Qynetic Labs Private Limited
+# Vayu Neo 72 h burn-in (docs/05-bringup-validation.md section 7). Runs CPU and memory load
+# with stress-ng, a verifying fio job on the NVMe and eMMC, and iperf3 to a server if given; samples every
+# 60 s and fails on any of: SoC >= 95 C, a thermal-throttle event, a stress-ng verify error, an fio verify
+# error, a PCIe AER, mmc CRC/timeout, a kernel oops/panic/MCE line, a link drop, a reboot (checked by uptime).
+#   sudo vayu-neo-burnin [--hours 72] [--server 10.0.0.1] [--outdir /var/log]
+# Writes <outdir>/vayu-neo-burnin-<serial>-<date>.csv (samples) and .json (verdict).
+set -u
+. "$(dirname "$(readlink -f "$0")")/lib-vayu-neo.sh" 2>/dev/null || . /usr/local/lib/vayu-neo/lib-vayu-neo.sh
+HOURS=72; SERVER=""; OUTDIR=/var/log
+while [ $# -gt 0 ]; do case $1 in --hours) HOURS=$2; shift ;; --server) SERVER=$2; shift ;; --outdir) OUTDIR=$2; shift ;;
+    -h|--help) sed -n '4,10p' "$0"; exit 0 ;; *) echo "failed  args  unknown option $1"; exit 2 ;; esac; shift; done
+[ "$(id -u)" = 0 ] || { echo "failed  args  run as root"; exit 2; }
+SER=$(board_serial); BASE=$OUTDIR/vayu-neo-burnin-$SER-$(date +%Y%m%d-%H%M%S)
+SECS=$(( HOURS * 3600 )); BOOT_ID=$(cat /proc/sys/kernel/random/boot_id)
+dmesg -C 2>/dev/null; PIDS=()
+cleanup() { kill "${PIDS[@]}" 2>/dev/null; wait 2>/dev/null; }
+trap cleanup EXIT
+
+memfree=$(awk '/MemAvailable/ {print int($2 * 0.70 / 1024)}' /proc/meminfo)   # 70 % of free memory, MiB
+stress-ng --cpu 8 --cpu-method matrixprod --vm 2 --vm-bytes "${memfree}M" --vm-method all --verify \
+    -t "${SECS}s" --metrics-brief --log-file "$BASE.stress.log" >/dev/null 2>&1 & PIDS+=($!); SP=$!
+for dev in /dev/nvme0n1 $(ls /dev/mmcblk?boot0 2>/dev/null | sed 's/boot0//' | head -1); do
+    [ -b "$dev" ] || continue
+    # verify-on-write against a 2 GiB file on a scratch partition is safer; on a bare test disk use the raw device
+    fio --name=burn-$(basename "$dev") --filename="${BURN_FILE_DIR:-/var/tmp}/burn-$(basename "$dev").bin" --size=2G \
+        --rw=randrw --bs=128k --ioengine=libaio --iodepth=8 --direct=1 --verify=crc32c --do_verify=1 \
+        --time_based --runtime="$SECS" --output="$BASE.fio-$(basename "$dev").log" >/dev/null 2>&1 & PIDS+=($!)
+done
+[ -n "$SERVER" ] && { iperf3 -c "$SERVER" -t "$SECS" -b 1G --bidir >"$BASE.iperf.log" 2>&1 & PIDS+=($!); }
+
+echo "time_s,soc_c,cpu0_mhz,cpu4_mhz,fan_rpm,eth_speed,throttle_events" > "$BASE.csv"
+fan=""; for h in /sys/class/hwmon/hwmon*; do case $(cat "$h/name" 2>/dev/null) in pwmfan|pwm_fan) fan=$h;; esac; done
+eth=$(for n in /sys/class/net/*; do [ "$(basename "$(readlink "$n/device/driver" 2>/dev/null)")" = r8169 ] && basename "$n"; done | head -1)
+tmax=0; start=$(date +%s); reasons=()
+info burnin "start $(date -Is), $HOURS h, serial $SER, log $BASE.csv"
+while :; do
+    now=$(( $(date +%s) - start )); [ $now -ge $SECS ] && break
+    t=$(soc_temp); [ $t -gt $tmax ] && tmax=$t
+    f0=$(( $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 2>/dev/null || echo 0) / 1000 ))
+    f4=$(( $(cat /sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq 2>/dev/null || echo 0) / 1000 ))
+    rpm=$( [ -n "$fan" ] && cat "$fan/fan1_input" 2>/dev/null || echo 0 )
+    es=$( [ -n "$eth" ] && cat /sys/class/net/$eth/speed 2>/dev/null || echo 0 )
+    thr=$(dmesg | grep -ciE 'thermal.*(critical|throttl)')
+    echo "$now,$t,$f0,$f4,$rpm,$es,$thr" >> "$BASE.csv"
+    [ $t -ge 95 ] && reasons+=("SoC ${t} C at ${now} s")
+    [ "$thr" -gt 0 ] && reasons+=("thermal throttle at ${now} s")
+    [ -n "$eth" ] && [ "$es" != 2500 ] && reasons+=("2.5GbE link ${es} at ${now} s")
+    dmesg | grep -qiE 'AER:|mmc[0-9].*(crc|timeout)|Oops|Internal error|Kernel panic|SError|EDAC|nvme.*(timeout|reset)' \
+        && reasons+=("kernel error at ${now} s: $(dmesg | grep -iE 'AER:|mmc[0-9].*(crc|timeout)|Oops|Internal error|Kernel panic|SError|EDAC|nvme.*(timeout|reset)' | tail -1)")
+    kill -0 $SP 2>/dev/null || { reasons+=("stress-ng ended early at ${now} s"); break; }
+    [ ${#reasons[@]} -gt 0 ] && break
+    sleep 60
+done
+[ "$(cat /proc/sys/kernel/random/boot_id)" = "$BOOT_ID" ] || reasons+=("board rebooted")
+wait $SP; rc=$?; [ ${#reasons[@]} = 0 ] && [ $rc != 0 ] && reasons+=("stress-ng exit $rc (verify error?)")
+for l in "$BASE".fio-*.log; do [ -f "$l" ] && grep -qiE 'verify.*(fail|bad)|err=[1-9]' "$l" && reasons+=("fio verify error in $l"); done
+info burnin "max SoC ${tmax} C, $(( $(wc -l < "$BASE.csv") - 1 )) samples"
+if [ ${#reasons[@]} = 0 ]; then pass burnin "$HOURS h, no errors, max SoC ${tmax} C"
+else for r in "${reasons[@]}"; do fail burnin "$r"; done; fi
+json_out "$BASE.json" "$SER" "burnin-${HOURS}h"
+exit $NFAIL

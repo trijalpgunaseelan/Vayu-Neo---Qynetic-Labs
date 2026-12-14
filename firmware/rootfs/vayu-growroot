@@ -1,0 +1,11 @@
+#!/bin/sh
+# Grow the root partition and filesystem to fill the microSD card (runs once).
+set -e
+ROOT=$(findmnt -n -o SOURCE /)
+DISK=/dev/$(lsblk -no PKNAME "$ROOT")
+PART=$(echo "$ROOT" | grep -o '[0-9]*$')
+sgdisk -e "$DISK" || true
+echo ",+" | sfdisk --no-reread -N "$PART" "$DISK" || true
+partx -u "$DISK" || true
+resize2fs "$ROOT"
+systemctl disable vayu-growroot.service

@@ -1,0 +1,109 @@
+#!/bin/bash
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Qynetic Labs Private Limited
+# Vayu Neo on-board self-test for EVT/DVT bring-up (docs/05-bringup-validation.md sections 4 and 5).
+# Every check that needs no extra hardware runs by default; the rest run when asked.
+#   sudo vayu-neo-selftest                     # quick pass, about 1 min
+#   sudo vayu-neo-selftest --iperf 10.0.0.1    # + iperf3 both directions on the 2.5GbE port
+#   sudo vayu-neo-selftest --interactive       # + key presses, LED and audio questions
+# Log: /var/log/vayu-neo-selftest-<date>.log and .json. Exit code = number of failures.
+set -u
+. "$(dirname "$(readlink -f "$0")")/lib-vayu-neo.sh" 2>/dev/null || . /usr/local/lib/vayu-neo/lib-vayu-neo.sh
+IPERF=""; INTERACTIVE=0
+while [ $# -gt 0 ]; do case $1 in
+    --iperf) IPERF=$2; shift ;; --interactive) INTERACTIVE=1 ;;
+    -h|--help) sed -n '4,9p' "$0"; exit 0 ;; *) echo "failed  args  unknown option $1"; exit 2 ;; esac; shift; done
+[ "$(id -u)" = 0 ] || { echo "failed  args  run as root"; exit 2; }
+STAMP=$(date +%Y%m%d-%H%M%S); LOG=/var/log/vayu-neo-selftest-$STAMP.log
+exec > >(tee "$LOG") 2>&1
+yesno() { local a; read -r -p "         $* [y/n] " a </dev/tty; [ "$a" = y ]; }
+info board "Vayu Neo self-test, kernel $(uname -r), serial $(board_serial)"
+
+# --- boot
+m=$(tr -d '\0' </proc/device-tree/model 2>/dev/null)
+[ "$m" = "Qynetic Labs Vayu Neo" ] && pass boot "model $m" || fail boot "model '$m'"
+mem=$(awk '/MemTotal/ {print int($2/1048576 + 0.5)}' /proc/meminfo)
+info dram "${mem} GiB visible"
+case $mem in 4|8|16|32) pass dram "${mem} GiB is a full 2-package configuration";; *) fail dram "${mem} GiB: a channel or rank did not train (check the DDR banner on J904)";; esac
+nf=$(systemctl --failed --no-legend --plain 2>/dev/null | grep -c .)
+[ "$nf" = 0 ] && pass boot "0 failed systemd units" || fail boot "$nf failed units"
+
+# --- power tree (rail names from rk3588-vayu-neo.dts)
+for spec in vdd_cpu_big0_s0: vdd_cpu_big1_s0: vdd_cpu_lit_s0: vdd_npu_s0: vdd_gpu_s0: vdd_log_s0: \
+            vcc_3v3_s3:3300000 vcc_1v8_s3:1800000 vcca_1v8_s0:1800000 vdd_0v75_s0:750000 vdda_0v85_s0:850000; do
+    n=${spec%%:*}; want=${spec#*:}; set -- $(reg_uv "$n")
+    if [ "$1" = missing ]; then fail power "$n not registered (RK806 on SPI2 or RK860 on I2C0/1 did not probe)"
+    elif [ -n "$want" ] && [ $(( ($2 - want) * 50 / want )) -ne 0 ]; then fail power "$n at $2 uV, want $want"
+    else pass power "$n $1 $2 uV"; fi
+done
+for spec in vcc3v3_ai vcc3v3_nvme vcc3v3_sd vcc5v0_host; do set -- $(reg_uv "$spec")
+    [ "$1" != missing ] && pass power "$spec registered ($1)" || fail power "$spec missing"; done
+
+# --- CPU, thermal, fan
+for c in 0 4 6; do f=$(cat /sys/devices/system/cpu/cpu$c/cpufreq/cpuinfo_max_freq 2>/dev/null || echo 0)
+    [ "$f" -gt 0 ] && pass cpu "cpu$c max $((f / 1000)) MHz" || fail cpu "cpu$c has no cpufreq (supply not probed)"; done
+t=$(soc_temp); [ "$t" -ge 15 ] && [ "$t" -le 65 ] && pass thermal "SoC ${t} C at idle" || fail thermal "SoC ${t} C at idle"
+fan=""; for h in /sys/class/hwmon/hwmon*; do case $(cat "$h/name" 2>/dev/null) in pwmfan|pwm_fan) fan=$h;; esac; done
+[ -n "$fan" ] && pass fan "pwm-fan at $fan, $(cat "$fan/fan1_input" 2>/dev/null || echo n/a) rpm" || fail fan "pwm-fan not probed (PWM8 m0, J1202)"
+
+# --- storage
+emmc=$(ls -d /sys/bus/mmc/devices/mmc*:0001 2>/dev/null | while read -r d; do [ "$(cat "$d/type")" = MMC ] && echo "$d"; done | head -1)
+[ -n "$emmc" ] && pass emmc "U600 $(cat "$emmc/name") $(( $(cat "$emmc"/block/*/size) / 2097152 )) GiB" || fail emmc "no eMMC on sdhci"
+ios=$(cat /sys/kernel/debug/mmc0/ios 2>/dev/null | awk -F': *' '/timing spec/ {print $2}')
+[ -n "$ios" ] && { echo "$ios" | grep -qi 'hs400' && pass emmc "timing $ios" || fail emmc "timing $ios, want HS400"; }
+grep -q jedec,spi-nor /proc/device-tree/*/flash@0/compatible 2>/dev/null; [ -e /dev/mtd0 ] \
+    && pass nor "U601 SPI NOR /dev/mtd0 $(( $(cat /sys/class/mtd/mtd0/size) >> 20 )) MiB" || fail nor "no /dev/mtd0 (SFC m2, J600 NOR_BOOT_DISABLE fitted?)"
+sd=$(ls -d /sys/bus/mmc/devices/mmc*:* 2>/dev/null | while read -r d; do [ "$(cat "$d/type")" = SD ] && echo "$d"; done | head -1)
+[ -n "$sd" ] && pass sd "J601 card $(cat "$sd/name")" || info sd "no microSD card in J601"
+
+# --- PCIe: link speed and width per controller
+for p in $PCIE_PORTS; do IFS=: read -r name base sp w <<<"$p"
+    dev=$(pcie_dev_on "$base")
+    if [ -z "$dev" ]; then
+        case $name in ai|nvme) info pcie "$name: no card fitted";; *) fail pcie "$name: no endpoint behind ${base}.pcie";; esac; continue; fi
+    set -- $(pci_link "$dev"); got_sp=$1; got_w=${!#}
+    [ "$got_sp" = "$sp" ] && [ "$got_w" = "$w" ] && pass pcie "$name $(basename "$dev") at $got_sp GT/s x$got_w" \
+        || fail pcie "$name at ${got_sp:-?} GT/s x${got_w:-?}, want $sp GT/s x$w"
+done
+dmesg | grep -qiE 'AER:.*(Corrected|Uncorrected)' && fail pcie "AER errors in dmesg" || pass pcie "no AER errors"
+
+# --- Ethernet and Wi-Fi
+eth=$(for n in /sys/class/net/*; do [ "$(basename "$(readlink "$n/device/driver" 2>/dev/null)")" = r8169 ] && basename "$n"; done | head -1)
+if [ -z "$eth" ]; then fail eth "no RTL8125BG interface (U800, LAN_PERST_N GPIO3_D1)"
+else s=$(cat /sys/class/net/$eth/speed 2>/dev/null)
+    [ "$s" = 2500 ] && pass eth "$eth link 2500 Mb/s" || fail eth "$eth link ${s:-down}, want 2500 (2.5G partner and cable?)"
+    if [ -n "$IPERF" ] && have iperf3; then for d in "" -R; do
+        b=$(iperf3 -c "$IPERF" -t 10 $d -J 2>/dev/null | python3 -c 'import json,sys; print(int(json.load(sys.stdin)["end"]["sum_received"]["bits_per_second"]/1e6))' 2>/dev/null)
+        [ "${b:-0}" -ge 2200 ] && pass eth "iperf3 ${d:-tx} ${b} Mbit/s" || fail eth "iperf3 ${d:-tx} ${b:-?} Mbit/s, want >= 2200"; done; fi
+fi
+wl=$(ls /sys/class/net | grep -m1 '^wl')
+[ -n "$wl" ] && pass wifi "$wl present ($(basename "$(readlink /sys/class/net/$wl/device/driver)"))" || info wifi "no Wi-Fi card in J801"
+
+# --- USB
+have lsusb && { lsusb -t | grep -q '5000M' && pass usb "a SuperSpeed device is enumerated" || info usb "no SuperSpeed device plugged in"
+    lsusb -d 0424:2514 >/dev/null && pass usb "U903 USB2514B hub enumerated" || fail usb "USB2514B hub missing (U903, Y903, HUB_RST_N)"; }
+[ -n "$(ls /sys/class/typec 2>/dev/null)" ] && pass usb "Type-C port class present (FUSB302 U900)" || fail usb "no typec port (FUSB302 on I2C1 0x22)"
+[ -n "$(ls /sys/class/udc 2>/dev/null)" ] && pass usb "J900 device controller present" || fail usb "no UDC for J900"
+
+# --- display and audio
+con=$(ls -d /sys/class/drm/card*-HDMI-A-1 2>/dev/null | head -1)
+if [ -z "$con" ]; then fail hdmi "no HDMI-A-1 connector (VOP2 / HDMI QP probe)"
+elif [ "$(cat "$con/status")" = connected ]; then pass hdmi "J1000 connected, EDID $(stat -c %s "$con/edid") bytes"
+    grep -q '^3840x2160' "$con/modes" && info hdmi "sink offers 3840x2160"
+else info hdmi "no monitor on J1000"; fi
+have aplay && { aplay -l | grep -qi es8388 && pass audio "ES8388 card present (U1100)" || fail audio "no ES8388 card (I2C3 0x10, I2S0)"; }
+
+# --- RTC, keys, LEDs, header buses
+[ -e /dev/rtc0 ] && hwclock -r >/dev/null 2>&1 && pass rtc "U1201 PCF8563 readable" || fail rtc "RTC not readable (I2C1 0x51)"
+grep -qi adc-keys /sys/class/input/input*/name && pass keys "recovery key SW1200 registered (adc-keys)" || fail keys "adc-keys not probed"
+for b in /dev/i2c-2 /dev/i2c-8 /dev/ttyS6; do [ -e $b ] && pass header "$b present" || fail header "$b missing"; done
+ls /dev/spidev0.* >/dev/null 2>&1 && pass header "spidev0 present" || info header "spidev0 needs a spidev overlay"
+if [ "$INTERACTIVE" = 1 ]; then
+    yesno "Is D12003 (green PWR) on and D12004 (blue STATUS) blinking?" && pass led "D12003 / D12004" || fail led "D12003 / D12004"
+    if have speaker-test; then speaker-test -D default -c 2 -t wav -l 1 >/dev/null 2>&1
+        yesno "Did the headset on J1100 say 'front left, front right'?" && pass audio "J1100 playback heard" || fail audio "J1100 playback"; fi
+fi
+
+json_out "${LOG%.log}.json" "$(board_serial)" selftest
+echo; info summary "$NPASS passed, $NFAIL failed, $NSKIP skipped, log $LOG"
+exit $NFAIL
