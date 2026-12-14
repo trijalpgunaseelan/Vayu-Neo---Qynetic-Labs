@@ -1,0 +1,99 @@
+# Vayu Neo — Open items (Rev A0)
+
+Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 to C-06 approved; Rockchip documents on their way). Owner is who must answer. A stage gate can't close while one of its blockers is open.
+
+## Blocking sign-off (Stages 1 to 3, and placement)
+
+| ID | Item | Owner | Blocks | Status |
+|---|---|---|---|---|
+| OI-SRC-01 | **Rockchip RK3588 datasheet** (ball map, IO-domain table, power table, package drawing) | Rockchip, via distributor (NDA); you to supply | every ball and domain in `08-soc-pinmux.md` | open |
+| OI-SRC-02 | **RK3588 hardware design guide** (decoupling, unused-pin handling, layout rules incl. LPDDR5) | Rockchip | Stages 1, 3, 6 | open |
+| OI-SRC-03 | **RK3588 EVB schematic and layout** (power tree, PCIe refclk, DDR placement) | Rockchip | Stages 1, 3, 5, 6 | open |
+| OI-SRC-04 | **RK3588 DRAM support list** (LPDDR5 8 GB and 16 GB, 2 packages) | Rockchip | DRAM part, footprint, `ddrcheck` table | open |
+| OI-SRC-06 | Vendor datasheet hosts and LCSC/Mouser return 403 through the build proxy. Allow them, or drop datasheet PDFs and LCSC/Mouser cart exports into `tools/data/` | you | every datasheet CONFIRM, BOM alternates and Rs. prices | open |
+| OI-SRC-07 | LPDDR5 footprint is a placeholder until the AVL part is chosen (needs OI-SRC-04) | Rockchip, then us | **placement and DDR routing (Stages 5, 6)** | open |
+| OI-SRC-05 | Get the documents above into a place this session can read (repo, attached Mac folder, or allowed host) | you | reading the documents above | in progress: documents coming |
+
+## Decisions for you
+
+| ID | Decision | Recommendation | Ref | Status |
+|---|---|---|---|---|
+| — | none open | | | |
+
+## Closed decisions
+
+| ID | Decision | Ref | Closed |
+|---|---|---|---|
+| OI-DEC-01 | 4-port USB 2.0 hub on HOST0 | C-01 | approved 13 December 2026 |
+| OI-DEC-02 | Two USB-C connectors: power-only HUSB238 + data/DP/OTG with FUSB302B | C-02 | approved 13 December 2026 |
+| OI-DEC-03 | Input path rated 6 A at 12 V; recommended adapter 12 V / 5 A or 65 W PD | C-03 | approved 13 December 2026 |
+| OI-DEC-04 | HUSB238 requests 15 V | C-04 | approved 13 December 2026 |
+| OI-DEC-05 | Second GbE not fitted at A0; GMAC0 pins reserved | C-05 | approved 13 December 2026 |
+| OI-DEC-06 | One 3.3 V buck per M.2 slot (3V3_AI, 3V3_NVME) | C-06 | approved 13 December 2026 |
+| OI-DEC-07 | Camera and DSI connectors use the Raspberry Pi 5 22-pin layout, 3.3 V I2C | `02` §9 | approved 13 December 2026 |
+| OI-DEC-08 | Codec ES8388 in place of ES8316 (same class; ES8316 has no library data or reachable datasheet) | `10` §3 | decided 13 December 2026 under your "best decisions" instruction; reversible until layout |
+| OI-DEC-09 | M.2 slot protection AP22816 current-limited switch until a 3 A eFuse datasheet is available | `10` §3 | decided 13 December 2026; see OI-PWR-05 |
+| OI-DEC-10 | NOR-disable jumper pulls FSPI_CLK low through 22 Ω (ROCK 5B+), not CS0 high | `02` §7 | decided 13 December 2026 |
+| OI-PWR-11 | 40-pin 5 V allowance 300 mA; worst case 71.5 W inside the 72 W rating | `03` §2 | approved 13 December 2026 |
+
+## Rockchip questions (FAE)
+
+| ID | Question | Ref |
+|---|---|---|
+| OI-PMX-01 | IO domain of GPIO1_D3–D5, GPIO2_A6–C5, GPIO4_C2–C6 and GPIO0_A0 | C-09 |
+| OI-PMX-02 | PCIe 3.0 2×2: confirm PHY port 0 lanes → pcie3x4 controller and port 1 → pcie3x2; both PORTx_REF_CLK inputs needed? | §2 |
+| OI-PMX-03 | Combo PHY 0/1/2 → controller pairing (pcie2x1l2 / l0 / l1). **Answered from a secondary source, 14 December 2026:** mainline Linux v7.2.11 `rk3588-base.dtsi` / `rk3588-extra.dtsi` wire combphy0_ps → pcie2x1l2, combphy1_ps → pcie2x1l0, combphy2_psu → usb_host2_xhci; the board DT compiles on that basis. Rockchip to confirm against the datasheet | §2 |
+| OI-PMX-04 | Treatment of unused PHYs: HDMI TX1, HDMI RX, DC-PHY1, DC-PHY0 RX, CSI CLK1 (supplies powered or not, signal balls NC or terminated) | `08` |
+| OI-PMX-05 | TSADC_SHUT target pin on RK806, and `tsadc_shut` (mux 2) vs `tsadc_shut_org` (mux 1) | C-10 |
+| OI-PMX-06 | HDMI_TX0_SBDP/N use in HDMI 2.1 mode | `08` |
+| OI-PMX-07 | One DDR reset for both packages (DDR_CH0_RESET_A) acceptable? | §6 |
+| OI-CLK-01 | PCIe 3.0 refclk: external generator or SoC; EVB part number. Supporting evidence: the mainline ROCK 5 ITX tree splits the PCIe 3.0 PHY 2×2 with `rx-common-refclk-mode = <0 0 0 0>` and an external clock generator, as Vayu Neo does with the 9FGV0841 | C-08 |
+| OI-CLK-02 | 32.768 kHz sleep clock source on the EVB | §5 |
+| OI-CLK-03 | 24 MHz crystal specification | §5 |
+| OI-BOOT-01 | Boot ROM probe order; FSPI M2 supported for boot; MaskROM entry via SARADC_VIN1_KEY/RECOVERY. Also: which SARADC channel reads that ball (the board DT uses channel 1, as the RK3588 EVB1 tree) | §7 |
+| OI-PWR-01 | RK3588 per-rail maximum currents (power table) | `03` §3 |
+| OI-PWR-02 | RK806-1 channel ratings, RK860 rating, RK806 OTP variant | `03` §3 |
+| OI-PWR-04 | RK806 power-on sequence and RK860 enable order | `03` §4 |
+| OI-PWR-06 | RK8602/RK8603 vs RK860-2/RK860-3: orderable MPN; I2C addresses on I2C0/I2C1. The board DT uses the mainline ROCK 5B values (RK8602 big0 at I2C0 0x42, RK8603 big1 at I2C0 0x43, RK8602 NPU at I2C1 0x42) until Rockchip confirms | C-07 |
+| OI-PWR-07 | CPU BIG0/BIG1 MEM supply: separate filtered rail or tied to the core rail | C-10 |
+| OI-PWR-08 | RK806 pin 16 as SPI MISO | C-11 |
+
+## Other vendors
+
+| ID | Item | Owner |
+|---|---|---|
+| OI-HAI-01 | Hailo-8L M.2 lane width (×2?), peak 3.3 V current, India pricing and MOQ | Hailo |
+| OI-AXL-01 | Axelera Metis M.2 behaviour at Gen3 ×2 | Axelera |
+| OI-INT-01 | AX210 3.3 V peak current; SUSCLK needed? | Intel datasheet |
+| OI-PWR-03 | Replace the nine EST loads in `tools/power_budget.py` with datasheet values (DRAM, eMMC, RTL8125BG, AX210, cameras, fan, misc) | Stage 2 datasheets |
+| OI-PWR-05 | 3.3 V / 3 A eFuse part and datasheet; until then AP22816AKEWT, whose 3 A limit is CONFIRM | Stage 2, Diodes datasheet |
+| OI-PWR-09 | HUSB238 VSET/ISET resistor values for 15 V / 3 A | Hynetic datasheet |
+| OI-PWR-10 | 12 V barrel jack rated at least 6 A (many 5.5 × 2.1 mm jacks are rated far lower) | Stage 2 |
+| OI-MECH-01 | Pico-ITX mounting-hole positions from the official drawing | you / Stage 5 |
+| OI-MECH-02 | ~~Raspberry Pi 5 22-pin CSI/DSI connector pinout~~ **closed 13 December 2026**: taken from the raspberrypi/documentation repo (`tools/data/sources/rpi-camera-pinouts.adoc`) | done |
+| OI-MECH-03 | TE 2-1734839-2 contact side (top/bottom) must match the Pi 5 22-pin cable | TE drawing + a Pi 5 cable sample |
+| OI-AUD-01 | ES8388 VREF/ADCVREF/VMID caps, 100 µF DC-block, mic-bias 2.2k/1k values (marked CONFIRM on sheet 11) | Everest datasheet |
+| OI-AUD-02 | PJ31060-I pole order vs CTIA (T=L, R1=R, R2=GND, S=MIC) and tip-switch pin | jack drawing |
+| OI-USB-01 | USB2514B straps (4× 10k), RBIAS 12k, 24 MHz crystal with 18 pF / 1 MΩ, VDD caps | Microchip datasheet |
+| OI-PWR-12 | SMBJ22A clamp vs TPS56637 VIN absolute maximum; LM74700 VCAP value | TI, Littelfuse datasheets |
+| OI-PWR-13 | TPS56637 EN rising threshold (sets the 100k/22k start voltage, about 6.7 V assumed) | TI datasheet |
+| OI-PWR-14 | DMP3013SFV Vds and Id vs 20 V / 4.8 A on the PD path | Diodes datasheet |
+| OI-ESD-01 | ESD part choice: 33 places use a "5 V, ≤ 0.5 pF, BTR04G02 class" placeholder; CC lines need VRWM ≥ 24 V | Stage 7 part selection |
+| OI-ESD-02 | 40-pin header has no ESD. Add low-capacitance ESD on the user pins, or state the header is an internal port in the IEC 61000-4-2 test plan | us, Stage 7; you to agree the test plan |
+| OI-HDMI-01 | HDMI +5 V (VD_TX_5V) has a Schottky but no current limit. Add a current-limited switch or PTC per the HDMI source +5 V requirement | HDMI spec clause, Stage 7 |
+| OI-LED-01 | Status LED FET with Vgs(th) ≤ 1.0 V driven from 1.8 V GPIO (DMG2302U class) | Stage 7 part selection |
+| OI-FAB-01 | 8-layer HDI stack-up and impedance table. Request drafted in `hardware/fab/JLC-stackup-request.md` with `JLC-impedance-requirements.csv`; **not sent** (OI-DEC-12) | the fab, Stage 4 |
+| OI-LAY-01 | Stock J900 footprint (Amphenol 12401610E4-2A): NPTH peg inside the 0.3 mm copper-to-edge rule next to pad A12. One DRC error on the staged board. Fix at placement with a checked footprint-level rule or a Qynetic copy of the footprint, not a global exclusion | us, Stage 5 |
+| OI-LAY-02 | `ddrcheck_kicad.py` length engine was proven on kicad-cli 10 (Vayu One); prove kicad-cli 9.0.3 reports the same on the first routed byte lane | us, Stage 6 |
+| OI-LAY-03 | TE 1-2199230-5 socket stand-off height (sets what may sit under the bottom-side M.2 cards) | TE drawing |
+| OI-PWR-15 | PWR net-class clearance 0.1 mm is the JLC floor; the IPC-2221 B2 spacing for the 12 V / 20 V nets is marked CONFIRM in `gen_neo.py` | us, against IPC-2221 table 6-1 |
+| OI-FW-01 | U-Boot uses the ROCK 5B board file, which reads SARADC channel 5 for a HW_ID. Harmless (extlinux names the DT) but replace with a Vayu Neo board file before DVT | us |
+| OI-FW-02 | rootfs, image and QEMU smoke test not run: deb.debian.org is not reachable from this build host. Run `build.sh rootfs image` and `qemu-smoke-test.sh` in CI or on an arm64 host | you (CI), or allow the host |
+| OI-FW-03 | ES8388 I2C address 0x10 assumes CE low; confirm against the Everest datasheet with OI-AUD-01 | Everest datasheet |
+
+## Cross-repository findings (Vayu Ultra not modified)
+
+| ID | Finding | Owner |
+|---|---|---|
+| OI-X-01 | Ultra `rk3588_gpio_plan.json` gives GPIO0_A1 `tsadc_shut` mux 1; the kernel table says mux 2 (`tsadc_shut_org` is mux 1) | you, for Ultra |
+| OI-X-02 | Ultra sheet 03 creates VDD_CPU_BIG1_MEM_S0 behind a ferrite; sheet 04 ties the BIG1_MEM balls to VDD_CPU_BIG1_S0, so the MEM net has no SoC load | you, for Ultra |

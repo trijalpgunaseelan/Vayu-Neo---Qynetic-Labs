@@ -65,7 +65,7 @@ Do these in order. Stop at the first failure.
 
 - **Signal integrity:** eye diagrams for PCIe Gen3 (compliance board), USB 3 (USB-IF fixtures), HDMI 2.1 at an authorised test lab. These feed the Stage 6 routing record.
 - **ESD:** IEC 61000-4-2 ±8 kV contact and ±15 kV air on every external port (J100, J101, J800, J900–J902, J1000, J1100, J601). The 40-pin header is not protected (OI-ESD-02); test it at ±2 kV only, or declare it an internal port.
-- **Thermal:** 72 h burn-in (section 7) at 25 °C and a 4 h run at 40 °C ambient.
+- **Thermal:** 72 h burn-in (section 7) at 25 °C and a 4 h run at 40 °C ambient, in the production case with the floor pads fitted (OI-DEC-11). Log the AI card's own temperature (HailoRT reports it) and the case-floor temperature under the card, in addition to the SoC.
 - **Pre-compliance:** radiated emissions scan with all ports loaded before the BIS, FCC and CE labs.
 - **Power:** brown-out at 9 V input; plug and unplug PD while running; barrel and PD inserted together.
 

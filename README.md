@@ -22,7 +22,7 @@ A stage is done only when its check output shows a pass; the output is pasted in
 | 2 | Library | done for the schematic; vendor datasheet checks open (OI-SRC-06) | `docs/10-library-sourcing.md` |
 | 3 | Schematic | **checks pass**; not signed off: 92 values marked CONFIRM | `passed  erc  kicad 9.0.3, 13 sheets, 0 errors, 0 warnings`; `passed  netlist  1016 components, 1117 nets, 0 errors`; `passed  decoupling  25 SoC rails, 277 SoC caps, 0 errors` |
 | 4 | Stack-up and rules | **ready for JLC**; the request is drafted, not sent | `passed  zsolve  12 targets solved on the proposed stack, 0 outside 3 % or below 0.089 mm`; `passed  netclass  1117 nets` |
-| 5 | Placement | started: board file, outline, stack-up, rules, footprints staged; floorplan proposed | `failed  drc  kicad 9.0.3, 1 errors, 398 warnings, 499 unconnected, 0 parity` (expected before placement) |
+| 5 | Placement | started: board file, outline, stack-up, rules, footprints staged; floorplan set (2280 slots on the bottom, case floor cools the AI card) | `failed  drc  kicad 9.0.3, 1 errors, 398 warnings, 499 unconnected, 0 parity` (expected before placement) |
 | 6 | Routing | **blocked**: placement, LPDDR5 routing table (Rockchip), JLC stack-up | `failed  ddrcheck  272 checks, 0 DDR nets measured` |
 | 7 | Verification and BOM | **blocked**: 118 BOM lines need an MPN or CONFIRM value; no prices (OI-SRC-06) | `info  bom  173 lines, 994 placed parts` |
 | 8 | Fab package | **blocked**: script ready, gate refuses | `failed  fab  gate not met: no fab files written` |

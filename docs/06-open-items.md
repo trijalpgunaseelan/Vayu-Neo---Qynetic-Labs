@@ -18,7 +18,7 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 
 | ID | Decision | Recommendation | Ref | Status |
 |---|---|---|---|---|
-| — | none open | | | |
+| OI-DEC-12 | Send the JLC stack-up request (`hardware/fab/JLC-stackup-request.md`, `JLC-impedance-requirements.csv`) | send it now; it is the longest lead item after Rockchip | `04` §6 | open |
 
 ## Closed decisions
 
@@ -33,6 +33,7 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-DEC-07 | Camera and DSI connectors use the Raspberry Pi 5 22-pin layout, 3.3 V I2C | `02` §9 | approved 13 December 2026 |
 | OI-DEC-08 | Codec ES8388 in place of ES8316 (same class; ES8316 has no library data or reachable datasheet) | `10` §3 | decided 13 December 2026 under your "best decisions" instruction; reversible until layout |
 | OI-DEC-09 | M.2 slot protection AP22816 current-limited switch until a 3 A eFuse datasheet is available | `10` §3 | decided 13 December 2026; see OI-PWR-05 |
+| OI-DEC-11 | Both M.2 2280 slots (AI J700, NVMe J701) on the bottom side; the case floor is the AI-card heat sink, through a thermal pad on the card's component face | `07` §3 | approved 14 December 2026 |
 | OI-DEC-10 | NOR-disable jumper pulls FSPI_CLK low through 22 Ω (ROCK 5B+), not CS0 high | `02` §7 | decided 13 December 2026 |
 | OI-PWR-11 | 40-pin 5 V allowance 300 mA; worst case 71.5 W inside the 72 W rating | `03` §2 | approved 13 December 2026 |
 
@@ -85,7 +86,9 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-FAB-01 | 8-layer HDI stack-up and impedance table. Request drafted in `hardware/fab/JLC-stackup-request.md` with `JLC-impedance-requirements.csv`; **not sent** (OI-DEC-12) | the fab, Stage 4 |
 | OI-LAY-01 | Stock J900 footprint (Amphenol 12401610E4-2A): NPTH peg inside the 0.3 mm copper-to-edge rule next to pad A12. One DRC error on the staged board. Fix at placement with a checked footprint-level rule or a Qynetic copy of the footprint, not a global exclusion | us, Stage 5 |
 | OI-LAY-02 | `ddrcheck_kicad.py` length engine was proven on kicad-cli 10 (Vayu One); prove kicad-cli 9.0.3 reports the same on the first routed byte lane | us, Stage 6 |
-| OI-LAY-03 | TE 1-2199230-5 socket stand-off height (sets what may sit under the bottom-side M.2 cards) | TE drawing |
+| OI-LAY-03 | TE 1-2199230-5 socket stand-off height (sets what may sit under the bottom-side M.2 cards, and the card-to-floor gap the thermal pad fills) | TE drawing |
+| OI-MECH-04 | Case floor as AI-card heat sink (OI-DEC-11): floor material and thickness, boss height above the floor, thermal pad thickness and conductivity, pad pressure on the card. Needs the stand-off height (OI-LAY-03), the Pico-ITX bottom envelope (OI-MECH-01) and the Hailo module drawing (OI-HAI-01) | us (mechanical), Hailo drawing |
+| OI-MECH-05 | NVMe card on the same floor: either a second pad (SSD cooled by the floor as well) or a clearance gap. Recommendation: pad both, so the floor spreads heat from both cards | us (mechanical) |
 | OI-PWR-15 | PWR net-class clearance 0.1 mm is the JLC floor; the IPC-2221 B2 spacing for the 12 V / 20 V nets is marked CONFIRM in `gen_neo.py` | us, against IPC-2221 table 6-1 |
 | OI-FW-01 | U-Boot uses the ROCK 5B board file, which reads SARADC channel 5 for a HW_ID. Harmless (extlinux names the DT) but replace with a Vayu Neo board file before DVT | us |
 | OI-FW-02 | rootfs, image and QEMU smoke test not run: deb.debian.org is not reachable from this build host. Run `build.sh rootfs image` and `qemu-smoke-test.sh` in CI or on an arm64 host | you (CI), or allow the host |

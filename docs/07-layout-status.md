@@ -6,7 +6,7 @@
 
 | stage | gate | state today | blocked by |
 |---|---|---|---|
-| 5 Placement | all parts inside the outline, courtyards clear, keep-outs, mounting holes | 1016 footprints staged below the outline; floorplan proposed (section 3) | OI-MECH-01 hole positions; OI-SRC-07 LPDDR5 footprint; OI-SRC-03 EVB layout for PMIC and DRAM placement |
+| 5 Placement | all parts inside the outline, courtyards clear, keep-outs, mounting holes | 1016 footprints staged below the outline; floorplan set, both 2280 slots on the bottom (section 3, OI-DEC-11) | OI-MECH-01 hole positions; OI-SRC-07 LPDDR5 footprint; OI-SRC-03 EVB layout for PMIC and DRAM placement |
 | 6 Routing | DRC 0, unconnected 0, parity 0, `ddrcheck` passed | `failed  drc  kicad 9.0.3, 1 errors, 398 warnings, 499 unconnected, 0 parity`; `ddrcheck` 272 checks not routed | stage 5; OI-SRC-02 LPDDR5 routing table (every limit in `tools/data/rk3588_lpddr5_rules.json` is null); OI-FAB-01 JLC stack-up answer |
 | 7 Verification and BOM | MPN, alternate, LCSC / Mouser, Rs. at 1K / 10K on every line | 173 lines; 55 with a selected MPN; 118 need an MPN or a CONFIRM value; no prices | OI-SRC-06 (distributor sites unreachable from this build host); Stage 2 datasheet checks |
 | 8 Fab package | Gerber, drill, IPC-D-356, IPC-2581, ODB++, pick and place, STEP, assembly drawings, BOM, stack-up | `tools/fab_package.sh` written; its gate refuses to export | stages 6 and 7 |
@@ -51,11 +51,15 @@ Courtyards alone fill 68 % of both sides together. That figure leaves out the M.
 | bottom | full length | J700 (AI) and J701 (NVMe) 2280 sockets side by side along the 100 mm axis, 44 mm of the 72 mm width; passives under the cards below the stand-off height [CONFIRM TE 1-2199230-5 stand-off] |
 | bottom | remaining strip | J801 2230 Key-E, J601 microSD at an edge, SoC and DRAM decoupling under the BGAs |
 
-Consequences to accept or change:
+**Decision, 14 December 2026 (OI-DEC-11): accepted.** Both 2280 slots go on the bottom side, and the case floor is the heat sink for the AI card.
 
-1. **AI card cooling.** A Hailo-8 or Hailo-8L on the bottom is not under the main heatsink. It needs a thermal pad to a metal case floor or a bottom airflow path. Without one, the benchmark in `12-benchmark-plan.md` may throttle. Decision for you: case design, or move the AI slot to the top with a 2242 limit.
-2. **Bottom-side assembly.** Two-sided assembly with large parts on the bottom raises the JLC assembly cost and needs a second reflow pass. This is normal for this class of board.
-3. **Height.** Bottom-side M.2 cards plus standoffs set the board's bottom height. Check it against the Pico-ITX enclosure envelope once OI-MECH-01 gives the drawing.
+What this decision sets for the layout and the case:
+
+1. **Card orientation.** A card in a bottom-side socket faces its component side down, toward the case floor. The Hailo module's chip therefore faces the floor, and a thermal pad between the chip face and the floor carries the heat out. The NVMe card gets the same treatment (OI-MECH-05).
+2. **Keep-outs on the board.** Under each 2280 shadow (22 × 80 mm), only parts lower than the socket stand-off are allowed (OI-LAY-03). Nothing on the bottom side may stand taller than the card retention standoffs, so the case floor can sit flat against the cards' pads.
+3. **Case floor.** Metal (aluminium) floor with raised bosses or a flat face under each card. The gap equals stand-off height plus card thickness plus component height, and the pad thickness follows from that gap. These numbers wait for the TE drawing, the Pico-ITX envelope and the Hailo drawing (OI-MECH-04); none is assumed here.
+4. **Bottom-side assembly.** The board needs two-sided assembly with large bottom parts. This is a cost item for JLC, not a blocker.
+5. **Validation.** The DVT thermal run (`05` §5) and the benchmark (`12`) are done in the production case with the pad fitted, not on an open bench, because the case is now part of the cooling path.
 
 ## 4. Routing approach (for Stage 6, when unblocked)
 
@@ -90,7 +94,7 @@ It first runs DRC with parity, `ddrcheck` and a BOM completeness check, and writ
 
 ## 7. What unblocks the board, in order
 
-1. **You:** Pico-ITX hole positions (OI-MECH-01), and the AI-card cooling decision (section 3).
+1. **You:** Pico-ITX hole positions and bottom envelope (OI-MECH-01). The AI-card cooling decision is made (OI-DEC-11).
 2. **Rockchip:** RK3588 datasheet, hardware design guide with the LPDDR5 routing table, EVB layout, DRAM support list (OI-SRC-01 to 04). This also fixes the LPDDR5 footprint (OI-SRC-07).
 3. **JLC:** the stack-up answer (OI-FAB-01). The request is drafted in `hardware/fab/JLC-stackup-request.md` and has not been sent.
 4. **You or IT:** distributor and datasheet access for this build host, or the PDFs dropped in the repository (OI-SRC-06).

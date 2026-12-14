@@ -78,4 +78,4 @@ We publish a comparison only if all of these hold:
 
 - **NPU coverage on the RK3588.** Some YOLOX-S layers may fall back to the CPU in RKNN, which cuts N0 throughput. Report the fallback layers.
 - **PCIe ×2 on the AI slot.** A Hailo card wired for ×4 runs at ×2 here (locked A0 decision). Measure the host-to-card transfer time so the effect is visible.
-- **Thermals.** A Pico-ITX board with a 30 W budget may throttle under NPU plus card load. The 72 h burn-in in `05-bringup-validation.md` gives the sustained figure first.
+- **Thermals.** The AI card sits on the bottom side and is cooled through a pad to the case floor (OI-DEC-11), so Vayu Neo runs are made in the production case. A Pico-ITX board with a 30 W budget may throttle under NPU plus card load. The 72 h burn-in in `05-bringup-validation.md` gives the sustained figure first.
