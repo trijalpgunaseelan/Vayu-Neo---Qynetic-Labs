@@ -545,6 +545,10 @@ def sheet_misc():
     for ref in ("H5", "H6"):
         s.add(ref, "Mechanical:MountingHole_Pad", nets={"1": "GND"}, value="M2 M.2 standoff",
               fp="MountingHole:MountingHole_2.2mm_M2_Pad_Via")
+    # H11: 2230 standoff for the Key-E card J801 (top side; docs/07 section 3). The SoC heat sink is a plate
+    # fastened through the four corner holes H1-H4, so no heat-sink holes fall in the bottom M.2 card strip
+    s.add("H11", "Mechanical:MountingHole_Pad", nets={"1": "GND"}, value="M2 M.2 standoff",
+          fp="MountingHole:MountingHole_2.2mm_M2_Pad_Via")
     s.FLAG("VCC5V0_HDR")
     s.FLAG("VCC_3V3_HDR")
     s.FLAG("MS_RTC_VDD")
