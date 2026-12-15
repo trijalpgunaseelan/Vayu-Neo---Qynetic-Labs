@@ -242,7 +242,7 @@ SHEET_HOME = {1: (8, 10), 2: (60, 12), 3: (60, 22), 4: (42, 36), 5: (22, 36), 6:
 xs_c = (np.arange(NX) + 0.5) * G
 ys_c = (np.arange(NY) + 0.5) * G
 
-def best(f, side, rot, tx, ty, forbid_low, reserve=False):
+def best(f, side, rot, tx, ty, forbid_low, reserve=False, extra=None):
     state(f, side, rot); x0, y0, x1, y1 = cy(f)
     wc = int(math.ceil((x1 - x0 + GAP) / G)); hc = int(math.ceil((y1 - y0 + GAP) / G))
     o = occ[side].copy()
@@ -250,6 +250,8 @@ def best(f, side, rot, tx, ty, forbid_low, reserve=False):
         o |= low[side]
     if reserve:
         o |= bga_reserve[side]
+    if extra is not None and side in extra:
+        o |= extra[side]
     if is_tht(f):
         o |= occ['B' if side == 'T' else 'T']
     e = int(math.ceil(EDGE_KEEP / G))
@@ -298,9 +300,9 @@ for r, f in fps.items():
                 ic_pads.setdefault(n, {}).setdefault(r, []).append(q)
 decap, owner_count = {}, {}
 for r, f in sorted(fps.items()):
-    if not r.startswith('C') or f.GetPadCount() != 2 or r in placed:
+    if not r.startswith('C') or len([q for q in f.Pads() if q.GetNumber()]) != 2 or r in placed:
         continue
-    nets = [q.GetNetname() for q in f.Pads()]
+    nets = [q.GetNetname() for q in f.Pads() if q.GetNumber()]
     g = [n for n in nets if n.upper().startswith('GND')]; pw = [n for n in nets if n and not n.upper().startswith('GND')]
     if len(g) == 1 and len(pw) == 1 and pw[0] in ic_pads:
         owners = ic_pads[pw[0]]
@@ -349,9 +351,63 @@ for u in sorted(by_owner):
     seq += by_owner[u]
 seq += order_ps
 assert len(seq) == len(set(seq)) == len(order_ic) + len(order_dc) + len(order_ps)
+# SoC ball grid. Through via-in-pad fan-out (docs/04) exits on the bottom at every ball, so bottom parts
+# under the ball field must not cover a via of another net. 0201 decoupling caps go exactly between an
+# adjacent rail ball and GND ball (each pad on its own net's via); everything else stays off the field.
+soc = fps['U400']
+balls = [(tomm(q.GetPosition().x), tomm(q.GetPosition().y), q.GetNetname()) for q in soc.Pads()]
+bxs = sorted(set(round(x, 3) for x, _, _ in balls)); bys = sorted(set(round(y, 3) for _, y, _ in balls))
+pitch = min(b2 - a for a, b2 in zip(bxs, bxs[1:]) if b2 - a > 0.2); bx0, by0 = bxs[0], bys[0]
+ball = {(round((x - bx0) / pitch), round((y - by0) / pitch)): (x, y, n) for x, y, n in balls}
+pairs, diag = {}, {}
+for (c, rr), (x, y, n) in ball.items():
+    if not n or n == 'GND':
+        continue
+    for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        g = ball.get((c + dc, rr + dr))
+        if g and g[2] == 'GND':
+            pairs.setdefault(n, []).append(((x + g[0]) / 2, (y + g[1]) / 2, 0 if dr == 0 else 90, (g[0], g[1])))
+    # 0402 pads sit 0.96 mm apart, the ball diagonal is 0.92 mm: 0402 caps go on diagonal rail/GND pairs at 45 deg
+    for dc, dr in ((1, 1), (-1, -1), (1, -1), (-1, 1)):
+        g = ball.get((c + dc, rr + dr))
+        if g and g[2] == 'GND':
+            diag.setdefault(n, []).append(((x + g[0]) / 2, (y + g[1]) / 2, 45 if dc * dr < 0 else 135, (g[0], g[1])))
+soc_field = {'B': np.zeros((NY, NX), bool)}
+soc_field['B'][cells(bxs[0] - 0.3, bys[0] - 0.3, bxs[-1] + 0.3, bys[-1] + 0.3)] = True
+aligned = 0
+
+DBG = os.environ.get('PLACE_DEBUG')
+def place_aligned(f, r, t, sites):
+    n = decap[r][1]
+    if DBG:
+        print('dbg', r, n, len(pairs.get(n, [])), f.GetFPIDAsString())
+    for x, y, rot, gpos in sorted(sites.get(n, []), key=lambda s: (s[0] - t[0]) ** 2 + (s[1] - t[1]) ** 2):
+        for rr in (rot, rot + 180):
+            state(f, 'B', rr, x, y)
+            gp = [q.GetPosition() for q in f.Pads() if q.GetNetname() == 'GND'][0]
+            if abs(tomm(gp.x) - gpos[0]) > 0.15 or abs(tomm(gp.y) - gpos[1]) > 0.15:
+                if DBG: print('  gnd pad off', tomm(gp.x), tomm(gp.y), gpos)
+                continue
+            x0, y0, x1, y1 = cy(f)
+            if occ['B'][cells(x + x0, y + y0, x + x1, y + y1)].any():
+                if DBG: print('  occupied', x, y)
+                break
+            commit(f, 'B')
+            return rr, x, y
+    return None
+
 for r in seq:
     f = fps[r]
     is_dc = r in decap
+    if is_dc and decap[r][0] == 'U400' and any(k in f.GetFPIDAsString() for k in ('0201', '0402')):
+        t = decap_target(r)
+        res = place_aligned(f, r, t, pairs if '0201' in f.GetFPIDAsString() else diag)
+        if res:
+            aligned += 1
+            report['auto'][r] = {'side': 'B', 'rot': res[0], 'x': round(res[1], 3), 'y': round(res[2], 3),
+                                 'decap_for': 'U400', 'target': [round(t[0], 2), round(t[1], 2)], 'dist': 0.0,
+                                 'via_aligned': True}
+            continue
     t = decap_target(r) if is_dc else target(r)
     if t is None:
         t = SHEET_HOME.get(sheet(r), (50, 36))
@@ -364,7 +420,7 @@ for r in seq:
         if top_only(f) and side == 'B':
             continue
         for rot in (0, 90):
-            res = best(f, side, rot, t[0], t[1], tall(f), reserve)
+            res = best(f, side, rot, t[0], t[1], tall(f), reserve, soc_field)
             if res:
                 cands.append((res[0] + pen + (0.01 if rot else 0), side, rot, res[1], res[2]))
     if not cands:
@@ -379,6 +435,7 @@ for r in seq:
 for r, f in fps.items():
     f.Reference().SetVisible(False); f.Value().SetVisible(False)
 report['silk_designators_hidden'] = len(fps)
+report['soc_decaps_via_aligned'] = aligned
 
 for d in b.GetDrawings():
     if isinstance(d, pcbnew.PCB_TEXT) and d.GetText().startswith('VAYU NEO'):

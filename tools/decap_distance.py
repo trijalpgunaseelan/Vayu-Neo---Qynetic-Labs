@@ -36,9 +36,9 @@ for f in b.GetFootprints():
 rows = []
 for f in b.GetFootprints():
     r = f.GetReference()
-    if not r.startswith('C') or f.GetPadCount() != 2:
+    if not r.startswith('C') or len([q for q in f.Pads() if q.GetNumber()]) != 2:
         continue
-    nets = [q.GetNetname() for q in f.Pads()]
+    nets = [q.GetNetname() for q in f.Pads() if q.GetNumber()]
     gnd = [n for n in nets if n.upper().startswith('GND')]
     pwr = [n for n in nets if n and not n.upper().startswith('GND')]
     if len(gnd) != 1 or len(pwr) != 1 or pwr[0] not in ics:
