@@ -19,6 +19,10 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | ID | Decision | Recommendation | Ref | Status |
 |---|---|---|---|---|
 | OI-DEC-12 | Send the JLC stack-up request (`hardware/fab/JLC-stackup-request.md`, `JLC-impedance-requirements.csv`) | send it now; it is the longest lead item after Rockchip | `04` §6 | open |
+| OI-DEC-13 | Second display: keep A0 (HDMI + USB-C DP + DSI), or add micro-HDMI from TX1 (B), or swap the USB 2.0 stack for a full HDMI (C); decide before Stage 6 routing | A0 now; B or C only with your approval | `15` §4–5 | open |
+| OI-DEC-14 | Prices: today's and recommended prices do not reach 30% gross margin in the model; Wi-Fi card in base SKU, enclosure, eMMC per SKU, a 4 GB SKU, exchange rate, channel margin | set prices from quotes | `16` §4–6 | open |
+| OI-DEC-15 | Neo AI bundle: Vayu Neo 8 GB + Hailo-8 M.2 at Rs. 44,999 (design target); RK1828 card evaluated as an LLM option | approve and order 2 Hailo-8 and 2 RK1828 cards | `13` §4 | open |
+| OI-DEC-16 | Launch: Q2 2027 holds A0/A1 and three paid pilots; general availability Q3 2027 (est.) | accept the revised target | `18` §1–2 | open |
 
 ## Closed decisions
 
@@ -58,6 +62,13 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-PWR-06 | RK8602/RK8603 vs RK860-2/RK860-3: orderable MPN; I2C addresses on I2C0/I2C1. The board DT uses the mainline ROCK 5B values (RK8602 big0 at I2C0 0x42, RK8603 big1 at I2C0 0x43, RK8602 NPU at I2C1 0x42) until Rockchip confirms | C-07 |
 | OI-PWR-07 | CPU BIG0/BIG1 MEM supply: separate filtered rail or tied to the core rail | C-10 |
 | OI-PWR-08 | RK806 pin 16 as SPI MISO | C-11 |
+| OI-DDR-01 | Maximum LPDDR5 data rate for RK3588, 2 packages, 64-bit; does it differ for 8 GB vs 16 GB? (the brief assumes 5500 MT/s) | `14` §2 item 2 |
+| OI-DDR-02 | Package pin-delay table for the RK3588 DDR balls | `14` §2 item 4 |
+| OI-DDR-03 | IBIS models for the RK3588 DDR PHY and the AVL LPDDR5 parts | `14` §2 item 6 |
+| OI-DDR-04 | DDR loader blob configuration: frequency, drive strength, ODT, Vref for our part; training log format | `14` §2 item 7 |
+| OI-DDR-05 | LPDDR5 errata and the ship rate Rockchip uses on its EVB | `14` §2 item 9 |
+| OI-DDR-06 | Rockchip DDR stress and eye-scan tools for RK3588 | `14` §2 item 10 |
+| OI-DISP-01 | HDMI TX1 maximum trace length for HDMI 2.1 FRL; concurrent outputs (HDMI0 + DP0 + DSI) and DP alt-mode lane split | `15` §1, §4 |
 
 ## Other vendors
 
@@ -99,6 +110,10 @@ Running list of blockers. Updated 13 December 2026, end of Stage 1 (fixes C-01 t
 | OI-FW-01 | U-Boot uses the ROCK 5B board file, which reads SARADC channel 5 for a HW_ID. Harmless (extlinux names the DT) but replace with a Vayu Neo board file before DVT | us |
 | OI-FW-02 | rootfs, image and QEMU smoke test not run: deb.debian.org is not reachable from this build host. Run `build.sh rootfs image` and `qemu-smoke-test.sh` in CI or on an arm64 host | you (CI), or allow the host |
 | OI-FW-03 | ES8388 I2C address 0x10 assumes CE low; confirm against the Everest datasheet with OI-AUD-01 | Everest datasheet |
+| OI-HAI-02 | Hailo-8 M.2 2280: maximum 3.3 V current (our slot eFuse is 3 A), volume price at 1k and 10k, India distributor, HailoRT support on the RK3588 vendor kernel | Hailo |
+| OI-AIC-01 | RK1828 M.2 card: size (2242 or 2280), key, power, price at 1k, and our own 7B tokens/s measurement | Forlinx / Geniatech, then us |
+| OI-REG-01 | BIS CRS category for a bare board vs a cased product; whether paid pilot units need registration; WPC ETA and 6 GHz use in India | BIS consultant, test lab |
+| OI-REG-02 | HDMI Adopter Agreement, Bluetooth SIG listing, H.264/H.265 patent-pool terms | you, counsel |
 
 ## Cross-repository findings (Vayu Ultra not modified)
 

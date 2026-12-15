@@ -1,0 +1,132 @@
+{
+ "_note": "Every cost below is an ESTIMATE in USD per board unless basis says otherwise. Replace each with a dated quote (verify_by) before using the model for a price decision.",
+ "fx_rs_per_usd": 90.0,
+ "fx_basis": "inferred from the brief: Rs 7,200 per 8 GB at $10/GB",
+ "gst": 0.18,
+ "target_gross_margin": 0.3,
+ "memory_usd_per_gb": [
+  10,
+  20
+ ],
+ "lines": [
+  {
+   "item": "RK3588 SoC",
+   "u1k": 45.0,
+   "u10k": 38.0,
+   "verify_by": "Rockchip distributor quote"
+  },
+  {
+   "item": "RK806 PMIC, discrete bucks, inductors, eFuses",
+   "u1k": 11.0,
+   "u10k": 9.0,
+   "verify_by": "Mouser / LCSC price breaks on the Stage 3 BOM"
+  },
+  {
+   "item": "eMMC 32 GB",
+   "u1k": 9.0,
+   "u10k": 8.0,
+   "verify_by": "distributor quote; 64 GB adds about $5 (estimate)"
+  },
+  {
+   "item": "SPI NOR 16 MB, RTC, crystals, refclk generator 9FGV0841",
+   "u1k": 5.0,
+   "u10k": 4.0,
+   "verify_by": "LCSC / Mouser"
+  },
+  {
+   "item": "RTL8125BG 2.5 GbE",
+   "u1k": 3.5,
+   "u10k": 3.0,
+   "verify_by": "Realtek distributor quote"
+  },
+  {
+   "item": "Wi-Fi 6E card AX210 (M.2 2230) and two antennas",
+   "u1k": 18.0,
+   "u10k": 15.0,
+   "verify_by": "Intel distributor quote; drop if Wi-Fi is not in the base SKU"
+  },
+  {
+   "item": "USB-C PD sink HUSB238, FUSB302B, USB 2 hub, codec ES8316",
+   "u1k": 4.0,
+   "u10k": 3.2,
+   "verify_by": "LCSC"
+  },
+  {
+   "item": "Connectors (HDMI, 2x USB-A stack, 2x USB-C, RJ45, barrel, audio, 3x M.2, 3x FPC, 40-pin, microSD)",
+   "u1k": 12.0,
+   "u10k": 10.0,
+   "verify_by": "LCSC / Mouser on the Stage 3 BOM"
+  },
+  {
+   "item": "ESD and TVS on every external port",
+   "u1k": 2.0,
+   "u10k": 1.6,
+   "verify_by": "LCSC"
+  },
+  {
+   "item": "Passives (about 900 placements)",
+   "u1k": 4.0,
+   "u10k": 3.0,
+   "verify_by": "LCSC reel pricing"
+  },
+  {
+   "item": "PCB 8-layer HDI 100 x 72 mm, ENIG",
+   "u1k": 12.0,
+   "u10k": 8.0,
+   "verify_by": "JLC quote with the stack-up request (OI-DEC-12)"
+  },
+  {
+   "item": "SMT assembly both sides, BGA X-ray, AOI",
+   "u1k": 10.0,
+   "u10k": 7.0,
+   "verify_by": "EMS quote (JLC or Indian EMS)"
+  },
+  {
+   "item": "Heat sink plate and fan",
+   "u1k": 4.0,
+   "u10k": 3.0,
+   "verify_by": "mechanical vendor quote"
+  },
+  {
+   "item": "Packaging, quick-start card",
+   "u1k": 1.5,
+   "u10k": 1.0,
+   "verify_by": "packaging vendor"
+  },
+  {
+   "item": "Factory test and 72 h burn-in (sample basis), labour",
+   "u1k": 2.5,
+   "u10k": 1.5,
+   "verify_by": "EMS quote"
+  }
+ ],
+ "overheads_pct_of_material": {
+  "freight_and_customs": 0.08,
+  "yield_loss": 0.03,
+  "warranty_reserve": 0.02
+ },
+ "overheads_basis": "estimates; customs depends on HSN codes and import route, verify with a customs broker",
+ "accelerator": {
+  "item": "Hailo-8 M.2 2280 Key-M (26 TOPS)",
+  "u1k": 130.0,
+  "u10k": 110.0,
+  "verify_by": "Hailo distributor quote; retail reference $179.99 Waveshare, Rs 20,999 incl. GST Hubtronics India"
+ },
+ "accelerator_thermal_pad_and_screw": {
+  "u1k": 1.0,
+  "u10k": 0.8
+ },
+ "prices_incl_gst": {
+  "8GB": {
+   "today": 8999,
+   "recommended": 19999
+  },
+  "16GB": {
+   "today": 13999,
+   "recommended": 32999
+  },
+  "NeoAI_8GB": {
+   "candidate": 44999
+  }
+ }
+}

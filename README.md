@@ -44,6 +44,12 @@ A stage is done only when its check output shows a pass; the output is pasted in
 | [`docs/10-library-sourcing.md`](docs/10-library-sourcing.md) | Library, parts and sources |
 | [`docs/11-schematic.md`](docs/11-schematic.md) | Schematic, check results, review checklist, CONFIRM list |
 | [`docs/12-benchmark-plan.md`](docs/12-benchmark-plan.md) | Benchmark plan vs Jetson Orin Nano |
+| [`docs/13-neo-ai-bundle.md`](docs/13-neo-ai-bundle.md) | Neo AI bundle: M.2 accelerator comparison and recommendation |
+| [`docs/14-lpddr5-layout-review.md`](docs/14-lpddr5-layout-review.md) | LPDDR5 64-bit layout review checklist and Rockchip request |
+| [`docs/15-second-display.md`](docs/15-second-display.md) | Second display output: fit check on the placed board, options |
+| [`docs/16-bom-margin-model.md`](docs/16-bom-margin-model.md) | BOM and gross-margin model, 8 GB, 16 GB, Neo AI at 1k / 10k |
+| [`docs/17-competitive-benchmark-plan.md`](docs/17-competitive-benchmark-plan.md) | Benchmark plan vs ROCK 5B+, Pi 5 + AI HAT+, Jetson Orin Nano Super |
+| [`docs/18-launch-plan-q2-2027.md`](docs/18-launch-plan-q2-2027.md) | Launch plan: first articles, bring-up, burn-in, certification, pilots |
 | [`docs/evidence/`](docs/evidence/) | Every check result as JSON, with an index |
 | [`hardware/kicad/`](hardware/kicad/) | KiCad 9 project: generated schematic (12 sheets), board file, rules, libraries |
 | [`hardware/output/`](hardware/output/) | Schematic PDF |

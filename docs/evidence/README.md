@@ -26,6 +26,7 @@ Every check result is saved here as JSON by the tool that produced it. A stage i
 | `stage6-unrouted.json` | `tools/unrouted.py` | 6 | true unrouted count from the connectivity engine: 2190; DDR class 150 |
 | `stage6-ddrcheck.json` | `tools/ddrcheck_kicad.py` | 6 | failed: 272 checks, none routed |
 | `stage6-autoroute-attempts.json` | Freerouting 1.9.0 and 2.1.0 | 6 | every autorouter attempt, its limit and exit code; none produced copper |
+| `bom-margin-model.json`, `bom-margin-model-lean.json` | `tools/margin_model.py` | 7 | estimate only: COGS and 30% gross-margin prices for 8 GB, 16 GB and Neo AI at 1k / 10k, memory $10 and $20/GB |
 | `stage8-gate-drc.json`, `stage8-gate-ddrcheck.json` | `tools/fab_package.sh --gate` | 8 | the fab gate's own DRC and ddrcheck runs. Today the gate refuses |
 | `stage9-dts-compile.json` | `tools/build_dts.sh` | 9 | board DT compiles with cpp + dtc 1.7.2 against Linux v7.2.11 and U-Boot v2026.10 `dts/upstream`, with no warning beyond those of the ROCK 5B reference |
 | `stage9-kconfig-check.json` | `tools/check_kconfig.py` | 9 | every symbol in `firmware/linux/vayu-neo.config` exists in Linux v7.2.11 |
