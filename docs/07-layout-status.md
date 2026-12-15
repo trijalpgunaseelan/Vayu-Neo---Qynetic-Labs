@@ -1,12 +1,12 @@
 # Vayu Neo — Placement, routing, verification and fab package (Rev A0, Stages 5 to 8)
 
-**Updated:** 14 December 2026 · **Status:** not done. Stage 5 has started (board file, outline, stack-up, rules, footprints staged, floorplan below). Stages 6, 7 and 8 are blocked by documents we do not have. Every gate check exists and runs today; each one fails or reports "blocked", as it should on an unplaced board.
+**Updated:** 15 December 2026 · **Status:** Stage 5 placement done and DRC-clean (section 2a); the decoupling-distance check does not pass yet (OI-LAY-04). Stage 6 routing is in progress and cannot pass while the LPDDR5 footprint is a placeholder (section 4a). Stages 7 and 8 stay blocked.
 
 ## 1. Where each stage stands
 
 | stage | gate | state today | blocked by |
 |---|---|---|---|
-| 5 Placement | all parts inside the outline, courtyards clear, keep-outs, mounting holes | 1016 footprints staged below the outline; floorplan set, both 2280 slots on the bottom (section 3, OI-DEC-11) | OI-MECH-01 hole positions; OI-SRC-07 LPDDR5 footprint; OI-SRC-03 EVB layout for PMIC and DRAM placement |
+| 5 Placement | all parts inside the outline, courtyards clear, keep-outs, mounting holes | **done**: 1017 placed, DRC 0 errors, parity 0 (section 2a); decap check 82 over our guideline | LPDDR5 footprint is a placeholder (OI-SRC-07); decap pass with the Rockchip HDG (OI-LAY-04) |
 | 6 Routing | DRC 0, unconnected 0, parity 0, `ddrcheck` passed | `failed  drc  kicad 9.0.3, 1 errors, 398 warnings, 499 unconnected, 0 parity`; `ddrcheck` 272 checks not routed | stage 5; OI-SRC-02 LPDDR5 routing table (every limit in `tools/data/rk3588_lpddr5_rules.json` is null); OI-FAB-01 JLC stack-up answer |
 | 7 Verification and BOM | MPN, alternate, LCSC / Mouser, Rs. at 1K / 10K on every line | 173 lines; 55 with a selected MPN; 118 need an MPN or a CONFIRM value; no prices | OI-SRC-06 (distributor sites unreachable from this build host); Stage 2 datasheet checks |
 | 8 Fab package | Gerber, drill, IPC-D-356, IPC-2581, ODB++, pick and place, STEP, assembly drawings, BOM, stack-up | `tools/fab_package.sh` written; its gate refuses to export | stages 6 and 7 |
@@ -29,7 +29,59 @@ The DRC error is inside the stock KiCad footprint for J900 (Amphenol 12401610E4-
 
 Both fixes are backed up in `archive/stage8-parity-fix/` and the earlier boards are in `archive/pcb/`.
 
-## 3. Floorplan (proposal for Stage 5)
+## 2a. Stage 5 placement, as built (15 December 2026)
+
+`tools/place_neo.py` (KiCad 9 pcbnew, run in the chroot) places the board in two steps:
+
+1. **Anchors at fixed positions:** edge connectors, mounting holes, the M.2 sockets with their stand-offs, the SoC, the LPDDR5 packages and the PMIC.
+2. **A grid legaliser for every other part,** on a 0.1 mm grid with no courtyard overlap. It enforces these rules:
+   - tall parts and anything a user touches or sees go on top only;
+   - medium parts (1210, SMB, SOIC) may go on the bottom but never under a card;
+   - the bottom under the SoC and the LPDDR5 is kept for their decoupling;
+   - each decoupling cap is placed straight after its IC and aimed at that IC's pins on its rail.
+
+Anchor positions (KiCad coordinates, y down, board 0..100 × 0..72 mm):
+
+| item | where |
+|---|---|
+| H1–H4 M2.5 | (3.425, 3.55), (96.575, 3.55), (3.425, 52.55), (96.575, 52.55): ROCK 5B 93.15 × 49.00 pattern (OI-MECH-01 closed) |
+| rear edge | J900 USB-C data, J1000 HDMI, J901 USB 3 ×2, J902 USB 2 ×2, J800 RJ45 |
+| left edge | J100 barrel, J1100 audio, J101 USB-C PD |
+| front edge | J1200 40-pin header (centre x 49), J1003 DSI FPC |
+| right edge | J1001 CAM0, J1002 CAM1 |
+| top centre | U400 RK3588 at (42.6, 36.2); U500/U501 LPDDR5 (placeholder footprint, area reserved) at x 22.8; U300 RK806 at (60.5, 22.0) |
+| top right | J801 Key-E 2230, card toward the front, stand-off H11 |
+| bottom | J700 AI 2280 (card centre y 17.8) and J701 NVMe 2280 (card centre y 40.5), sockets at the right, cards toward −x, stand-offs H5 and H6; J601 microSD at the left edge between them; brand line on bottom silk |
+
+Stand-off distance 73.63 mm (2280) and 23.63 mm (2230) from the socket hole line, measured on the Radxa ROCK 5B v1.41 bottom drawing [CONFIRM] (OI-MECH-06).
+
+Check output, pasted as run:
+
+```
+passed  place  1017/1017 placed, top 323, bottom 694, failed 0 []
+DRC: errors 0, warnings 3 (2 silk_over_copper, 1 silk_overlap), parity 0
+FAILED  decap  526 decoupling caps, 82 beyond limit (0201/0402: 6 mm at BGAs, 8 mm elsewhere; bulk 15 mm)
+info  decap  U400: 187 caps, 76 over, max 14.0 mm
+```
+
+Evidence:
+- `docs/evidence/stage5-placement.json` (every position);
+- `stage5-drc-placement.json`;
+- `stage5-decap-distance.json`;
+- `stage5-placement-top.png` and `stage5-placement-bottom-mirrored.png`.
+
+Decisions taken during placement:
+
+- **Silk.** Designators are on the Fab layer and in the assembly PDFs only. Silk keeps outlines and pin-1 marks. Dense 0201/0402 leaves no room for legible designators.
+- **J900 vendor pattern.** The shield pad sits 0.225 mm from its own NPTH. This is accepted at 0.2 mm for J900 only; the board floor is 0.2 mm and the kicad_dru 0.3 mm rule applies everywhere else (OI-LAY-01 closed, OI-FAB-03 open).
+- **BGA decoupling with through vias.**
+  - Every SoC ball via exits on the bottom, so no bottom part may cover another net's via.
+  - 0201 caps go exactly between an adjacent rail ball and GND ball. 0402 caps go on a diagonal pair at 45°, since their 0.96 mm pad pitch nearly matches the 0.92 mm diagonal.
+  - 47 SoC caps are placed this way; the rest stay off the ball field. This is why 76 SoC caps miss our own 6 mm guideline (OI-LAY-04).
+  - Laser microvias would remove the conflict (OI-LAY-05).
+- **Heat-sink plate.** It fastens through H1–H4 and needs a pedestal on the SoC, clearing J801's card and the tall top parts (OI-MECH-07).
+
+## 3. Floorplan (decided; as built in section 2a)
 
 The area budget comes from the real footprint courtyards on the staged board (`tools/area_check.py`, `docs/evidence/stage5-area-budget.json`):
 
@@ -94,7 +146,7 @@ It first runs DRC with parity, `ddrcheck` and a BOM completeness check, and writ
 
 ## 7. What unblocks the board, in order
 
-1. **You:** Pico-ITX hole positions and bottom envelope (OI-MECH-01). The AI-card cooling decision is made (OI-DEC-11).
+1. **Done:** hole positions (OI-MECH-01, ROCK 5B pattern) and the AI-card cooling decision (OI-DEC-11). Still open from you: send the JLC request (OI-DEC-12) with OI-FAB-03 added.
 2. **Rockchip:** RK3588 datasheet, hardware design guide with the LPDDR5 routing table, EVB layout, DRAM support list (OI-SRC-01 to 04). This also fixes the LPDDR5 footprint (OI-SRC-07).
 3. **JLC:** the stack-up answer (OI-FAB-01). The request is drafted in `hardware/fab/JLC-stackup-request.md` and has not been sent.
 4. **You or IT:** distributor and datasheet access for this build host, or the PDFs dropped in the repository (OI-SRC-06).
