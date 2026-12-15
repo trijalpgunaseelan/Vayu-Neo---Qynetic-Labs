@@ -4,12 +4,49 @@
   "dsn": "exported by tools/route_neo.py dsn; LPDDR5 placeholder pads detached",
   "host": "4 vCPU, 15 GB RAM, OpenJDK 21",
   "attempts": [
-    {"id": "A", "router": "Freerouting 1.9.0", "args": "-mp 40 -inc DDR", "limit_s": 3000, "exit": 124, "ses_written": false},
-    {"id": "B", "router": "Freerouting 1.9.0", "args": "-mp 5 -inc DDR,kicad_default,PWR", "limit_s": 5400, "exit": 124, "ses_written": false},
-    {"id": "C", "router": "Freerouting 2.1.0", "args": "-inc DDR --router.job_timeout=00:03:00", "limit_s": 400, "exit": 0, "ses_written": false,
-     "note": "job timeout ended pass 1 at 181 s: 1692 unrouted, 1644 vias, 0 clearance violations reported; 2.1.0 does not write the session file for a timed-out job"},
-    {"id": "D", "router": "Freerouting 2.1.0", "args": "-inc DDR --router.max_passes=1", "limit_s": 590, "exit": 124, "ses_written": false,
-     "note": "pass 1 not complete in 590 s"}
+    {
+      "id": "A",
+      "router": "Freerouting 1.9.0",
+      "args": "-mp 40 -inc DDR",
+      "limit_s": 3000,
+      "exit": 124,
+      "ses_written": false
+    },
+    {
+      "id": "B",
+      "router": "Freerouting 1.9.0",
+      "args": "-mp 5 -inc DDR,kicad_default,PWR",
+      "limit_s": 5400,
+      "exit": 124,
+      "ses_written": false
+    },
+    {
+      "id": "C",
+      "router": "Freerouting 2.1.0",
+      "args": "-inc DDR --router.job_timeout=00:03:00",
+      "limit_s": 400,
+      "exit": 0,
+      "ses_written": false,
+      "note": "job timeout ended pass 1 at 181 s: 1692 unrouted, 1644 vias, 0 clearance violations reported; 2.1.0 does not write the session file for a timed-out job"
+    },
+    {
+      "id": "D",
+      "router": "Freerouting 2.1.0",
+      "args": "-inc DDR --router.max_passes=1",
+      "limit_s": 590,
+      "exit": 124,
+      "ses_written": false,
+      "note": "pass 1 not complete in 590 s"
+    },
+    {
+      "id": "E",
+      "router": "Freerouting 2.1.0",
+      "args": "-inc DDR,kicad_default,PWR --router.max_passes=3",
+      "limit_s": 4800,
+      "exit": 124,
+      "ses_written": false,
+      "note": "pass 1 not complete in 80 min"
+    }
   ],
   "conclusion": "No autorouted copper was produced. The board stays at planes, SoC fanout, power islands and GND stitching only."
 }

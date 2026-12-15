@@ -1,26 +1,27 @@
 # Vayu Neo — Placement, routing, verification and fab package (Rev A0, Stages 5 to 8)
 
-**Updated:** 15 December 2026 · **Status:** Stage 5 placement done and DRC-clean (section 2a); the decoupling-distance check does not pass yet (OI-LAY-04). Stage 6 routing is in progress and cannot pass while the LPDDR5 footprint is a placeholder (section 4a). Stages 7 and 8 stay blocked.
+**Updated:** 15 December 2026 · **Status:** Stage 5 placement done and DRC-clean (section 2a); the decoupling-distance check does not pass yet (OI-LAY-04). Stage 6 routing has not passed: planes, fanout and stitching are in, no signal tracks; five autorouter attempts produced no copper, and the LPDDR5 footprint is still a placeholder (section 4a). Stages 7 and 8 stay blocked.
 
 ## 1. Where each stage stands
 
 | stage | gate | state today | blocked by |
 |---|---|---|---|
 | 5 Placement | all parts inside the outline, courtyards clear, keep-outs, mounting holes | **done**: 1017 placed, DRC 0 errors, parity 0 (section 2a); decap check 82 over our guideline | LPDDR5 footprint is a placeholder (OI-SRC-07); decap pass with the Rockchip HDG (OI-LAY-04) |
-| 6 Routing | DRC 0, unconnected 0, parity 0, `ddrcheck` passed | `failed  drc  kicad 9.0.3, 1 errors, 398 warnings, 499 unconnected, 0 parity`; `ddrcheck` 272 checks not routed | stage 5; OI-SRC-02 LPDDR5 routing table (every limit in `tools/data/rk3588_lpddr5_rules.json` is null); OI-FAB-01 JLC stack-up answer |
+| 6 Routing | DRC 0, unconnected 0, parity 0, `ddrcheck` passed | **not passed**: planes, SoC fanout, In4 power islands and GND stitching only; DRC 0 errors, 2190 connections unrouted, parity 0; `ddrcheck` 272 not routed; five autorouter attempts produced no copper (section 4a) | LPDDR5 footprint placeholder (OI-SRC-07); OI-SRC-02 LPDDR5 routing table; hand routing of high-speed nets (OI-LAY-06); OI-FAB-01 JLC stack-up answer |
 | 7 Verification and BOM | MPN, alternate, LCSC / Mouser, Rs. at 1K / 10K on every line | 173 lines; 55 with a selected MPN; 118 need an MPN or a CONFIRM value; no prices | OI-SRC-06 (distributor sites unreachable from this build host); Stage 2 datasheet checks |
 | 8 Fab package | Gerber, drill, IPC-D-356, IPC-2581, ODB++, pick and place, STEP, assembly drawings, BOM, stack-up | `tools/fab_package.sh` written; its gate refuses to export | stages 6 and 7 |
 
-The gate output today, pasted as run:
+The gate output today, pasted as run (Stage 6 lines from 15 December 2026, prepped board):
 
 ```
-failed  drc  kicad 9.0.3, 1 errors, 398 warnings, 499 unconnected, 0 parity
+FAILED  drc  errors 0, warnings 204, unconnected 499, parity 0
+info  unrouted  2190 connections unrouted; DDR class 150 (blocked by OI-SRC-07)
 failed  ddrcheck  272 checks, 0 DDR nets measured: 0 passed, 0 failed, 0 blocked (no limit), 272 not routed
 failed  bom  131 lines without a confirmed MPN
 failed  fab  gate not met: no fab files written
 ```
 
-The DRC error is inside the stock KiCad footprint for J900 (Amphenol 12401610E4-2A): its NPTH pegs sit closer to the footprint's own copper than our 0.3 mm edge rule. It is resolved at placement with a footprint-level rule or a checked local override, not a global exclusion. The 398 warnings are silkscreen on the staged parts. The 499 unconnected items are the ratsnest.
+DRC has 0 errors: the J900 NPTH-to-copper error was closed with a footprint-scoped 0.2 mm rule (OI-LAY-01, OI-FAB-03). 199 of the 204 warnings are fanout vias with no track yet. The DRC report caps unconnected items at 499; the true unrouted count is 2190.
 
 ## 2. What was fixed during this stage
 
@@ -119,6 +120,43 @@ What this decision sets for the layout and the case:
 - **Order:** LPDDR5 first (both channels, Rockchip table), then PCIe 3.0 and refclks, USB 3 and USBDP, HDMI 2.1, MIPI, then the rest.
 - **DRAM:** `tools/ddrcheck_kicad.py` is the gate. It is the Vayu One length engine with LPDDR5 groups (DQ to DQS, DM to DQS, WCK and CK pairs, WCK to CK, CA and CS to CK, per sub-channel). It passes its self-test. It returns "blocked" while any limit is null, so it cannot pass on guesses.
 - **Length engine caveat:** on Vayu One it was used with kicad-cli 10; here it runs on 9.0.3. Prove that 9.0.3 reports `length_out_of_range` the same way on the first routed byte lane before relying on it.
+
+## 4a. Stage 6 routing, as attempted (15 December 2026)
+
+**Result: not passed.** The board carries the routing infrastructure but no signal tracks.
+
+What `tools/route_neo.py prep` built (`docs/evidence/stage6-prep.json`):
+
+- GND planes on In1, In3 and In6; In4 is the power layer with 38 islands, one per SoC rail, cut by nearest power ball.
+- SoC fanout: 422 GND, 151 power and 292 signal vias in pad; 221 outer-ring balls escape on the surface; 2 balls blocked.
+- 838 GND stitching vias at SMD ground pads (20 blocked).
+- All vias 0.30/0.15 mm through, POFV where in pad.
+
+Checks on that board, as run:
+
+```
+FAILED  drc  errors 0, warnings 204, unconnected 499, parity 0
+info  unrouted  2190 connections unrouted; DDR class 150 (blocked by OI-SRC-07)
+failed  ddrcheck  272 checks, 0 DDR nets measured: 0 passed, 0 failed, 0 blocked (no limit), 272 not routed
+```
+
+199 of the 204 warnings are fanout vias with no track on them yet. KiCad's DRC report caps unconnected items at 499; `tools/unrouted.py` reads the true count from the connectivity engine.
+
+Autorouter attempts (`docs/evidence/stage6-autoroute-attempts.json`), LPDDR5 nets excluded in all:
+
+| attempt | router | scope | limit | result |
+|---|---|---|---|---|
+| A | Freerouting 1.9.0 | all except DDR, 40 passes | 50 min | timed out, no session file |
+| B | Freerouting 1.9.0 | high-speed classes only, 5 passes | 90 min | timed out, no session file |
+| C | Freerouting 2.1.0 | all except DDR, 3 min job limit | 3 min | pass 1 cut at 181 s: 1692 unrouted, 0 clearance violations; 2.1.0 does not save a timed-out job |
+| D | Freerouting 2.1.0 | all except DDR, 1 pass | 10 min | pass 1 not complete |
+| E | Freerouting 2.1.0 | high-speed classes only, 3 passes | 80 min | pass 1 not complete |
+
+**Decisions and risk:**
+
+- Autorouting a 1017-part, 8-layer RK3588 board does not converge on this 4-CPU build host. Even had it done so, its copper would only show the board can be routed. PCIe 3.0, USB 3, HDMI 2.1 and MIPI need hand routing against the Stage 4 impedance and skew rules (OI-LAY-06), so I am not spending more host time on the autorouter.
+- LPDDR5 routing waits for the real footprint (OI-SRC-07) and the Rockchip routing table (OI-SRC-02). `ddrcheck` stays the gate.
+- Routing order when unblocked stays as section 4: LPDDR5, then PCIe and refclks, USB 3 and USBDP, HDMI 2.1, MIPI, then low-speed and power. Freerouting can then fill the low-speed nets on top of the hand-routed copper, run on a larger host (16+ cores) with the `-inc` list extended to every hand-routed class.
 
 ## 5. BOM and pricing (Stage 7)
 
