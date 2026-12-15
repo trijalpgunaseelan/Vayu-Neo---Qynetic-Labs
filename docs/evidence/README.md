@@ -17,6 +17,15 @@ Every check result is saved here as JSON by the tool that produced it. A stage i
 | `stage5-drc-staging.json` | KiCad 9.0.3 `kicad-cli pcb drc --schematic-parity` | 5 | baseline only: rules and net classes load, schematic parity 0 (checked). Not a pass (parts unplaced, nothing routed) |
 | `stage5-area-budget.json` | `tools/area_check.py` | 5 | information: courtyard area of every footprint against the outline (68 % of two sides) |
 | `stage6-ddrcheck-staging.json` | `tools/ddrcheck_kicad.py` | 6 | LPDDR5 length groups measured against `tools/data/rk3588_lpddr5_rules.json`. Today: 272 checks, nothing routed, every limit null (blocked) |
+| `stage5-placement.json` | `tools/place_neo.py` | 5 | placement summary: 1017/1017 placed, top 323, bottom 694, failed 0; 47 SoC decaps via-aligned; brand silk position |
+| `stage5-drc-placement.json` | KiCad 9.0.3 `kicad-cli pcb drc --schematic-parity` | 5 | placed board: 0 errors, 3 silk warnings, parity 0 |
+| `stage5-decap-distance.json` | `tools/decap_distance.py` | 5 | failed: 526 decoupling caps, 82 beyond our guideline (76 at U400), OI-LAY-04 |
+| `stage5-placement-top.png`, `stage5-placement-bottom-mirrored.png` | KiCad PDF export, rendered | 5 | placement images (v1; v2 moved only bottom decaps under the SoC) |
+| `stage6-prep.json` | `tools/route_neo.py prep` | 6 | planes, SoC fanout vias, 38 In4 power islands, 838 GND stitching vias |
+| `stage6-drc.json` | `tools/route_neo.py report` | 6 | failed: 0 errors, 204 warnings (199 dangling fanout vias), unconnected 499 shown (capped), parity 0 |
+| `stage6-unrouted.json` | `tools/unrouted.py` | 6 | true unrouted count from the connectivity engine: 2190; DDR class 150 |
+| `stage6-ddrcheck.json` | `tools/ddrcheck_kicad.py` | 6 | failed: 272 checks, none routed |
+| `stage6-autoroute-attempts.json` | Freerouting 1.9.0 and 2.1.0 | 6 | every autorouter attempt, its limit and exit code; none produced copper |
 | `stage8-gate-drc.json`, `stage8-gate-ddrcheck.json` | `tools/fab_package.sh --gate` | 8 | the fab gate's own DRC and ddrcheck runs. Today the gate refuses |
 | `stage9-dts-compile.json` | `tools/build_dts.sh` | 9 | board DT compiles with cpp + dtc 1.7.2 against Linux v7.2.11 and U-Boot v2026.10 `dts/upstream`, with no warning beyond those of the ROCK 5B reference |
 | `stage9-kconfig-check.json` | `tools/check_kconfig.py` | 9 | every symbol in `firmware/linux/vayu-neo.config` exists in Linux v7.2.11 |
