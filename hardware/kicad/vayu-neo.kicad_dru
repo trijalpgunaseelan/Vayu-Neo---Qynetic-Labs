@@ -117,3 +117,12 @@
 	(condition "A.intersectsArea('BGA_FANOUT_U501') && B.intersectsArea('BGA_FANOUT_U501')")
 	(constraint clearance (min 0.0762mm))
 	(constraint track_width (min 0.0762mm)))
+
+
+# ---- Vendor land-pattern exceptions -------------------------------------------
+# J900 Amphenol 12401610E4-2A: the vendor pattern (KiCad stock footprint) puts the S1 shield pad 0.225 mm from
+# its own oval locating NPTH. KiCad checks NPTH walls as board edge. Accepted at 0.2 mm inside J900 only;
+# [CONFIRM] JLC NPTH-to-copper minimum (OI-FAB-03).
+(rule "J900 vendor NPTH to shield pad"
+	(condition "A.Parent.Reference == 'J900' || B.Parent.Reference == 'J900'")
+	(constraint edge_clearance (min 0.2mm)))

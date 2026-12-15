@@ -1,0 +1,119 @@
+(version 1)
+
+# =============================================================================
+#  Vayu Neo rev A0 - design rules (provisional until JLC confirms the stack, OI-FAB-01)
+#
+#  Fab: JLCPCB, 8 layers, 1.6 mm, via-in-pad epoxy filled and capped (POFV).
+#  Sources (no number below is a guess):
+#    JLCPCB capabilities, multilayer 1 oz, as quoted in Vayu One rev2/vayu-one-12L.kicad_dru:
+#      "0.09 / 0.09 mm (3.5 / 3.5 mil). 3 mil is acceptable in BGA fan-outs."
+#      min via hole 0.15 mm, min via diameter 0.25 mm; hole to hole 0.2 mm
+#    JLC reply 23 October 2026 (Vayu One docs): 3 mil only inside BGA fan-out areas.
+#    Widths and gaps: tools/zsolve.py on the proposed stack (docs/evidence/stage4-impedance.json).
+#
+#  DDR: 50 R SE / 100 R diff, the Rockchip LPDDR4X rule as applied on Vayu One rev 2 (MYIR review,
+#  11 December 2026). The RK3588 LPDDR5 figure replaces it when the HDG arrives (OI-SRC-02).
+#
+#  Layers: F.Cu sig | In1 GND | In2 sig | In3 GND | In4 PWR | In5 sig | In6 GND | B.Cu sig
+#  Inner signal layers In2 and In5 are striplines (0.13 mm to each reference).
+#  KiCad resolves each constraint from the LAST matching rule: general rules first,
+#  fan-out exceptions last.
+# =============================================================================
+
+
+# ---- JLC minimums -----------------------------------------------------------
+
+(rule "JLC min track 3.5 mil"
+	(constraint track_width (min 0.089mm)))
+
+(rule "JLC min clearance 3.5 mil"
+	(constraint clearance (min 0.089mm)))
+
+(rule "JLC via hole-to-hole 0.2 mm"
+	(constraint hole_to_hole (min 0.2mm)))
+
+(rule "JLC min via"
+	(condition "A.Type == 'Via'")
+	(constraint hole_size (min 0.15mm))
+	(constraint via_diameter (min 0.25mm)))
+
+(rule "Copper to board edge"
+	(constraint edge_clearance (min 0.3mm)))
+
+
+# ---- Impedance-controlled widths on the inner striplines (In2, In5) -----------
+# The net class holds the outer (microstrip) value; these override on In2/In5.
+
+(rule "Z SE 50R inner"
+	(layer "In2.Cu") (layer "In5.Cu")
+	(condition "A.NetClass == 'SE_50'")
+	(constraint track_width (min 0.089mm) (opt 0.103mm)))
+
+(rule "Z DDR 50R SE inner"
+	(condition "A.NetClass == 'DDR' && !A.isCoupledDiffPair() && (A.Layer == 'In2.Cu' || A.Layer == 'In5.Cu')")
+	(constraint track_width (min 0.089mm) (opt 0.103mm)))
+
+(rule "Z DDR 100R diff inner"
+	(condition "A.NetClass == 'DDR' && A.isCoupledDiffPair() && (A.Layer == 'In2.Cu' || A.Layer == 'In5.Cu')")
+	(constraint track_width (min 0.089mm) (opt 0.089mm))
+	(constraint diff_pair_gap (min 0.089mm) (opt 0.202mm)))
+
+(rule "Z USB 90R diff inner"
+	(condition "A.NetClass == 'USB_90' && (A.Layer == 'In2.Cu' || A.Layer == 'In5.Cu')")
+	(constraint track_width (min 0.089mm) (opt 0.089mm))
+	(constraint diff_pair_gap (min 0.089mm) (opt 0.108mm)))
+
+(rule "Z 100R diff inner"
+	(condition "(A.NetClass == 'PCIE_100' || A.NetClass == 'DIFF_100') && (A.Layer == 'In2.Cu' || A.Layer == 'In5.Cu')")
+	(constraint track_width (min 0.089mm) (opt 0.089mm))
+	(constraint diff_pair_gap (min 0.089mm) (opt 0.202mm)))
+
+
+# ---- Reference planes stay whole ----------------------------------------------
+
+(rule "No signal tracks on ground planes"
+	(layer "In1.Cu") (layer "In3.Cu") (layer "In6.Cu")
+	(condition "A.Type == 'Track' && A.NetName != 'GND'")
+	(constraint disallow track))
+
+(rule "No high-speed tracks on the power plane"
+	(layer "In4.Cu")
+	(condition "A.Type == 'Track' && (A.NetClass == 'DDR' || A.NetClass == 'PCIE_100' || A.NetClass == 'USB_90' || A.NetClass == 'DIFF_100')")
+	(constraint disallow track))
+
+
+# ---- Spacing to other nets for high-speed pairs ---------------------------------
+# 3 W from a pair to anything else (W = 0.089 mm outer, rounded up). Rockchip's own figure
+# for RK3588 replaces this when the HDG arrives (OI-SRC-02).
+
+(rule "Diff pair to other nets"
+	(condition "(A.NetClass == 'PCIE_100' || A.NetClass == 'DIFF_100' || A.NetClass == 'USB_90') && A.Net != B.Net && !(A.intersectsArea('BGA_FANOUT_U400') || A.intersectsArea('BGA_FANOUT_U500') || A.intersectsArea('BGA_FANOUT_U501')) && !(B.intersectsArea('BGA_FANOUT_U400') || B.intersectsArea('BGA_FANOUT_U500') || B.intersectsArea('BGA_FANOUT_U501'))")
+	(constraint clearance (min 0.27mm)))
+
+
+# ---- Pair skew (intra-pair) -----------------------------------------------------
+# 5 mil intra-pair skew as a working limit; Rockchip RK3588 HDG values replace it (OI-SRC-02).
+
+(rule "Intra-pair skew"
+	(condition "A.inDiffPair('*')")
+	(constraint skew (max 0.127mm)))
+
+
+# ---- JLC: 3 mil inside BGA fan-outs (LAST, so these win in their areas) ---------
+# BGA_FANOUT_U400 (RK3588), BGA_FANOUT_U500 / U501 (LPDDR5): rule areas drawn on each ball
+# field grown by 0.75 mm, as on Vayu One.
+
+(rule "JLC 3 mil inside U400 BGA fan-out"
+	(condition "A.intersectsArea('BGA_FANOUT_U400') && B.intersectsArea('BGA_FANOUT_U400')")
+	(constraint clearance (min 0.0762mm))
+	(constraint track_width (min 0.0762mm)))
+
+(rule "JLC 3 mil inside U500 BGA fan-out"
+	(condition "A.intersectsArea('BGA_FANOUT_U500') && B.intersectsArea('BGA_FANOUT_U500')")
+	(constraint clearance (min 0.0762mm))
+	(constraint track_width (min 0.0762mm)))
+
+(rule "JLC 3 mil inside U501 BGA fan-out"
+	(condition "A.intersectsArea('BGA_FANOUT_U501') && B.intersectsArea('BGA_FANOUT_U501')")
+	(constraint clearance (min 0.0762mm))
+	(constraint track_width (min 0.0762mm)))

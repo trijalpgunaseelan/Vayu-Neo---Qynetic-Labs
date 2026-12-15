@@ -144,7 +144,7 @@ def main():
     ds.m_ViasMinAnnularWidth = mm(0.05)
     ds.m_HoleClearance = mm(0.089)
     ds.m_HoleToHoleMin = mm(0.2)
-    ds.m_CopperEdgeClearance = mm(0.3)
+    ds.m_CopperEdgeClearance = mm(0.2)   # floor for the J900 vendor-pattern exception; kicad_dru holds 0.3 mm elsewhere
     ds.m_MicroViasMinSize = mm(0.2)
     ds.m_MicroViasMinDrill = mm(0.1)
     board.Save(str(OUT))
