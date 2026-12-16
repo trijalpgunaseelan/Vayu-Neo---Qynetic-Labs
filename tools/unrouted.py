@@ -36,6 +36,6 @@ eng = cn.GetUnconnectedCount(True)
 res = {'board': board, 'unrouted_total': eng, 'ddr_class_unrouted': per_class.get('DDR', 0),
        'note': 'total from the pcbnew connectivity engine; DDR count from pad clusters (DDR nets have no zones)',
        'top_nets_by_pad_cluster': per_net.most_common(25)}
-print(f"info  unrouted  {eng} connections unrouted; DDR class {per_class.get('DDR', 0)} (blocked by OI-SRC-07)")
+print(f"info  unrouted  {eng} connections unrouted; DDR class {per_class.get('DDR', 0)} (lengths ungraded until OI-SRC-02)")
 if out:
     json.dump(res, open(out, 'w'), indent=1)

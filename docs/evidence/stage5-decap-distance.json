@@ -1,7 +1,7 @@
 {
  "board": "hardware/kicad/vayu-neo.kicad_pcb",
  "caps": 526,
- "over_limit": 82,
+ "over_limit": 89,
  "by_ic": {
   "U210": {
    "caps": 5,
@@ -20,13 +20,18 @@
   },
   "U400": {
    "caps": 187,
-   "over": 76,
-   "max_mm": 13.99
+   "over": 83,
+   "max_mm": 36.43
   },
   "U300": {
    "caps": 26,
    "over": 0,
    "max_mm": 6.64
+  },
+  "U500": {
+   "caps": 22,
+   "over": 1,
+   "max_mm": 13.81
   },
   "U301": {
    "caps": 4,
@@ -134,9 +139,9 @@
    "max_mm": 7.94
   },
   "U501": {
-   "caps": 70,
+   "caps": 57,
    "over": 0,
-   "max_mm": 5.62
+   "max_mm": 10.19
   },
   "L2003": {
    "caps": 4,
@@ -184,9 +189,9 @@
    "max_mm": 1.75
   },
   "L3009": {
-   "caps": 2,
+   "caps": 4,
    "over": 0,
-   "max_mm": 2.72
+   "max_mm": 4.87
   },
   "U203": {
    "caps": 1,
@@ -217,11 +222,6 @@
    "caps": 2,
    "over": 0,
    "max_mm": 3.13
-  },
-  "U500": {
-   "caps": 11,
-   "over": 1,
-   "max_mm": 7.28
   },
   "U600": {
    "caps": 9,
@@ -365,6 +365,15 @@
    "ic": "U300",
    "dist_mm": 1.78,
    "limit_mm": 8.0,
+   "same_side": true,
+   "ok": true
+  },
+  {
+   "cap": "C5062",
+   "net": "VDDQ_DDR_S0",
+   "ic": "U500",
+   "dist_mm": 3.18,
+   "limit_mm": 6.0,
    "same_side": true,
    "ok": true
   },
@@ -1197,6 +1206,15 @@
    "ok": true
   },
   {
+   "cap": "C5039",
+   "net": "VDD2H_DDR_S3",
+   "ic": "U501",
+   "dist_mm": 9.36,
+   "limit_mm": 15.0,
+   "same_side": true,
+   "ok": true
+  },
+  {
    "cap": "C9040",
    "net": "/09-usb/US_VBUS_B1",
    "ic": "U9004",
@@ -1341,6 +1359,15 @@
    "ok": true
   },
   {
+   "cap": "C5060",
+   "net": "VDDQ_DDR_S0",
+   "ic": "U501",
+   "dist_mm": 1.6,
+   "limit_mm": 6.0,
+   "same_side": true,
+   "ok": true
+  },
+  {
    "cap": "C2034",
    "net": "3V3_AI",
    "ic": "U210",
@@ -1353,7 +1380,7 @@
    "cap": "C5038",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 5.62,
+   "dist_mm": 5.27,
    "limit_mm": 15.0,
    "same_side": true,
    "ok": true
@@ -1392,6 +1419,15 @@
    "dist_mm": 0.82,
    "limit_mm": 8.0,
    "same_side": false,
+   "ok": true
+  },
+  {
+   "cap": "C5036",
+   "net": "VCC_1V8_S3",
+   "ic": "U501",
+   "dist_mm": 3.98,
+   "limit_mm": 6.0,
+   "same_side": true,
    "ok": true
   },
   {
@@ -1496,8 +1532,8 @@
   {
    "cap": "C5059",
    "net": "VDDQ_DDR_S0",
-   "ic": "U501",
-   "dist_mm": 0.1,
+   "ic": "U500",
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -1542,7 +1578,7 @@
    "cap": "C5025",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -1593,15 +1629,6 @@
    "ok": true
   },
   {
-   "cap": "C5062",
-   "net": "VDDQ_DDR_S0",
-   "ic": "U500",
-   "dist_mm": 2.12,
-   "limit_mm": 6.0,
-   "same_side": false,
-   "ok": true
-  },
-  {
    "cap": "C3068",
    "net": "/03-pmic-core/PM_PWRON_L",
    "ic": "U300",
@@ -1623,7 +1650,7 @@
    "cap": "C4057",
    "net": "VDDA_0V75_S0",
    "ic": "U400",
-   "dist_mm": 7.76,
+   "dist_mm": 8.73,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -1641,7 +1668,7 @@
    "cap": "C5027",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 4.4,
+   "dist_mm": 8.96,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -1668,7 +1695,7 @@
    "cap": "C5072",
    "net": "VCC_1V8_S3",
    "ic": "U501",
-   "dist_mm": 1.0,
+   "dist_mm": 4.03,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -1695,7 +1722,7 @@
    "cap": "C5023",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.02,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -1730,8 +1757,8 @@
   {
    "cap": "C5051",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 1.37,
+   "ic": "U500",
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -1767,7 +1794,7 @@
    "cap": "C4160",
    "net": "VDD_GPU_S0",
    "ic": "U400",
-   "dist_mm": 11.2,
+   "dist_mm": 13.01,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -1776,7 +1803,7 @@
    "cap": "C5001",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 3.65,
+   "dist_mm": 3.35,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -1848,7 +1875,7 @@
    "cap": "C4159",
    "net": "VDD_GPU_S0",
    "ic": "U400",
-   "dist_mm": 10.28,
+   "dist_mm": 18.76,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -1920,7 +1947,7 @@
    "cap": "C4092",
    "net": "VDDQ_DDR_S0",
    "ic": "U500",
-   "dist_mm": 1.35,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -1947,7 +1974,7 @@
    "cap": "C5013",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.02,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -1964,8 +1991,8 @@
   {
    "cap": "C5069",
    "net": "VDD2L_0V9_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.61,
+   "ic": "U500",
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2009,8 +2036,8 @@
   {
    "cap": "C5046",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.44,
+   "ic": "U500",
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2064,7 +2091,7 @@
    "cap": "C5004",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.02,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2090,8 +2117,8 @@
   {
    "cap": "C5021",
    "net": "VDDQ_DDR_S0",
-   "ic": "U501",
-   "dist_mm": 0.09,
+   "ic": "U500",
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2118,7 +2145,7 @@
    "cap": "C5005",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2154,7 +2181,7 @@
    "cap": "C5009",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.02,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2226,7 +2253,7 @@
    "cap": "C5045",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.42,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2244,7 +2271,7 @@
    "cap": "C5065",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 4.42,
+   "dist_mm": 4.51,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -2289,7 +2316,7 @@
    "cap": "C5073",
    "net": "VCC_1V8_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 3.07,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2298,7 +2325,7 @@
    "cap": "C5015",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2352,7 +2379,7 @@
    "cap": "C5026",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.08,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2406,7 +2433,7 @@
    "cap": "C5010",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2441,10 +2468,10 @@
   {
    "cap": "C4086",
    "net": "VDDQ_DDR_S0",
-   "ic": "U500",
-   "dist_mm": 1.02,
+   "ic": "L3009",
+   "dist_mm": 4.3,
    "limit_mm": 15.0,
-   "same_side": false,
+   "same_side": true,
    "ok": true
   },
   {
@@ -2523,7 +2550,7 @@
    "cap": "C5008",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2667,7 +2694,7 @@
    "cap": "C5043",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.42,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2720,17 +2747,17 @@
   {
    "cap": "C4087",
    "net": "VDDQ_DDR_S0",
-   "ic": "U500",
-   "dist_mm": 2.43,
+   "ic": "L3009",
+   "dist_mm": 4.87,
    "limit_mm": 15.0,
-   "same_side": false,
+   "same_side": true,
    "ok": true
   },
   {
    "cap": "C5032",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.13,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2766,7 +2793,7 @@
    "cap": "C5044",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.25,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2811,7 +2838,7 @@
    "cap": "C5019",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.53,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2829,7 +2856,7 @@
    "cap": "C5042",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.5,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2838,10 +2865,10 @@
    "cap": "C4185",
    "net": "VDD_VDENC_S0",
    "ic": "U400",
-   "dist_mm": 13.39,
+   "dist_mm": 30.74,
    "limit_mm": 15.0,
    "same_side": false,
-   "ok": true
+   "ok": false
   },
   {
    "cap": "C1012",
@@ -2883,7 +2910,7 @@
    "cap": "C5024",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.32,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2964,16 +2991,16 @@
    "cap": "C4154",
    "net": "VDD_GPU_S0",
    "ic": "U400",
-   "dist_mm": 11.46,
+   "dist_mm": 28.33,
    "limit_mm": 15.0,
    "same_side": false,
-   "ok": true
+   "ok": false
   },
   {
    "cap": "C5056",
    "net": "VDDQ_DDR_S0",
-   "ic": "U501",
-   "dist_mm": 2.08,
+   "ic": "U500",
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -2990,8 +3017,8 @@
   {
    "cap": "C5067",
    "net": "VDD2L_0V9_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.05,
+   "ic": "U500",
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3000,7 +3027,7 @@
    "cap": "C5002",
    "net": "VDD2H_DDR_S3",
    "ic": "U500",
-   "dist_mm": 1.18,
+   "dist_mm": 13.81,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -3035,8 +3062,8 @@
   {
    "cap": "C5049",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.41,
+   "ic": "U500",
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3045,7 +3072,7 @@
    "cap": "C5033",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.58,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3072,7 +3099,7 @@
    "cap": "C5028",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 4.07,
+   "dist_mm": 3.71,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -3081,7 +3108,7 @@
    "cap": "C5029",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 1.8,
+   "dist_mm": 9.75,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -3108,7 +3135,7 @@
    "cap": "C5030",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 1.37,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3171,7 +3198,7 @@
    "cap": "C4188",
    "net": "VDD_VDENC_S0",
    "ic": "U400",
-   "dist_mm": 11.58,
+   "dist_mm": 15.03,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -3278,8 +3305,8 @@
   {
    "cap": "C5053",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.03,
+   "ic": "U500",
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3315,7 +3342,7 @@
    "cap": "C5037",
    "net": "VCC_1V8_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 4.34,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3414,7 +3441,7 @@
    "cap": "C5047",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.6,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3450,7 +3477,7 @@
    "cap": "C5068",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3495,7 +3522,7 @@
    "cap": "C4088",
    "net": "VDDQ_DDR_S0",
    "ic": "U500",
-   "dist_mm": 7.28,
+   "dist_mm": 7.29,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -3585,7 +3612,7 @@
    "cap": "C5018",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 1.14,
+   "dist_mm": 7.74,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -3602,8 +3629,8 @@
   {
    "cap": "C5050",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.03,
+   "ic": "U500",
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3630,7 +3657,7 @@
    "cap": "C4190",
    "net": "VDD_VDENC_S0",
    "ic": "U400",
-   "dist_mm": 11.89,
+   "dist_mm": 13.54,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -3639,7 +3666,7 @@
    "cap": "C4097",
    "net": "VDDQ_DDR_S0",
    "ic": "U500",
-   "dist_mm": 3.46,
+   "dist_mm": 3.44,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3657,7 +3684,7 @@
    "cap": "C5020",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.02,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3693,7 +3720,7 @@
    "cap": "C4089",
    "net": "VDDQ_DDR_S0",
    "ic": "U500",
-   "dist_mm": 1.43,
+   "dist_mm": 1.49,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3702,7 +3729,7 @@
    "cap": "C4147",
    "net": "VDD_DDR_S0",
    "ic": "U400",
-   "dist_mm": 9.47,
+   "dist_mm": 15.94,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -3729,10 +3756,10 @@
    "cap": "C4186",
    "net": "VDD_VDENC_S0",
    "ic": "U400",
-   "dist_mm": 13.99,
+   "dist_mm": 36.43,
    "limit_mm": 15.0,
    "same_side": false,
-   "ok": true
+   "ok": false
   },
   {
    "cap": "C2040",
@@ -3747,7 +3774,7 @@
    "cap": "C5071",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.52,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3765,7 +3792,7 @@
    "cap": "C5003",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 1.33,
+   "dist_mm": 8.7,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -3861,15 +3888,6 @@
    "ok": true
   },
   {
-   "cap": "C5039",
-   "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 2.51,
-   "limit_mm": 15.0,
-   "same_side": false,
-   "ok": true
-  },
-  {
    "cap": "C3100",
    "net": "/03-pmic-core/PM_EN_U305",
    "ic": "U305",
@@ -3881,8 +3899,8 @@
   {
    "cap": "C5054",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.32,
+   "ic": "U500",
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -3963,7 +3981,7 @@
    "cap": "C5040",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 1.94,
+   "dist_mm": 2.01,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -4089,7 +4107,7 @@
    "cap": "C5034",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 1.26,
+   "dist_mm": 1.08,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4125,10 +4143,10 @@
    "cap": "C4184",
    "net": "VDD_VDENC_S0",
    "ic": "U400",
-   "dist_mm": 12.63,
+   "dist_mm": 30.55,
    "limit_mm": 15.0,
    "same_side": false,
-   "ok": true
+   "ok": false
   },
   {
    "cap": "C2037",
@@ -4152,7 +4170,7 @@
    "cap": "C5012",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4215,7 +4233,7 @@
    "cap": "C5064",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U500",
-   "dist_mm": 0.87,
+   "dist_mm": 12.56,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -4233,10 +4251,10 @@
    "cap": "C4156",
    "net": "VDD_GPU_S0",
    "ic": "U400",
-   "dist_mm": 11.74,
+   "dist_mm": 28.49,
    "limit_mm": 15.0,
    "same_side": false,
-   "ok": true
+   "ok": false
   },
   {
    "cap": "C3002",
@@ -4260,10 +4278,10 @@
    "cap": "C4183",
    "net": "VDD_VDENC_S0",
    "ic": "U400",
-   "dist_mm": 12.81,
+   "dist_mm": 35.18,
    "limit_mm": 15.0,
    "same_side": false,
-   "ok": true
+   "ok": false
   },
   {
    "cap": "C8013",
@@ -4287,7 +4305,7 @@
    "cap": "C5022",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.02,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4296,7 +4314,7 @@
    "cap": "C5061",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.96,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4323,7 +4341,7 @@
    "cap": "C4189",
    "net": "VDD_VDENC_S0",
    "ic": "U400",
-   "dist_mm": 11.87,
+   "dist_mm": 10.87,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -4332,7 +4350,7 @@
    "cap": "C5041",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.25,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4359,7 +4377,7 @@
    "cap": "C5031",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.12,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4368,7 +4386,7 @@
    "cap": "C5017",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4458,7 +4476,7 @@
    "cap": "C5016",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4484,8 +4502,8 @@
   {
    "cap": "C5052",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.03,
+   "ic": "U500",
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4512,7 +4530,7 @@
    "cap": "C5063",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.3,
+   "dist_mm": 0.92,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4520,8 +4538,8 @@
   {
    "cap": "C5048",
    "net": "VDD2H_DDR_S3",
-   "ic": "U501",
-   "dist_mm": 0.03,
+   "ic": "U500",
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4557,7 +4575,7 @@
    "cap": "C5070",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 2.13,
+   "dist_mm": 2.21,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4566,7 +4584,7 @@
    "cap": "C5035",
    "net": "VCC_1V8_S3",
    "ic": "U501",
-   "dist_mm": 1.8,
+   "dist_mm": 4.94,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4584,7 +4602,7 @@
    "cap": "C5006",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.02,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4653,15 +4671,6 @@
    "ok": true
   },
   {
-   "cap": "C5060",
-   "net": "VDDQ_DDR_S0",
-   "ic": "U501",
-   "dist_mm": 0.03,
-   "limit_mm": 6.0,
-   "same_side": false,
-   "ok": true
-  },
-  {
    "cap": "C7007",
    "net": "/07-pcie-m2/PC_CK_1V8",
    "ic": "U701",
@@ -4692,7 +4701,7 @@
    "cap": "C5066",
    "net": "VDD2L_0V9_DDR_S3",
    "ic": "U501",
-   "dist_mm": 1.3,
+   "dist_mm": 10.19,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true
@@ -4710,7 +4719,7 @@
    "cap": "C4169",
    "net": "VDD_LOG_S0",
    "ic": "U400",
-   "dist_mm": 13.8,
+   "dist_mm": 28.01,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -4719,7 +4728,7 @@
    "cap": "C4146",
    "net": "VDD_DDR_S0",
    "ic": "U400",
-   "dist_mm": 9.66,
+   "dist_mm": 10.62,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": false
@@ -4728,7 +4737,7 @@
    "cap": "C5011",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.7,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4809,7 +4818,7 @@
    "cap": "C5057",
    "net": "VDDQ_DDR_S0",
    "ic": "U500",
-   "dist_mm": 2.21,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4863,19 +4872,10 @@
    "cap": "C4143",
    "net": "VDD_DDR_S0",
    "ic": "U400",
-   "dist_mm": 10.51,
+   "dist_mm": 26.21,
    "limit_mm": 15.0,
    "same_side": false,
-   "ok": true
-  },
-  {
-   "cap": "C5036",
-   "net": "VCC_1V8_S3",
-   "ic": "U501",
-   "dist_mm": 0.18,
-   "limit_mm": 6.0,
-   "same_side": false,
-   "ok": true
+   "ok": false
   },
   {
    "cap": "C4113",
@@ -4899,7 +4899,7 @@
    "cap": "C5058",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 0.61,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4908,7 +4908,7 @@
    "cap": "C5014",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.06,
+   "dist_mm": 0.4,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4917,7 +4917,7 @@
    "cap": "C5007",
    "net": "VDD2H_DDR_S3",
    "ic": "U501",
-   "dist_mm": 0.03,
+   "dist_mm": 0.35,
    "limit_mm": 6.0,
    "same_side": false,
    "ok": true
@@ -4953,7 +4953,7 @@
    "cap": "C5055",
    "net": "VDDQ_DDR_S0",
    "ic": "U501",
-   "dist_mm": 2.64,
+   "dist_mm": 2.47,
    "limit_mm": 15.0,
    "same_side": false,
    "ok": true

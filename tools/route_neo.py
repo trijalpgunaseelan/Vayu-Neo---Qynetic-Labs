@@ -13,8 +13,9 @@ Vias are through vias with via-in-pad (POFV, docs/04 "HDI"). Fan-out and routing
 inside the JLC minimum (0.25/0.15) and the kicad_dru "3 mil in BGA fan-outs" rule. A 0.45 mm via cannot
 escape a 0.65 mm BGA.
 
-LPDDR5: U500/U501 carry a placeholder footprint (OI-SRC-07). Their pins are detached from every net in
-the DSN, and the DDR net class is excluded (-inc DDR), so no copper is drawn to an unverified ball map.
+LPDDR5: U500/U501 use LPDDR5_FBGA-315_12.4x15mm_P0.8x0.7mm (16 December 2026; ball map cross-checked by
+tools/check_lp5_ballmap.py). They are fanned out like the SoC. DDR lengths stay ungraded until the Rockchip
+routing table fills tools/data/rk3588_lpddr5_rules.json (OI-SRC-02).
 """
 import json, os, re, sys
 from pathlib import Path
@@ -158,14 +159,72 @@ def drop_via(board, idx, pad, clr, offsets=True):
 
 
 def grid_of(fp):
+    """Ball grid of a BGA footprint: (pad, (col, row)) cells, columns, rows, pitch x, pitch y, origin."""
     pads = list(fp.Pads())
     xs = sorted(set(round(pcbnew.ToMM(p.GetPosition().x), 3) for p in pads))
     ys = sorted(set(round(pcbnew.ToMM(p.GetPosition().y), 3) for p in pads))
-    pitch = min(b - a for a, b in zip(xs, xs[1:]) if b - a > 0.2)
+    px = min(b - a for a, b in zip(xs, xs[1:]) if b - a > 0.2)
+    py = min(b - a for a, b in zip(ys, ys[1:]) if b - a > 0.2)
     x0, y0 = xs[0], ys[0]
-    cell = [(p, (round((pcbnew.ToMM(p.GetPosition().x) - x0) / pitch), round((pcbnew.ToMM(p.GetPosition().y) - y0) / pitch)))
+    cell = [(p, (round((pcbnew.ToMM(p.GetPosition().x) - x0) / px), round((pcbnew.ToMM(p.GetPosition().y) - y0) / py)))
             for p in pads]
-    return cell, round((xs[-1] - x0) / pitch) + 1, round((ys[-1] - y0) / pitch) + 1, pitch, x0, y0
+    return cell, round((xs[-1] - x0) / px) + 1, round((ys[-1] - y0) / py) + 1, px, py, x0, y0
+
+
+def fanout(board, idx, fp, st, key, clr, margin=2):
+    """Via in every GND and power ball and in used signal balls of ring 2 and deeper; In4 islands for the rails."""
+    cell, nc, nr, px, py, x0, y0 = grid_of(fp)
+    netpads = {}
+    for f in board.GetFootprints():
+        for p in f.Pads():
+            netpads[p.GetNetname()] = netpads.get(p.GetNetname(), 0) + 1
+    count = {}
+    for p, _ in cell:
+        count[p.GetNetname()] = count.get(p.GetNetname(), 0) + 1
+    power_sites = {}
+    for p, (c, r) in cell:
+        name = p.GetNetname()
+        if not name or name.startswith('unconnected-') or netpads.get(name, 0) < 2:
+            st[key + '_unused'] += 1
+            continue
+        ring = min(c, r, nc - 1 - c, nr - 1 - r)
+        is_pwr = name != 'GND' and count[name] >= 3
+        if name != 'GND' and not is_pwr and ring < 2:
+            st[key + '_surface'] += 1
+            continue
+        if drop_via(board, idx, p, clr, offsets=False):
+            st[key + ('_gnd' if name == 'GND' else '_power' if is_pwr else '_signal')] += 1
+            if is_pwr:
+                power_sites[(c, r)] = p.GetNet()
+        else:
+            st[key + '_blocked'] += 1
+            if is_pwr:
+                power_sites[(c, r)] = p.GetNet()
+    if not power_sites:
+        return
+    sites = list(power_sites.items())
+    by_net = {}
+    for c in range(-margin, nc + margin):
+        for r in range(-margin, nr + margin):
+            (pc, pr), net = min(sites, key=lambda s: (s[0][0] - c) ** 2 + (s[0][1] - r) ** 2)
+            by_net.setdefault(net.GetNetname(), (net, []))[1].append((c, r))
+    hx, hy = px / 2, py / 2
+    for name, (net, cells) in by_net.items():
+        ps = pcbnew.SHAPE_POLY_SET()
+        for c, r in cells:
+            cx, cy = x0 + c * px, y0 + r * py
+            o = pcbnew.SHAPE_POLY_SET(); o.NewOutline()
+            for dx, dy in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)):
+                o.Append(mm(cx + dx), mm(cy + dy))
+            ps.BooleanAdd(o)
+        ps.Simplify()
+        ps.Inflate(-mm(0.1), pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, mm(0.01))
+        for k in range(ps.OutlineCount()):
+            ol = ps.Outline(k)
+            pts = [(ol.CPoint(j).x, ol.CPoint(j).y) for j in range(ol.PointCount())]
+            if len(pts) >= 3:
+                add_zone(board, POWER_LAYER, net, pts, priority=1, clearance=0.1)
+                st['islands'] += 1
 
 
 def prep(board):
@@ -185,59 +244,11 @@ def prep(board):
     idx = Index(board)
     KEEPOUTS[:] = [z for f in board.GetFootprints() for z in f.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowVias()] + \
                   [z for z in board.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowVias()]
-    st = {'soc_gnd': 0, 'soc_power': 0, 'soc_signal': 0, 'soc_surface': 0, 'soc_blocked': 0, 'islands': 0,
-          'stitch_gnd': 0, 'stitch_gnd_blocked': 0}
-    # SoC fan-out: via in every GND and power ball, and in signal balls of ring 2 and deeper
-    fp = board.FindFootprintByReference(SOC)
-    cell, nc, nr, pitch, x0, y0 = grid_of(fp)
-    count = {}
-    for p, _ in cell:
-        count[p.GetNetname()] = count.get(p.GetNetname(), 0) + 1
-    power_sites = {}
-    for p, (c, r) in cell:
-        name = p.GetNetname()
-        if not name:
-            continue
-        ring = min(c, r, nc - 1 - c, nr - 1 - r)
-        is_pwr = name != 'GND' and count[name] >= 3
-        if name != 'GND' and not is_pwr and ring < 2:
-            st['soc_surface'] += 1
-            continue
-        if drop_via(board, idx, p, mm(0.089), offsets=False):
-            if name == 'GND':
-                st['soc_gnd'] += 1
-            elif is_pwr:
-                st['soc_power'] += 1; power_sites[(c, r)] = p.GetNet()
-            else:
-                st['soc_signal'] += 1
-        else:
-            st['soc_blocked'] += 1
-            if is_pwr:
-                power_sites[(c, r)] = p.GetNet()
-    # power islands on In4 under the SoC: each grid site goes to the nearest power ball's rail
-    sites = list(power_sites.items())
-    by_net = {}
-    for c in range(-2, nc + 2):
-        for r in range(-2, nr + 2):
-            (pc, pr), net = min(sites, key=lambda s: (s[0][0] - c) ** 2 + (s[0][1] - r) ** 2)
-            by_net.setdefault(net.GetNetname(), (net, []))[1].append((c, r))
-    h = pitch / 2
-    for name, (net, cells) in by_net.items():
-        ps = pcbnew.SHAPE_POLY_SET()
-        for c, r in cells:
-            cx, cy = x0 + c * pitch, y0 + r * pitch
-            o = pcbnew.SHAPE_POLY_SET(); o.NewOutline()
-            for dx, dy in ((-h, -h), (h, -h), (h, h), (-h, h)):
-                o.Append(mm(cx + dx), mm(cy + dy))
-            ps.BooleanAdd(o)
-        ps.Simplify()
-        ps.Inflate(-mm(0.1), pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, mm(0.01))
-        for k in range(ps.OutlineCount()):
-            ol = ps.Outline(k)
-            pts = [(ol.CPoint(j).x, ol.CPoint(j).y) for j in range(ol.PointCount())]
-            if len(pts) >= 3:
-                add_zone(board, POWER_LAYER, net, pts, priority=1, clearance=0.1)
-                st['islands'] += 1
+    st = {f'{k}_{t}': 0 for k in ('soc', 'dram') for t in ('gnd', 'power', 'signal', 'surface', 'blocked', 'unused')}
+    st.update({'islands': 0, 'stitch_gnd': 0, 'stitch_gnd_blocked': 0})
+    fanout(board, idx, board.FindFootprintByReference(SOC), st, 'soc', mm(0.089))
+    for r in DRAM:
+        fanout(board, idx, board.FindFootprintByReference(r), st, 'dram', mm(0.089), margin=0)
     # GND stitching: through via in (or next to) every SMD GND pad off the BGAs
     for f in board.GetFootprints():
         if f.GetReference() in (SOC,) + DRAM:
@@ -258,11 +269,8 @@ def fill(board):
 
 
 def export_dsn(board_path, dsn):
-    """Export with the LPDDR5 placeholder pins detached (in memory only), then patch the via padstack."""
+    """Export the DSN, then patch the via padstack."""
     b = pcbnew.LoadBoard(board_path)
-    for r in DRAM:
-        for p in b.FindFootprintByReference(r).Pads():
-            p.SetNetCode(0)
     ok = pcbnew.ExportSpecctraDSN(b, dsn)
     if not ok:
         raise SystemExit('FAILED  route  DSN export')

@@ -124,9 +124,9 @@ def sheet_soc():
 
 # ======================================================================== 05 LPDDR5
 LP5 = json.loads((DATA / "lpddr5_map.json").read_text())
-LP5_FP = "Vayu:LPDDR5_x32_FBGA-315_PLACEHOLDER"
+LP5_FP = "Vayu:LPDDR5_FBGA-315_12.4x15mm_P0.8x0.7mm"
 LP5_POWER = [(r"^VDD1", "VCC_1V8_S3"), (r"^VDD2H", "VDD2H_DDR_S3"), (r"^VDD2L", "VDD2L_0V9_DDR_S3"),
-             (r"^VDDQ", "VDDQ_DDR_S0"), (r"^VSS", "GND"), (r"^(DNU|NC)", "NC")]
+             (r"^VDDQ", "VDDQ_DDR_S0"), (r"^VSS", "GND"), (r"^(DNU|NC|RFU)", "NC")]
 
 
 def ddr_net(name):
@@ -137,8 +137,8 @@ def ddr_net(name):
 
 def lp5_symbol():
     pins = next(iter(LP5.values()))
-    sig = sorted(((p, b) for b, (p, n) in pins.items() if not re.match(r"^(VDD|VSS|DNU|NC)", p)), key=lambda x: x[0])
-    pwr = sorted(((p, b) for b, (p, n) in pins.items() if re.match(r"^(VDD|VSS|DNU|NC)", p)), key=lambda x: x[0])
+    sig = sorted(((p, b) for b, (p, n) in pins.items() if not re.match(r"^(VDD|VSS|DNU|NC|RFU)", p)), key=lambda x: x[0])
+    pwr = sorted(((p, b) for b, (p, n) in pins.items() if re.match(r"^(VDD|VSS|DNU|NC|RFU)", p)), key=lambda x: x[0])
     parts = []
     for ui, lst in ((1, sig), (2, pwr)):
         half = (len(lst) + 1) // 2
@@ -148,7 +148,7 @@ def lp5_symbol():
             for i, (name, ball) in enumerate(chunk):
                 y = top - (i + 1) * 2.54
                 x, a = (-30.48, 0) if side == "L" else (30.48, 180)
-                et = "power_in" if re.match(r"^(VDD|VSS)", name) else ("no_connect" if re.match(r"^(DNU|NC)", name) else "bidirectional")
+                et = "power_in" if re.match(r"^(VDD|VSS)", name) else ("no_connect" if re.match(r"^(DNU|NC|RFU)", name) else "bidirectional")
                 g.append(f'(pin {et} line (at {x:.2f} {y:.2f} {a}) (length 5.08) (name "{name}" (effects (font (size 1.0 1.0)))) '
                          f'(number "{ball}" (effects (font (size 1.0 1.0)))))')
         bot = top - (half + 1) * 2.54
@@ -158,7 +158,7 @@ def lp5_symbol():
             '(property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) '
             '(property "Value" "LPDDR5 x32" (at 0 -2.54 0) (effects (font (size 1.27 1.27)))) '
             f'(property "Footprint" "{LP5_FP}" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) '
-            '(property "Datasheet" "Rockchip RK3588 LPDDR5 AVL part" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) '
+            '(property "Datasheet" "Micron MT62F 315-ball LPDDR5" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) '
             + " ".join(parts) + ")")
     return parse(text)[0]
 
@@ -166,8 +166,8 @@ def lp5_symbol():
 def sheet_lpddr5():
     node = lp5_symbol()
     notes = ["LPDDR5 - Vayu Neo Rev A0: 2 packages x32 (64-bit), U500 = CH0 (A/B), U501 = CH1 (C/D)",
-             "Ball map and SoC connections from ROCK 5B+ v1.2 p14 as captured on Vayu Ultra (no byte or bit swaps)",
-             "Part: Rockchip LPDDR5 AVL only, 8 GB SKU = 2x 4 GB, 16 GB SKU = 2x 8 GB (OI-SRC-04). Footprint is a PLACEHOLDER",
+             "Ball map: ROCK 5B+ v1.21 p14, checked ball by ball against Antmicro MT62F1G32D4DR (A6 = VDD2L fixed 16 Dec 2026)",
+             "Part: Micron MT62F1G32D4DS-031 WT (4 GB, as ROCK 5B+ v1.21) for 8 GB; 16 GB part and Rockchip AVL status CONFIRM (OI-SRC-04)",
              "ZQ 240R 1% to VDDQ ; one DDR_RESET_N for both packages (ROCK 5B+) ; layout: copy the Rockchip EVB exactly"]
     s = NeoSheet("05-lpddr5", "LPDDR5 memory", notes, "ZQ_MEM", 5000)
     for k, (_, pins) in enumerate(sorted(LP5.items())):
@@ -175,14 +175,14 @@ def sheet_lpddr5():
         for unit in (1, 2):
             nets = {}
             for b, (p, label) in pins.items():
-                if (unit == 2) != bool(re.match(r"^(VDD|VSS|DNU|NC)", p)):
+                if (unit == 2) != bool(re.match(r"^(VDD|VSS|DNU|NC|RFU)", p)):
                     continue
                 net = next((r for pat, r in LP5_POWER if re.search(pat, p)), None)
                 if net is None:
                     net = f"ZQ_MEM{k}" if p.startswith("ZQ") else ddr_net(label)
                 nets[b] = net
             s.add(ref, ("Vayu:LPDDR5_X32", node), nets=nets, value="LPDDR5 x32 (AVL)", fp=LP5_FP,
-                  mpn="Rockchip LPDDR5 AVL, CONFIRM (OI-SRC-04)", unit=unit)
+                  mpn="MT62F1G32D4DS-031 WT, AVL CONFIRM (OI-SRC-04)", unit=unit)
         s.newrow()
         s.R(f"ZQ_MEM{k}", "VDDQ_DDR_S0", "240 1%")
         for rail, plan in (("VDD2H_DDR_S3", [("22u", 1, C0805), ("10u", 2, C0603), ("100n", 14, C0201)]),
