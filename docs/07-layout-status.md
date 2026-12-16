@@ -82,6 +82,29 @@ Decisions taken during placement:
   - Laser microvias would remove the conflict (OI-LAY-05).
 - **Heat-sink plate.** It fastens through H1–H4 and needs a pedestal on the SoC, clearing J801's card and the tall top parts (OI-MECH-07).
 
+## 2b. LPDDR5 footprint and DRAM fan-out (16 December 2026)
+
+The placeholder is gone. What changed and how each step was checked:
+
+| Step | Tool | Result, as run |
+|---|---|---|
+| Ball map cross-check: ROCK 5B+ v1.21 p14 (Micron MT62F1G32D4DS-031 WT) against Antmicro's MT62F1G32D4DR-031 pin functions | `tools/check_lp5_ballmap.py` | `passed  lp5map  U3900: 315 balls, 315 agree with Antmicro, 0 disagree` (same for U3901) |
+| Error found and fixed: A6 is VDD2L (0.9 V); our schematic had it on VDDQ (0.5 V), from a net label read as a pin name. The same error is in Vayu Ultra (OI-X-03) | `lpddr5_map.json`, old copy in `archive/` | fixed on both packages |
+| Footprint `LPDDR5_FBGA-315_12.4x15mm_P0.8x0.7mm`: 15 × 21 balls, 0.8 × 0.7 mm, 0.41 mm SMD pads, body 12.4 × 15.0 mm (Antmicro geometry, Apache-2.0) | `tools/gen_lp5_footprint.py` | `passed  footprint  ... 315 pads` |
+| Schematic regenerated | `tools/gen_neo.py`, `tools/run_erc.sh`, `tools/check_netlist.py` | `passed  schematic  12 sheets, 1017 components, 0 missing footprints, 0 pin/pad mismatches`; `passed  erc  kicad 9.0.3, 13 sheets, 0 errors, 0 warnings`; `passed  netlist  1017 components, 1125 nets, 0 errors` |
+| Board: U500/U501 swapped in place, every pad net set from the netlist | `tools/sync_board.py` | 630 pad nets set, 32 no-connect nets added |
+| Bottom parts lifted off the DRAM ball fields: 0201/0402 rail caps put across rail/GND ball pairs, the rest moved | `tools/place_dram_decaps.py` | `passed  place  ... lifted 84, via-aligned 49, moved 35, failed 0` |
+| Fan-out of SoC and both DRAM packages; unused balls no longer get vias | `tools/route_neo.py prep` | DRAM: 200 GND, 236 power, 100 signal vias; 52 surface escapes; 10 blocked. SoC: 106 unused balls skipped |
+| DRC with parity | `tools/route_neo.py report` | `FAILED  drc  errors 0, warnings 205, unconnected 499, parity 0` (199 warnings are fan-out vias with no track yet) |
+| Unrouted | `tools/unrouted.py` | `info  unrouted  1754 connections unrouted; DDR class 150` |
+| Decoupling distance | `tools/decap_distance.py` | `FAILED  decap  526 decoupling caps, 89 beyond limit` (OI-LAY-04: SoC bulk caps moved off the DRAM fields now sit 28–36 mm away; fix with microvias, OI-LAY-05) |
+
+**What is still [CONFIRM].**
+- The pad size (0.41 mm) and the DS vs DR package code need the Micron package drawing. Mouser serves this build host a bot check, and the other datasheet hosts are blocked (OI-SRC-07).
+- Rockchip AVL status for MT62F1G32D4DS-031 WT and the 16 GB part (OI-SRC-04).
+
+DDR routing can start. `ddrcheck` still cannot pass until the Rockchip LPDDR5 table fills the null limits (OI-SRC-02).
+
 ## 3. Floorplan (decided; as built in section 2a)
 
 The area budget comes from the real footprint courtyards on the staged board (`tools/area_check.py`, `docs/evidence/stage5-area-budget.json`):
