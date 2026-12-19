@@ -1,52 +1,34 @@
 {
  "board": "hardware/kicad/vayu-neo.kicad_pcb",
- "unrouted_total": 1754,
+ "unrouted_total": 1605,
  "ddr_class_unrouted": 150,
- "note": "total from the pcbnew connectivity engine; DDR count from pad clusters (DDR nets have no zones)",
+ "note": "total from the pcbnew connectivity engine; per-class counts walk pads and tracks for nets without zones",
+ "zone_nets_skipped_per_class": {
+  "Default": 5,
+  "PWR": 15
+ },
+ "non_zone_unrouted": 1228,
+ "per_class_non_zone": {
+  "PWR": 276,
+  "Default": 691,
+  "DDR": 150,
+  "PCIE_100": 24,
+  "SE_50": 14,
+  "DIFF_100": 40,
+  "USB_90": 33
+ },
  "top_nets_by_pad_cluster": [
-  [
-   "GND",
-   1604
-  ],
-  [
-   "VDD2H_DDR_S3",
-   163
-  ],
-  [
-   "VDDQ_DDR_S0",
-   133
-  ],
   [
    "VCC4V0_SYS",
    56
-  ],
-  [
-   "VDD2L_0V9_DDR_S3",
-   52
   ],
   [
    "3V3_SYS",
    51
   ],
   [
-   "VCC_1V8_S3",
-   37
-  ],
-  [
-   "VCC_1V8_S0",
-   36
-  ],
-  [
-   "VCCA_1V8_S0",
-   34
-  ],
-  [
    "VCC_3V3_S3",
    32
-  ],
-  [
-   "VDD_GPU_S0",
-   31
   ],
   [
    "VIN_SYS",
@@ -57,52 +39,84 @@
    29
   ],
   [
-   "VDD_CPU_BIG1_S0",
-   29
-  ],
-  [
-   "VDD_CPU_BIG0_S0",
-   29
-  ],
-  [
    "/07-pcie-m2/PC_CK_1V8",
    28
   ],
   [
-   "VDD_NPU_S0",
-   26
+   "3V3_NVME_SLOT",
+   15
   ],
   [
-   "VDD_LOG_S0",
-   26
+   "3V3_AI_SLOT",
+   15
   ],
   [
-   "VDD_DDR_S0",
-   26
+   "/08-eth-wifi/EW_V3P3A",
+   13
   ],
   [
-   "VDD_0V75_S0",
-   24
+   "/08-eth-wifi/EW_VDD09",
+   12
   ],
   [
-   "VDD_CPU_LIT_S0",
-   24
+   "3V3_AI",
+   9
   ],
   [
-   "VDD_VDENC_S0",
-   23
+   "/09-usb/US_HUB_3V3A",
+   9
   ],
   [
-   "VDDA_0V75_S0",
-   19
+   "3V3_NVME",
+   9
   ],
   [
-   "VCC_3V3_S0",
-   19
+   "/01-power-input/PI_DC_RAW",
+   9
   ],
   [
-   "VDDA_0V85_S0",
-   18
+   "/01-power-input/PI_VBUS",
+   9
+  ],
+  [
+   "VCC_1V1_NLDO_S3",
+   8
+  ],
+  [
+   "/09-usb/US_VBUS_C",
+   8
+  ],
+  [
+   "VDDA_1V2_S0",
+   7
+  ],
+  [
+   "VCC1V8_PMU_DDR_S3",
+   7
+  ],
+  [
+   "/11-audio/AU_AVDD",
+   7
+  ],
+  [
+   "/01-power-input/PI_PD_OUT",
+   7
+  ],
+  [
+   "VDDA_DDR_PLL_S0",
+   6
+  ],
+  [
+   "I2C1_SDA",
+   6
+  ],
+  [
+   "I2C1_SCL",
+   6
+  ],
+  [
+   "/08-eth-wifi/EW_AVDD09",
+   6
   ]
  ]
 }
