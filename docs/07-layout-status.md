@@ -195,6 +195,7 @@ Autorouter attempts (`docs/evidence/stage6-autoroute-attempts.json`), LPDDR5 net
 | fix | US_C_TX2P/N removed (0.156 mm to the J900 NPTH peg, rule 0.2 mm) | | 1605 |
 | 5 | PWR | 34 min 46 s | 1224 |
 | 6 | Default | 62 min 8 s | 928 |
+| 7 | Default, second pass with 4 rip-up passes | timed out at 117 min, nothing written | 928 |
 
 One run of every non-DDR class together (6 passes) hit its 90 min limit and wrote nothing, as attempts A to E did. Splitting by class is what made the job fit this host.
 
