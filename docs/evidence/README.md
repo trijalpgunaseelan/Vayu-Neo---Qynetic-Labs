@@ -22,10 +22,11 @@ Every check result is saved here as JSON by the tool that produced it. A stage i
 | `stage5-decap-distance.json` | `tools/decap_distance.py` | 5 | failed: 526 decoupling caps, 82 beyond our guideline (76 at U400), OI-LAY-04 |
 | `stage5-placement-top.png`, `stage5-placement-bottom-mirrored.png` | KiCad PDF export, rendered | 5 | placement images (v1; v2 moved only bottom decaps under the SoC) |
 | `stage6-prep.json` | `tools/route_neo.py prep` | 6 | planes, SoC fanout vias, 38 In4 power islands, 838 GND stitching vias |
-| `stage6-drc.json` | `tools/route_neo.py report` | 6 | failed: 0 errors, 204 warnings (199 dangling fanout vias), unconnected 499 shown (capped), parity 0 |
-| `stage6-unrouted.json` | `tools/unrouted.py` | 6 | true unrouted count from the connectivity engine: 2190; DDR class 150 |
+| `stage6-drc.json` | `tools/route_neo.py report` | 6 | failed: 0 errors, 222 warnings (199 dangling fanout vias, 17 dangling autorouter stubs), unconnected 499 shown (capped), parity 0 |
+| `stage6-unrouted.json` | `tools/unrouted.py` | 6 | true unrouted count from the connectivity engine: 928 (19 December); per class for nets without zones; DDR class 150 |
 | `stage6-ddrcheck.json` | `tools/ddrcheck_kicad.py` | 6 | failed: 272 checks, none routed |
 | `stage6-autoroute-attempts.json` | Freerouting 1.9.0 and 2.1.0 | 6 | every autorouter attempt, its limit and exit code; none produced copper |
+| `stage6-route-classes.json` | Freerouting 1.9.0, one class per run, `pcbnew` import | 6 | class-by-class autoroute steps, times and unrouted after each: 1754 to 928; routability study only (OI-LAY-06) |
 | `stage6-lp5-ballmap-check.json` | `tools/check_lp5_ballmap.py` | 6 | passed: LPDDR5 315-ball map against the Antmicro footprint (secondary source), 315/315 on U500 and U501; Micron drawing still open (OI-SRC-07) |
 | `stage5-dram-decaps.json` | `tools/place_dram_decaps.py` | 5 | after the real LPDDR5 footprint: 84 parts lifted off the DRAM ball fields, 49 via-aligned, 35 moved, 0 failed |
 | `bom-margin-model.json`, `bom-margin-model-lean.json` | `tools/margin_model.py` | 7 | estimate only: COGS and 30% gross-margin prices for 8 GB, 16 GB and Neo AI at 1k / 10k, memory $10 and $20/GB |

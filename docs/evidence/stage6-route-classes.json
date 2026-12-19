@@ -44,23 +44,31 @@
    "route_time": "34 min 46 s",
    "unrouted_after": 1224,
    "note": "routed at the PWR class width only; current capacity per rail not yet checked against the power tree"
+  },
+  {
+   "class": "kicad_default",
+   "freerouting": "1.9.0 -mp 1 -mt 0",
+   "route_time": "62 min 8 s",
+   "unrouted_after": 928
   }
  ],
  "post_fix": "US_C_TX2P/N tracks removed (32 segments): 0.156 mm to the J900 NPTH peg against the 0.2 mm edge rule; left for hand routing (OI-LAY-06)",
  "board_after": {
   "drc_errors": 0,
-  "drc_warnings": 217,
+  "drc_warnings": 222,
   "parity": 0,
-  "unrouted": 1224,
+  "unrouted": 928,
   "per_class_non_zone": {
-   "Default": 691,
    "PWR": 53,
+   "Default": 422,
    "DDR": 150,
    "PCIE_100": 24,
    "SE_50": 14,
    "DIFF_100": 40,
    "USB_90": 33
-  }
+  },
+  "ddrcheck": "272 checks, 0 measured, 272 not routed",
+  "decap": "526 caps, 89 beyond limit (unchanged)"
  },
  "caveat": "high-speed classes autorouted as a routability study only: no length/skew matching, no reference-plane review; DDR not routed (OI-SRC-02)"
 }

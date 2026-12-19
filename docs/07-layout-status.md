@@ -6,22 +6,22 @@
 
 | stage | gate | state today | blocked by |
 |---|---|---|---|
-| 5 Placement | all parts inside the outline, courtyards clear, keep-outs, mounting holes | **done**: 1017 placed, DRC 0 errors, parity 0 (section 2a); decap check 82 over our guideline | LPDDR5 footprint is a placeholder (OI-SRC-07); decap pass with the Rockchip HDG (OI-LAY-04) |
-| 6 Routing | DRC 0, unconnected 0, parity 0, `ddrcheck` passed | **not passed**: planes, SoC fanout, In4 power islands and GND stitching only; DRC 0 errors, 2190 connections unrouted, parity 0; `ddrcheck` 272 not routed; five autorouter attempts produced no copper (section 4a) | LPDDR5 footprint placeholder (OI-SRC-07); OI-SRC-02 LPDDR5 routing table; hand routing of high-speed nets (OI-LAY-06); OI-FAB-01 JLC stack-up answer |
+| 5 Placement | all parts inside the outline, courtyards clear, keep-outs, mounting holes | **done**: 1017 placed, DRC 0 errors, parity 0 (section 2a); real LPDDR5 footprint since 16 December (section 2b); decap check 89 over our guideline | decap pass with the Rockchip HDG and microvias (OI-LAY-04, OI-LAY-05); Micron drawing to confirm the footprint (OI-SRC-07) |
+| 6 Routing | DRC 0, unconnected 0, parity 0, `ddrcheck` passed | **not passed**: real LPDDR5 footprint in (section 2b); six classes autorouted one at a time as a routability study (section 4b); DRC 0 errors, 928 connections unrouted, parity 0; `ddrcheck` 272 not routed | OI-SRC-02 LPDDR5 routing table; hand routing of high-speed nets (OI-LAY-06); power pours (OI-LAY-07); Micron package drawing (OI-SRC-07); OI-FAB-01 JLC stack-up answer |
 | 7 Verification and BOM | MPN, alternate, LCSC / Mouser, Rs. at 1K / 10K on every line | 173 lines; 55 with a selected MPN; 118 need an MPN or a CONFIRM value; no prices | OI-SRC-06 (distributor sites unreachable from this build host); Stage 2 datasheet checks |
 | 8 Fab package | Gerber, drill, IPC-D-356, IPC-2581, ODB++, pick and place, STEP, assembly drawings, BOM, stack-up | `tools/fab_package.sh` written; its gate refuses to export | stages 6 and 7 |
 
-The gate output today, pasted as run (Stage 6 lines from 15 December 2026, prepped board):
+The gate output today, pasted as run (Stage 6 lines from 19 December 2026, after section 4b):
 
 ```
-FAILED  drc  errors 0, warnings 204, unconnected 499, parity 0
-info  unrouted  2190 connections unrouted; DDR class 150 (blocked by OI-SRC-07)
+FAILED  drc  errors 0, warnings 222, unconnected 499, parity 0
+info  unrouted  928 connections unrouted; DDR class 150 (lengths ungraded until OI-SRC-02)
 failed  ddrcheck  272 checks, 0 DDR nets measured: 0 passed, 0 failed, 0 blocked (no limit), 272 not routed
 failed  bom  131 lines without a confirmed MPN
 failed  fab  gate not met: no fab files written
 ```
 
-DRC has 0 errors: the J900 NPTH-to-copper error was closed with a footprint-scoped 0.2 mm rule (OI-LAY-01, OI-FAB-03). 199 of the 204 warnings are fanout vias with no track yet. The DRC report caps unconnected items at 499; the true unrouted count is 2190.
+DRC has 0 errors: the J900 NPTH-to-copper error was closed with a footprint-scoped 0.2 mm rule (OI-LAY-01, OI-FAB-03). 199 of the 222 warnings are fanout vias with no track yet. The DRC report caps unconnected items at 499; the true unrouted count is 928.
 
 ## 2. What was fixed during this stage
 
@@ -180,6 +180,42 @@ Autorouter attempts (`docs/evidence/stage6-autoroute-attempts.json`), LPDDR5 net
 - Autorouting a 1017-part, 8-layer RK3588 board does not converge on this 4-CPU build host. Even had it done so, its copper would only show the board can be routed. PCIe 3.0, USB 3, HDMI 2.1 and MIPI need hand routing against the Stage 4 impedance and skew rules (OI-LAY-06), so I am not spending more host time on the autorouter.
 - LPDDR5 routing waits for the real footprint (OI-SRC-07) and the Rockchip routing table (OI-SRC-02). `ddrcheck` stays the gate.
 - Routing order when unblocked stays as section 4: LPDDR5, then PCIe and refclks, USB 3 and USBDP, HDMI 2.1, MIPI, then low-speed and power. Freerouting can then fill the low-speed nets on top of the hand-routed copper, run on a larger host (16+ cores) with the `-inc` list extended to every hand-routed class.
+
+## 4b. Stage 6 routing, class by class (16 to 19 December 2026)
+
+**Result: not passed, but the board now carries signal copper.** One Freerouting 1.9.0 run per net class, every other class ignored with `-inc`, the optimiser off with `-mt 0`. Each whole-board session is imported into the board with `ImportSpecctraSES` (a session replaces all routing, so the classes run in sequence and the DSN is re-exported after each), zones refilled, checks run. Steps and times: `docs/evidence/stage6-route-classes.json`.
+
+| step | class | route time | unrouted after |
+|---|---|---|---|
+| start | (planes, fan-out, islands, stitching) | | 1754 |
+| 1 | USB_90 | 16 min 47 s | 1695 |
+| 2 | PCIE_100 | 8 min 5 s | 1669 |
+| 3 | DIFF_100 | 34 min 3 s | 1632 |
+| 4 | SE_50 | 8 min 42 s | 1601 |
+| fix | US_C_TX2P/N removed (0.156 mm to the J900 NPTH peg, rule 0.2 mm) | | 1605 |
+| 5 | PWR | 34 min 46 s | 1224 |
+| 6 | Default | 62 min 8 s | 928 |
+
+One run of every non-DDR class together (6 passes) hit its 90 min limit and wrote nothing, as attempts A to E did. Splitting by class is what made the job fit this host.
+
+Checks after the last committed step, as run:
+
+```
+FAILED  drc  errors 0, warnings 222, unconnected 499, parity 0
+info  unrouted  928 connections unrouted; per class (non-zone nets) {'PWR': 53, 'Default': 422, 'DDR': 150, 'PCIE_100': 24, 'SE_50': 14, 'DIFF_100': 40, 'USB_90': 33}; DDR class 150 (lengths ungraded until OI-SRC-02)
+failed  ddrcheck  272 checks, 0 DDR nets measured: 0 passed, 0 failed, 0 blocked (no limit), 272 not routed
+FAILED  decap  526 decoupling caps, 89 beyond limit (0201/0402: 6 mm at BGAs, 8 mm elsewhere; bulk 15 mm)
+```
+
+Warnings: 199 fan-out vias still without a track, 17 dangling track stubs from the autorouter, 3 isolated copper, 3 silkscreen. Of the 928 unrouted, 150 are LPDDR5, 586 are signal and PWR nets the router could not finish, and 192 are pads on GND or power-island nets with no via to their plane yet.
+
+**What this copper is, and is not:**
+
+- It shows the board can be routed with this placement and stack. It is not fab copper.
+- High-speed pairs (USB_90, PCIE_100, DIFF_100) have no length or skew matching, no coupling control and no return-path review. They are rerouted by hand against the Stage 4 rules and the Rockchip EVB (OI-LAY-06).
+- PWR copper is 0.3 mm track. DC input, VBUS, buck switch nodes and buck outputs above about 1 A need pours (OI-LAY-07).
+- LPDDR5 is not routed: `ddrcheck` stays the gate and the limits wait for the Rockchip table (OI-SRC-02).
+- Per-class counts in `stage6-unrouted.json` cover nets without zones; GND and island nets are only in the engine total.
 
 ## 5. BOM and pricing (Stage 7)
 
