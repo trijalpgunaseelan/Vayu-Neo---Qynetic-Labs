@@ -207,7 +207,7 @@ failed  ddrcheck  272 checks, 0 DDR nets measured: 0 passed, 0 failed, 0 blocked
 FAILED  decap  526 decoupling caps, 89 beyond limit (0201/0402: 6 mm at BGAs, 8 mm elsewhere; bulk 15 mm)
 ```
 
-Warnings: 199 fan-out vias still without a track, 17 dangling track stubs from the autorouter, 3 isolated copper, 3 silkscreen. Of the 928 unrouted, 150 are LPDDR5, 586 are signal and PWR nets the router could not finish, and 192 are pads on GND or power-island nets with no via to their plane yet.
+Warnings: 199 fan-out vias still without a track, 17 dangling track stubs from the autorouter, 3 isolated copper, 3 silkscreen. Of the 928 unrouted, 150 are LPDDR5, 586 are signal and PWR nets the router could not finish, and 192 are on GND or power-island nets: `tools/plane_pads.py` finds 123 SMD pads there with no via path, because the In4 islands only cover the SoC ball field (OI-LAY-07).
 
 **What this copper is, and is not:**
 
